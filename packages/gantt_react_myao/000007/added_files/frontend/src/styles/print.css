@@ -1,0 +1,83 @@
+/*
+ * 印刷モード（→ docs/SPECIFICATION.md の 3.11）
+ * タスクリストを隠し、バーの中を空にしてバーの右にタスク名だけを出す（CustomGantt.tsx の isPrintMode）。
+ * ここでは色を白黒寄りにし、紙への印刷ではヘッダーなどを出さない。
+ */
+
+/* 印刷モード時はアプリ全体の背景を白に */
+.print-mode {
+    background-color: white !important;
+    color: black !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+/* 折りたたみボタンを非表示 */
+.print-mode .collapse-toggle {
+    display: none !important;
+}
+
+.print-mode .custom-gantt,
+.print-mode .cg-header,
+.print-mode .cg-grid-head {
+    background: white !important;
+    color: black !important;
+}
+
+/* バーの枠を黒に */
+.print-mode .cg-bar,
+.print-mode .cg-step {
+    border-color: #000 !important;
+}
+
+/* リンクの矢印 */
+.print-mode .cg-link-line {
+    stroke: #666 !important;
+}
+
+.print-mode .cg-link-head {
+    fill: #666 !important;
+}
+
+/* 土日・休日は薄く */
+.print-mode .weekend {
+    background: #f5f5f5 !important;
+}
+
+/* バーの右のタスク名 */
+.print-mode .cg-side-label {
+    color: black !important;
+    font-size: 11px !important;
+}
+
+/* @media printで印刷時の挙動も制御 */
+@media print {
+    @page {
+        size: landscape;
+        margin: 1cm;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    .app.print-mode,
+    .app.print-mode * {
+        visibility: visible;
+    }
+
+    .app.print-mode {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+
+    /* ヘッダー・折りたたみボタン・タスクリストは出さない */
+    header,
+    .collapse-toggle,
+    .cg-grid,
+    .cg-grid-head {
+        display: none !important;
+    }
+}

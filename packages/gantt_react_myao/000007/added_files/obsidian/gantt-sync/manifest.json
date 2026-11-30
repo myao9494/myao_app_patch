@@ -1,0 +1,9 @@
+{
+  "id": "gantt-sync",
+  "name": "Gantt Sync",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "工程行のノートのチェックが変わったら、ガントチャートのアプリに知らせて工程を完了・未完了にする。",
+  "author": "gantt_react_myao",
+  "isDesktopOnly": true
+}

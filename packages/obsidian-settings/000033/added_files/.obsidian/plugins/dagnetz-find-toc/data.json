@@ -1,0 +1,12 @@
+{
+  "state": {
+    "query": "システム",
+    "replaceText": "",
+    "matchCase": false,
+    "wholeWord": false,
+    "regex": false,
+    "preserveCase": false
+  },
+  "history": [],
+  "replaceExpanded": true
+}

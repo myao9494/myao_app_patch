@@ -1,0 +1,72 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Node.js / Frontend
+node_modules/
+build/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnp.js
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+# frontend/!frontend/frontend/node_modules/
+frontend/coverage/
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+svar/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.venv/
+venv/
+ENV/
+backend/.env
+backend/venv/
+backend/.venv/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Project Specific
+# Add any project specific ignores here
+backend/gantt.db
+# DBの退避ファイル（例: gantt.db.before-custom-gantt。本物のデータなのでコミットしない）
+backend/gantt.db.*
+
+# Security / Personal Data
+sample_data/
+*.csv
+*.sql
+*.log
+*.sqlite
+*.db

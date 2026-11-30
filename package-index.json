@@ -4,9 +4,14 @@
   "packages": [
     {
       "repo_id": "obsidian-settings",
-      "sequence": 32,
-      "manifest_path": "packages/obsidian-settings/000032/manifest.json"
+      "sequence": 33,
+      "manifest_path": "packages/obsidian-settings/000033/manifest.json"
+    },
+    {
+      "repo_id": "gantt_react_myao",
+      "sequence": 7,
+      "manifest_path": "packages/gantt_react_myao/000007/manifest.json"
     }
   ],
-  "signature": "4886751ca4c69b15b285cb0ae535c1906f691ef78a2b02580293dc24054643b7"
+  "signature": "f46fbf70de0070370465670e3a2f96ef205c2ab2fd7bddcadbad2c169c12c795"
 }
