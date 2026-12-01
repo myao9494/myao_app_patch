@@ -1,9 +1,0 @@
-{
-  "id": "dagnetz-find-toc",
-  "name": "Dagnetz Find & TOC",
-  "version": "1.0.0",
-  "minAppVersion": "1.5.0",
-  "description": "Ctrl/Cmd+F opens a right-sidebar panel with the note's table of contents and a VS Code style find & replace.",
-  "author": "myao9494",
-  "isDesktopOnly": false
-}

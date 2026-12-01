@@ -4,14 +4,19 @@
   "packages": [
     {
       "repo_id": "obsidian-settings",
-      "sequence": 33,
-      "manifest_path": "packages/obsidian-settings/000033/manifest.json"
+      "sequence": 34,
+      "manifest_path": "packages/obsidian-settings/000034/manifest.json"
     },
     {
       "repo_id": "gantt_react_myao",
-      "sequence": 7,
-      "manifest_path": "packages/gantt_react_myao/000007/manifest.json"
+      "sequence": 8,
+      "manifest_path": "packages/gantt_react_myao/000008/manifest.json"
+    },
+    {
+      "repo_id": "visual-diff-tool",
+      "sequence": 13,
+      "manifest_path": "packages/visual-diff-tool/000013/manifest.json"
     }
   ],
-  "signature": "f46fbf70de0070370465670e3a2f96ef205c2ab2fd7bddcadbad2c169c12c795"
+  "signature": "81f7f1aa58198e0ea8f305964a44d07bef2f70937814c5e5e64fff2dc6e31212"
 }
