@@ -4,19 +4,24 @@
   "packages": [
     {
       "repo_id": "obsidian-settings",
-      "sequence": 34,
-      "manifest_path": "packages/obsidian-settings/000034/manifest.json"
+      "sequence": 35,
+      "manifest_path": "packages/obsidian-settings/000035/manifest.json"
     },
     {
       "repo_id": "gantt_react_myao",
-      "sequence": 8,
-      "manifest_path": "packages/gantt_react_myao/000008/manifest.json"
+      "sequence": 9,
+      "manifest_path": "packages/gantt_react_myao/000009/manifest.json"
+    },
+    {
+      "repo_id": "local-fulltext-search",
+      "sequence": 26,
+      "manifest_path": "packages/local-fulltext-search/000026/manifest.json"
     },
     {
       "repo_id": "visual-diff-tool",
-      "sequence": 13,
-      "manifest_path": "packages/visual-diff-tool/000013/manifest.json"
+      "sequence": 14,
+      "manifest_path": "packages/visual-diff-tool/000014/manifest.json"
     }
   ],
-  "signature": "81f7f1aa58198e0ea8f305964a44d07bef2f70937814c5e5e64fff2dc6e31212"
+  "signature": "72d1ddbdc769589951d48dceea2a62f63f4c3b8b8a40608314dcd8cb1076de74"
 }
