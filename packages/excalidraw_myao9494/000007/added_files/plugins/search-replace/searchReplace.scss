@@ -1,0 +1,175 @@
+// 検索・置換のパネル（画面の上、Excalidraw のツールの一覧の下）。クラス名は sr- で始め、ほかと混ぜない
+.sr-panel {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  z-index: 9999; // 開いている間は、ほかのプラグインのパネル（WIP ボードなど）より手前に出す
+  width: min(540px, calc(100vw - 32px));
+  max-height: calc(100vh - 96px);
+  overflow: auto;
+  padding: 8px 10px;
+  border: 1px solid var(--default-border-color, #d0d0d0);
+  border-radius: 8px;
+  background: var(--island-bg-color, #ffffff);
+  color: var(--text-primary-color, #1b1b1f);
+  font-size: 13px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transform: translateX(-50%);
+
+  button {
+    padding: 4px 8px;
+    border: 1px solid var(--default-border-color, #c8c8c8);
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  p {
+    margin: 4px 0 0 28px;
+  }
+}
+
+.sr-panel__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sr-panel__row--replace {
+  margin: 6px 0 0 28px;
+}
+
+.sr-panel__field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 4px;
+  border: 1px solid var(--default-border-color, #c8c8c8);
+  border-radius: 6px;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 26px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+    outline: none;
+  }
+}
+
+.sr-panel .sr-panel__icon {
+  padding: 2px 6px;
+  border: 0;
+  font-size: 14px;
+}
+
+.sr-panel .sr-panel__toggle {
+  padding: 1px 5px;
+  border: 0;
+  font-family: monospace;
+  color: #868e96;
+}
+
+.sr-panel .sr-panel__toggle--on {
+  background: #e7f5ff;
+  color: #1971c2;
+}
+
+.sr-panel__count {
+  min-width: 110px;
+  color: #868e96;
+  font-size: 12px;
+  text-align: right;
+}
+
+.sr-panel__error {
+  color: #c92a2a;
+}
+
+.sr-panel__message {
+  color: #495057;
+}
+
+.sr-panel__filters {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0 4px 28px;
+}
+
+.sr-panel .sr-panel__chip {
+  border-radius: 999px;
+  padding: 2px 10px;
+  color: #495057;
+}
+
+.sr-panel .sr-panel__chip--on {
+  border-color: #1971c2;
+  background: #e7f5ff;
+  color: #1971c2;
+}
+
+.sr-panel__results {
+  margin: 4px 0 0 28px;
+  padding: 0;
+  border-top: 1px solid var(--default-border-color, #e9ecef);
+  list-style: none;
+}
+
+.sr-panel__result {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  mark {
+    border-radius: 2px;
+    background: #ffec99;
+    color: inherit;
+  }
+}
+
+.sr-panel__result--selected {
+  background: #e7f5ff;
+}
+
+.sr-panel__badge {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #f1f3f5;
+  color: #495057;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.sr-panel__badge--task {
+  background: #f3f0ff;
+  color: #5f3dc4;
+}
+
+.sr-panel__text {
+  flex: 1;
+  word-break: break-all;
+}
+
+.sr-panel__place {
+  color: #868e96;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.sr-panel__hint {
+  color: #868e96;
+  font-size: 11px;
+}

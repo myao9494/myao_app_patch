@@ -3,25 +3,15 @@
   "package_type": "myao-patch-bridge",
   "packages": [
     {
-      "repo_id": "obsidian-settings",
-      "sequence": 35,
-      "manifest_path": "packages/obsidian-settings/000035/manifest.json"
+      "repo_id": "excalidraw_myao9494",
+      "sequence": 7,
+      "manifest_path": "packages/excalidraw_myao9494/000007/manifest.json"
     },
     {
       "repo_id": "gantt_react_myao",
-      "sequence": 9,
-      "manifest_path": "packages/gantt_react_myao/000009/manifest.json"
-    },
-    {
-      "repo_id": "local-fulltext-search",
-      "sequence": 26,
-      "manifest_path": "packages/local-fulltext-search/000026/manifest.json"
-    },
-    {
-      "repo_id": "visual-diff-tool",
-      "sequence": 14,
-      "manifest_path": "packages/visual-diff-tool/000014/manifest.json"
+      "sequence": 10,
+      "manifest_path": "packages/gantt_react_myao/000010/manifest.json"
     }
   ],
-  "signature": "72d1ddbdc769589951d48dceea2a62f63f4c3b8b8a40608314dcd8cb1076de74"
+  "signature": "21f3c5e9bbe3559c9d61fc6cafb2a6c8f3e67d2540620c6a426b7a999ad86706"
 }
