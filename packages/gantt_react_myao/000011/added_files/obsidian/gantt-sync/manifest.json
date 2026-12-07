@@ -1,0 +1,9 @@
+{
+  "id": "gantt-sync",
+  "name": "Gantt Sync",
+  "version": "1.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "工程行のノートのチェックや、ノートのプロパティ redmine が変わったら、ガントチャートのアプリに知らせる（工程の完了・Redmine のチケットとのつながり）。",
+  "author": "gantt_react_myao",
+  "isDesktopOnly": true
+}

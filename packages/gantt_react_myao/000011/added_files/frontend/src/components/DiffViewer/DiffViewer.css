@@ -1,0 +1,630 @@
+/**
+ * 差分ビューアのスタイル
+ * モダンでプレミアムなデザイン
+ */
+
+/* オーバーレイ */
+.diff-viewer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* モーダル */
+.diff-viewer-modal {
+  background: var(--bg-primary);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 900px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ヘッダー */
+.diff-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.diff-viewer-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.close-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+/* コンテンツ */
+.diff-viewer-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+/* ファイル選択 */
+.file-selector {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.file-input {
+  display: none;
+}
+
+.file-input-label {
+  cursor: pointer;
+}
+
+.file-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.file-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+}
+
+.file-name {
+  font-size: 14px;
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+/* 比較オプション */
+.compare-options {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}
+
+.option-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.option-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-color);
+  cursor: pointer;
+}
+
+.option-checkbox span {
+  user-select: none;
+}
+
+/* エラーメッセージ */
+.error-message {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* サマリー */
+.diff-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--bg-secondary);
+  transition: transform 0.2s;
+}
+
+.summary-item:hover {
+  transform: translateY(-2px);
+}
+
+.summary-item .icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.summary-item .label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.summary-item .count {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.summary-item.added .count {
+  color: #22c55e;
+}
+
+.summary-item.deleted .count {
+  color: #ef4444;
+}
+
+.summary-item.modified .count {
+  color: #f59e0b;
+}
+
+.summary-item.unchanged .count {
+  color: var(--text-secondary);
+}
+
+/* タブ */
+.diff-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+  padding: 10px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.tab-btn.active {
+  background: var(--accent-color);
+  color: white;
+  border-color: var(--accent-color);
+}
+
+.tab-btn.added.active {
+  background: #22c55e;
+  border-color: #22c55e;
+}
+
+.tab-btn.deleted.active {
+  background: #ef4444;
+  border-color: #ef4444;
+}
+
+.tab-btn.modified.active {
+  background: #f59e0b;
+  border-color: #f59e0b;
+}
+
+/* 検索ボックス */
+.diff-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  transition: all 0.2s;
+}
+
+.diff-search:focus-within {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.diff-search .search-icon {
+  font-size: 16px;
+  opacity: 0.6;
+}
+
+.diff-search .search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.diff-search .search-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.diff-search .search-clear {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: var(--hover-bg);
+  border-radius: 50%;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.diff-search .search-clear:hover {
+  background: var(--border-color);
+  color: var(--text-primary);
+}
+
+.search-result-info {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  padding-left: 4px;
+}
+
+/* 差分リスト */
+.diff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.no-diffs {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* 差分アイテム */
+.diff-item {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.diff-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.diff-item.added {
+  border-left: 4px solid #22c55e;
+  background: rgba(34, 197, 94, 0.05);
+}
+
+.diff-item.deleted {
+  border-left: 4px solid #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.diff-item.modified {
+  border-left: 4px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.05);
+}
+
+.diff-item-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+
+.diff-item.modified .diff-item-header:hover {
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.diff-icon {
+  font-size: 16px;
+}
+
+.diff-type-label {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.diff-item.added .diff-type-label {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+}
+
+.diff-item.deleted .diff-type-label {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.diff-item.modified .diff-type-label {
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+}
+
+.task-id {
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 2px 8px;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+.task-name {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.expand-icon {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* 変更詳細テーブル */
+.diff-item-details {
+  padding: 0 16px 16px;
+  border-top: 1px dashed var(--border-color);
+  margin-top: 0;
+  padding-top: 16px;
+}
+
+.changes-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.changes-table th,
+.changes-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.changes-table th {
+  background: var(--bg-secondary);
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.changes-table tr:last-child td {
+  border-bottom: none;
+}
+
+.field-name {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.old-value {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  font-family: monospace;
+}
+
+.new-value {
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.1);
+  font-family: monospace;
+}
+
+/* 初期メッセージ */
+.initial-message {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-secondary);
+}
+
+.initial-message p {
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+.initial-message ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.initial-message li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.icon-added {
+  color: #22c55e;
+}
+
+.icon-deleted {
+  color: #ef4444;
+}
+
+.icon-modified {
+  color: #f59e0b;
+}
+
+/* フッター */
+.diff-viewer-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-close {
+  padding: 12px 24px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: all 0.2s;
+}
+
+.btn-close:hover {
+  background: var(--hover-bg);
+}
+
+/* レスポンシブ */
+@media (max-width: 768px) {
+  .diff-viewer-modal {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .diff-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .diff-tabs {
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: calc(50% - 4px);
+  }
+}
+
+/* 差分右クリックコンテキストメニュー */
+.diff-context-menu {
+  position: fixed;
+  z-index: 3000;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  padding: 4px;
+  min-width: 150px;
+  overflow: hidden;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.diff-context-menu-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  color: var(--text-primary);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.diff-context-menu-item:hover {
+  background: var(--hover-bg);
+  color: var(--accent-color);
+}
+
+/* 親子の関係の差分 */
+.occurrence-diff {
+    margin-top: 16px;
+}
+
+.occurrence-diff h3 {
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.occurrence-diff-note {
+    font-size: 12px;
+    color: var(--text-secondary);
+}

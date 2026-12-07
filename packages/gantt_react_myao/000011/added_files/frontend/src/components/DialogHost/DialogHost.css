@@ -1,0 +1,88 @@
+/* 画面の中の確認・入力ダイアログ（ほかのモーダルの上にも出す） */
+.app-dialog-overlay {
+  z-index: 3000;
+}
+
+.app-dialog {
+  width: min(440px, 100%);
+}
+
+.app-dialog-message {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.app-dialog .btn {
+  font-size: 13px;
+  padding: 6px 14px;
+}
+
+.app-dialog .btn.primary.danger {
+  background: var(--danger-color);
+  border-color: var(--danger-color);
+  color: white;
+}
+
+/* 右下のお知らせ */
+.app-notices {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 3100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(420px, calc(100vw - 32px));
+}
+
+.app-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-color);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.app-notice.success {
+  border-left-color: var(--success-color);
+}
+
+.app-notice.error {
+  border-left-color: var(--danger-color);
+}
+
+.app-notice-message {
+  flex: 1;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.app-notice-close {
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 12px;
+}
+
+@media print {
+  .app-notices {
+    display: none;
+  }
+}
+
+.app-notice-action {
+  flex-shrink: 0;
+  font-size: 12px;
+  padding: 2px 10px;
+}
