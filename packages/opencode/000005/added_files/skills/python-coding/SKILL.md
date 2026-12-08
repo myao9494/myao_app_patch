@@ -1,0 +1,140 @@
+---
+name: python-coding
+description: 【Python実装・環境】Pythonコードの作成・修正・レビュー前、および .venv・pip install 実行前に必ず読む手順
+---
+
+# Python のコーディング
+
+公開されている Python のスキル(下の「参考」)の共通点を、会社の環境(インターネット検索なし、Windows、`.venv` と pip、Azure の GPT-5.4 mini)に合わせてまとめたもの。プロジェクトの `AGENTS.md` と食い違うときは、プロジェクトに従う。
+
+## 進め方
+
+1. **読む。** `README.md`、`pyproject.toml` / `requirements*.txt`、変える所の周りのコードとテストを読む。既存の書き方(名前、構成、テストの形)に合わせる。
+2. **テストを先に書く。** 新しい機能や不具合の修正は、先にテストを書き、**失敗することを実行して確かめてから**実装する。テストが通ったら、動作を変えずに整える。
+3. **小さく変える。** 1 つの変更で 1 つのこと。依頼の外のリファクタリング・整形・名前の変更はしない。
+4. **確かめる。** 下の「確かめる」を実行する。実行できなかったものは「未実行」と報告する。
+
+## 書き方
+
+- **標準ライブラリを先に使う。** パッケージを足すのは、標準ライブラリでは無理なときだけ。足したら報告し、バージョンを固定して `requirements` に書く(手順は下の「仮想環境とパッケージ」)。
+- **型ヒントを、すべての関数の引数と戻り値に付ける。** `list[str]`、`dict[str, float]`、`X | None` の形(3.10 以降。古い Python なら `from __future__ import annotations`)。`Any` は避ける。まとまったデータは `dataclass` にする。
+- **関数は小さく、1 つの仕事。** 計算(入力から値を返すだけ)と、入出力(ファイル、画面、ネットワーク)を分ける。計算の関数はテストしやすくする。グローバルな状態を書き換えない。
+- **名前:** 関数・変数は `snake_case`、クラスは `CapWords`、定数は `UPPER_CASE`。**単位は名前かコメントに書く**(`length_mm`、`force_n`)。
+- **docstring とコメントは日本語。** 関数の docstring に、何を受け取り何を返すか、単位、出す例外を書く。コメントは「なぜ」を書く(「何をしているか」はコードで分かるようにする)。
+- **例外:** 具体的な例外型を出し、具体的な型で受ける。`except:` と `except Exception: pass`(握りつぶし)は使わない。入力は早めに検査し、何が悪いかが分かる言葉で `raise` する。
+- **ログと出力:** 調べるための出力は `logging`。`print` は、CLI の結果を出すときだけ。
+- **ファイル:** パスは `pathlib.Path`。`open()`・`read_text()`・`write_text()` には **必ず `encoding="utf-8"` を付ける**(Windows の既定は cp932 で、文字化けや失敗の元になる)。`with` で開く。読むファイルの文字コードが分からない・化けるときは、スキル `mojibake` の `check` で調べる。大事なファイルを上書きする処理は、一時ファイルに書いてから置き換えるか、先に確認する。
+- **パスを決め打ちしない。** フォルダは引数か設定で受け取る。区切り文字を文字列で組み立てない(`Path` の `/` を使う)。
+- **外部コマンド:** `subprocess.run([...], check=True, timeout=…)` の形。`shell=True` は使わない。
+- **数値:** 浮動小数点の比較は `math.isclose`(テストは `pytest.approx`)。お金や桁を厳密に扱う値は `decimal.Decimal`。換算の係数は、名前を付けた定数にして出典を書く。
+- **コマンドライン:** `argparse` と `if __name__ == "__main__":`。パッケージの中は `python -m パッケージ.モジュール` で実行する。
+- **秘密:** パスワード・API キーをコードやテストに書かない。`.env` を Git に入れない。
+- **HTTP で通信するなら、下の「社内への HTTP 通信」に必ず従う**(社内のサーバーは Windows 認証で守られていることが多い)。
+
+## 社内への HTTP 通信(Windows 認証)
+
+会社の Web サーバー・API(Redmine など)は、Windows 認証(NTLM / Kerberos)で守られていることが多い。API キーだけで呼ぶと 401(`WWW-Authenticate: NTLM` / `Negotiate`)になる(ブラウザーはログイン済みなので通る)。`requests` などで HTTP を使うコードは、**はじめから次の形で組む**。手本はスキル `redmine` の `scripts/redmine_core.py`(会社で確かめた形)。
+
+1. **共通部品を使う。** このスキルの `references/windows_http.py` をプロジェクトにコピーし(ハーネスから import しない。場所が PC ごとに違う)、`open_session(...)` の `request()` で送る。自分で `requests.get()` を直接呼ばない。
+   ```python
+   from windows_http import WindowsAuthError, open_session
+
+   with open_session(verify_ssl=設定.verify_ssl, ca_file=設定.ca_file, use_system_proxy=設定.use_system_proxy) as http:
+       resp = http.request("GET", url, headers={"Accept": "application/json"})
+   ```
+2. **Windows 認証は Windows だけ。** `requests-negotiate-sspi` の `HttpNegotiateAuth()`(引数なし。いまログインしている Windows のアカウント)を付ける。読み込めない Mac では付けない。**読み込めない理由は黙らず出す**(Windows で pywin32 の DLL が読めないなど。`except ImportError` だけでなく `Exception` で受け、理由をログと 401 の説明に出す)。黙って付けずに送ると、原因の分からない 401 になる。
+3. **証明書(`verify`)は要求ごとに渡す。** 既定は確かめる。社内の証明書は、`ca_file`(PEM のパス)か、Windows の証明書ストア(共通部品が certifi に足して使う。requests は certifi しか見ないため)。確かめない(`verify=False`)のは設定で明示したときだけで、そのことを利用者に知らせる。Session に付けるだけだと、環境変数 `REQUESTS_CA_BUNDLE` に上書きされる。
+4. **プロキシ**は requests の既定(環境変数と Windows のプロキシ設定)。設定で使わないこともできるようにする(`use_system_proxy`)。
+5. **設定**に `verify_ssl`・`ca_file`・`use_system_proxy`・`windows_auth`(既定 true)を持たせ、URL・キーとともに外から渡す(決め打ちしない)。キーは環境変数から読む。
+6. **パッケージ**は `requirements` に書く(下の「パッケージを追加する」の、ユーザーが名前を指定したものに当たる):
+   ```
+   requests==2.34.2
+   requests-negotiate-sspi==0.5.2 ; sys_platform == "win32"
+   ```
+   ハーネスのスキルのスクリプトは標準ライブラリだけで動く形にする。HTTP を使うなら、`redmine` と同じく「`requests-negotiate-sspi` を読み込めれば requests + Windows 認証、無ければ urllib」で組み、ハーネスの `requirements.in` に足して `requirements.lock` を書き出し直す。
+7. **テスト**は偽のセッションで(本物のサーバーに触れない): Windows 認証を付けること、`verify` を要求ごとに渡すこと、401(NTLM)で理由付きのエラーになること。Windows 認証そのものは Mac で確かめられないので、報告に「Windows の実機で未確認」と書く。
+
+## テスト
+
+- 置き場所は `tests/test_*.py`。`pytest` が入っていれば `pytest`、無ければ標準の `unittest`(プロジェクトに合わせる)。
+- 1 つのテストで 1 つの振る舞い。名前で何を確かめるかが分かるようにする(日本語の名前でもよい)。
+- 正常な値だけでなく、境界の値(0、空、最大)と、誤った入力(例外が出ること)も確かめる。
+- ファイルを使うテストは、一時フォルダ(`tmp_path`、`tempfile`)の中だけで行う。ネットワーク・本番のデータ・ユーザーのフォルダに触れない。
+- 計算のテストの期待値は、手計算・既知の解・規格の例から取り、テストに出典を書く。実装を動かした結果を、そのまま期待値にしない。
+- テストを通すために、テストを消す・弱める・`skip` することはしない(必要なら理由を示して確認する)。
+
+## 確かめる
+
+```
+.venv\Scripts\python -m pytest            (Mac は .venv/bin/python。無ければ -m unittest discover -s tests)
+.venv\Scripts\python -m ruff check .      (入っているときだけ)
+.venv\Scripts\python -m mypy .            (入っているときだけ)
+.venv\Scripts\python -m compileall -q .   (ruff・mypy が無いときの最低限の構文チェック)
+```
+
+- プロジェクトの `AGENTS.md` にコマンドがあれば、それを使う。
+- `uv` は、プロジェクトで使っているときだけ使う(会社の PC に入っているとは限らない)。
+- 失敗を `# type: ignore` や `# noqa` で隠さない(どうしても要るときは、理由をコメントに書く)。
+
+## 仮想環境とパッケージ
+
+- 会社の PC では、`pip install` が使える(接続先は PyPI に直接)。`npm` など `pip` 以外の導入は、会社の決まりで禁止。
+
+### 仮想環境(`.venv`)
+
+1. プロジェクト直下に `.venv/` があるか確認する。なければ作る。
+
+   ```
+   python -m venv .venv
+   ```
+
+2. 実行は、有効化せず、venv の Python を直接指定する。
+   - Windows: `.venv\Scripts\python スクリプト名.py`
+   - Mac: `.venv/bin/python スクリプト名.py`
+3. `.venv/` が `.gitignore` に入っていることを確認する。なければ足す。
+4. 作れない事情があるときは、システムの Python に入れる前に、ユーザーに確認する。
+
+### ハーネス自身のスクリプトの `.venv`
+
+Outlook やファイル検索のスキルのスクリプトは、ハーネスのフォルダ(`.config\opencode\`)直下の `.venv` で動く(各スキルの `run.bat` がここを探す)。ここは、プロジェクトの `.venv` とは別。作り方は、ハーネスのフォルダで次のとおり。パッケージは `requirements.lock` にあるものだけを入れる。
+
+```
+python -m venv .venv
+.venv\Scripts\python -m pip install --require-hashes -r requirements.lock
+```
+
+### パッケージを追加する
+
+1. 標準ライブラリで足りないかを、先に考える。
+2. 入れてよいのは、次のどちらかだけ。
+   - プロジェクトの `requirements.txt`(または `requirements.in`)にすでにあるパッケージ
+   - ユーザーが名前を指定したパッケージ
+
+   自分で思いついた名前は入れない。実在しない名前や、似た名前の別のパッケージを入れてしまう恐れがある。
+3. 上の 2 つに合うなら、確認なしに入れる(入れたパッケージ名とバージョンは、報告に書く)。
+4. バージョンを指定して、venv の中に入れる。
+
+   ```
+   .venv\Scripts\python -m pip install パッケージ名==バージョン
+   ```
+
+5. `requirements.in`(または `requirements.txt`)に、名前とバージョンを書き足す。
+6. 接続先(`--index-url`、`--extra-index-url`)をコマンドで指定しない。接続先は、会社の PC の設定(`pip.ini` や環境変数 `PIP_INDEX_URL`)に従う。
+
+### 守ること(パッケージ)
+
+- システムの Python にパッケージを入れない。
+- `requirements` に書かずに、パッケージを入れない。
+- できなかったこと(接続できなかった、など)は、そのまま報告する。別の方法で回避しようとしない。
+
+## しないこと
+
+- 依頼の外のファイルの変更、ついでの整形。
+- lint を通すために、使われている公開の関数・引数を消す。
+- 動いているかを確かめずに「直りました」と報告する。
+
+## 参考(考え方を取り入れたもの。文は書き直している)
+
+- julianobarbosa/claude-code-skills の `writing-python`(標準ライブラリ優先、型ヒントを全部に、早めに失敗させる)
+- ilude/claude-code-config の `python-workflow`(具体的な例外、`logging`、`pathlib` と UTF-8 の明示、`-m` での実行、テストの形)
+- 0xbigboss/claude-code の `python-best-practices`(Apache-2.0。Python のファイルを読み書きするときに使う、という読み込みの条件)

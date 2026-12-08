@@ -1,0 +1,2110 @@
+{
+  "schema_version": 1,
+  "repo_id": "gantt_react_myao",
+  "display_name": "gantt_react_myao",
+  "kind": "app",
+  "sequence": 12,
+  "created_at": "2026-12-08T22:26:15.124141+00:00",
+  "source_branch": "main",
+  "source_from_commit": "2903450a6d8488504454fc64684b8e5090c13166",
+  "source_to_commit": "53ae0b5da5aea4b0c6b688d91d4848a284a1b84e",
+  "patch_size": 1236643,
+  "patch_sha256": "3f7cc9f7370c674afa7da6b1ebfec47e8232c6b6c8a4d909c01bfbc9f7bf8857",
+  "chunks": [
+    {
+      "name": "changes.patch.part-000001",
+      "size": 1236643,
+      "sha256": "3f7cc9f7370c674afa7da6b1ebfec47e8232c6b6c8a4d909c01bfbc9f7bf8857"
+    }
+  ],
+  "changed_paths": [
+    "README.md",
+    "backend/pyproject.toml",
+    "backend/requirements-lock.txt",
+    "backend/routers/redmine.py",
+    "backend/schemas.py",
+    "backend/services/redmine.py",
+    "backend/services/windows_ca.py",
+    "backend/tests/test_python_env.py",
+    "backend/tests/test_redmine_windows_auth.py",
+    "backend/tests/test_windows_ca.py",
+    "backend/uv.lock",
+    "docs/SPECIFICATION.md",
+    "frontend/dist/assets/ApiGuide-B6N_OBxl.js",
+    "frontend/dist/assets/DiffViewer-C1jZvjJo.js",
+    "frontend/dist/assets/UniverSheet-Be1PCtJp.js",
+    "frontend/dist/assets/index-BlaaIm_5.js",
+    "frontend/dist/assets/index-COKDUbSt.js",
+    "frontend/dist/index.html",
+    "frontend/dist/sw.js",
+    "frontend/src/components/CustomGantt/CustomGantt.tsx",
+    "frontend/src/components/CustomGantt/__tests__/CustomGanttEditing.test.tsx",
+    "frontend/src/components/CustomGantt/__tests__/ganttCommands.test.ts",
+    "frontend/src/components/CustomGantt/ganttCommands.ts",
+    "frontend/src/components/CustomGantt/useGanttEditing.tsx",
+    "frontend/src/components/Redmine/Redmine.test.tsx",
+    "frontend/src/components/Redmine/RedmineSettingsModal.tsx",
+    "frontend/src/services/api.ts",
+    "frontend/src/types/gantt.ts",
+    "setup_windows.bat",
+    "start_app.bat",
+    "start_dev.bat"
+  ],
+  "added_files": [
+    {
+      "path": "README.md",
+      "size": 4528,
+      "sha256": "69973d5e40fe148cdf4cc3c59f01c5f222b359a26cec047e86dd5a4108261608"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "size": 681,
+      "sha256": "155ed0ff5d7dc84ebaf91666b66688adb058fbff12066aa93cbf900420f9ce1b"
+    },
+    {
+      "path": "backend/requirements-lock.txt",
+      "size": 1781,
+      "sha256": "201e8ea4d9a8e65c035e5c54bc6fbaa01bf9c1c29a916184f9f9b0f45726e6ab"
+    },
+    {
+      "path": "backend/routers/redmine.py",
+      "size": 9033,
+      "sha256": "d897bb09db7537d31515b98219a2789c6146d2b4fa9c7579e70fd306d17cf1d1"
+    },
+    {
+      "path": "backend/schemas.py",
+      "size": 17644,
+      "sha256": "9744dd151dfe81bff31290759d6ea7bf638b2015f85cb4f25a10a2df63cbf918"
+    },
+    {
+      "path": "backend/services/redmine.py",
+      "size": 51858,
+      "sha256": "de5397ec40c0c1c3185ff1c7b5a4f2cfc5f387b02ca3d5529a2b34a8cea3d12d"
+    },
+    {
+      "path": "backend/services/windows_ca.py",
+      "size": 3298,
+      "sha256": "dbce89e3dcd714e78ecfafe6692f30c05ef1a843e2cd1237afa58b6b015a7615"
+    },
+    {
+      "path": "backend/tests/test_python_env.py",
+      "size": 5398,
+      "sha256": "22cb99301e431cf5003e26b221f7141465c3eac5adc6cf7b65000099e0a19dee"
+    },
+    {
+      "path": "backend/tests/test_redmine_windows_auth.py",
+      "size": 7946,
+      "sha256": "42a6bda7c640fc4deb886324446dd4518fc99844425d7befd2ce7b14fb27c096"
+    },
+    {
+      "path": "backend/tests/test_windows_ca.py",
+      "size": 3117,
+      "sha256": "e1874f801939bff06690d9b2359c16eee2b88f889134a27754910daf9bb0f679"
+    },
+    {
+      "path": "backend/uv.lock",
+      "size": 101870,
+      "sha256": "7a45f04a2c3798effe903d8647010ee2adce079e889fe8a79a1fd8eff593e1ad"
+    },
+    {
+      "path": "docs/SPECIFICATION.md",
+      "size": 136001,
+      "sha256": "3fed16ad7c8134c99875052d3c8d10d5060a803b6c7b0c83129f6f25ea333347"
+    },
+    {
+      "path": "frontend/dist/assets/ApiGuide-B6N_OBxl.js",
+      "size": 7412,
+      "sha256": "dc63e830852b37087ad57da5bf5f9c9b3230ece3db1db4ccfeb92a482a307567"
+    },
+    {
+      "path": "frontend/dist/assets/DiffViewer-C1jZvjJo.js",
+      "size": 111357,
+      "sha256": "4157f01363c7025e573863df1c2a60a48340235de85005c796a205b09c52d583"
+    },
+    {
+      "path": "frontend/dist/assets/UniverSheet-Be1PCtJp.js",
+      "size": 10284378,
+      "sha256": "272fa6be98183ee33443893d2542f88f81397c2b085b46f20ba34333b6e4044d"
+    },
+    {
+      "path": "frontend/dist/assets/index-COKDUbSt.js",
+      "size": 489612,
+      "sha256": "8b8a5f9a386121336e8cb75b6d146afbf5863af157e4e72cce98dfd383a5ec69"
+    },
+    {
+      "path": "frontend/dist/index.html",
+      "size": 856,
+      "sha256": "b8c76c27203c8b1a2ad6a09085a7f9acb56315f444564b1c3321c1615160829e"
+    },
+    {
+      "path": "frontend/dist/sw.js",
+      "size": 1810,
+      "sha256": "2a8582c4a3a903e348fce849975e1c0ed5d03947fa5289e081916b66ba237c8a"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/CustomGantt.tsx",
+      "size": 69424,
+      "sha256": "df78f33393159ba434a3919385a8012ff86be5c12c30004cbe0075bd96456702"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/CustomGanttEditing.test.tsx",
+      "size": 40941,
+      "sha256": "337e6e075de8b3ec51e3b402770a6d4b9235993a6a04f863580703eaf66e18f1"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/ganttCommands.test.ts",
+      "size": 13702,
+      "sha256": "9c7deba925115af6c2199a70768e7fc862caea81f5f540de591e913f0be7aa5e"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/ganttCommands.ts",
+      "size": 23233,
+      "sha256": "3779fd91ed3630371a0f13bc80520c9f9f8235dc6d6a2378e8b8119c5e633ec3"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/useGanttEditing.tsx",
+      "size": 18287,
+      "sha256": "35a9c457d40b8a7972628faf7375d8a15715196ad2e59df34f33784d7b2aa391"
+    },
+    {
+      "path": "frontend/src/components/Redmine/Redmine.test.tsx",
+      "size": 15282,
+      "sha256": "0d414ecb36001a744191a4e646823897c2e6560a48990fa4cb35f3daf5575c04"
+    },
+    {
+      "path": "frontend/src/components/Redmine/RedmineSettingsModal.tsx",
+      "size": 15008,
+      "sha256": "79e846f6c6d30da7f303ca3bcc429aea659e1feab57e6b52a38187d95ac015b3"
+    },
+    {
+      "path": "frontend/src/services/api.ts",
+      "size": 21204,
+      "sha256": "00158ea9d4cedade4822e7e776e98918dd2a22a446d1c15a1527dc1bef79d26b"
+    },
+    {
+      "path": "frontend/src/types/gantt.ts",
+      "size": 13366,
+      "sha256": "a38f632e8e54f023e224199d72ad63191de26406a20c253793318ee159a1103b"
+    },
+    {
+      "path": "setup_windows.bat",
+      "size": 3187,
+      "sha256": "8bde7546ef455dce6b0c8f4cbdaa516dd72027e9495bde0ff9cad38dbcbb96e8"
+    },
+    {
+      "path": "start_app.bat",
+      "size": 2003,
+      "sha256": "ccc824a2a099443084c34f9bbecf9da22db3a335fadab683577c1fc1690207fd"
+    },
+    {
+      "path": "start_dev.bat",
+      "size": 2675,
+      "sha256": "db30a2212302aa86ff492e4f704504b711bdf9145553ede221948af845d20afe"
+    }
+  ],
+  "deleted_files": [
+    "frontend/dist/assets/ApiGuide-D34Dzo9k.js",
+    "frontend/dist/assets/DiffViewer-BvUhs7kR.js",
+    "frontend/dist/assets/UniverSheet-B9NkUe6Q.js",
+    "frontend/dist/assets/index-BlaaIm_5.js"
+  ],
+  "target_files": [
+    {
+      "path": ".gitattributes",
+      "blob": "2aa82eada3eb1418b6610fd9b51136f729bf6182",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": ".gitignore",
+      "blob": "96d9712792e7fc183dcddcc208901898ab376c96",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "AGENTS.md",
+      "blob": "b43a7139cb455a000a456c8afa18c8a79481812a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CLAUDE.md",
+      "blob": "0582276b661c070f72ff6909402a163590fac889",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "README.md",
+      "blob": "9102d4c94704e9b09bd28e9e5a6c7aa975c46918",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/.python-version",
+      "blob": "70c445ec156402543c7dd71665ed5bda202dfcef",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/README.md",
+      "blob": "c31f0b3780cb71991c11972ab6ed028027fd1354",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/config.py",
+      "blob": "b6144d738173cd7f7462d67b77a87063f50831ac",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/data/business_trips.txt",
+      "blob": "1b34c3970bd2c5f95915089321b417abb16d0e19",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/data/holidays.txt",
+      "blob": "873175e57c1e7c5da3d1f2423ca68d8e058ea480",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/database.py",
+      "blob": "44d6e3e26779829574e4bb324f9bf11ab40300cb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/ensure_venv.sh",
+      "blob": "eba5a9a9ed0b1b44f14cec61ceefdbd1f5e69a36",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "backend/generate_load_test_data.py",
+      "blob": "f1b775f5397792bb196b9dd09a70fae5d877ac73",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/main.py",
+      "blob": "c7464cf8ba01d628178edca6032bcb030a7c2945",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/models.py",
+      "blob": "cf407a311de6b16a7d6595d30e3cca07c99e841d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "blob": "e224d87c2706293206f688aede6cf7e7b77a6323",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/requirements-lock.txt",
+      "blob": "9f06badc2348f7ae10693b9c83ada22f8c9bfdcc",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/restore_from_csv.py",
+      "blob": "0f15db98caee76f17b878eb722e52d98ca7d0d34",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/calendar.py",
+      "blob": "12e496cb366e5dcf7ef675844ee8bc3023f99de3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/csv_io.py",
+      "blob": "6b391a074b8bf7786a0476f7a2d06b44aed0233b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/ecosystem.py",
+      "blob": "31f1d105334653ff6da62122c4e9e6de51f9ac5b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/grid.py",
+      "blob": "f40a5b94127879ba9830f6e33abcb7b13f62eb26",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/links.py",
+      "blob": "80ee87784d7bac92a9a3ea5273bb2eacb67985da",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/obsidian_steps.py",
+      "blob": "5c031f0185f20083d85743e3e63b61651d19396f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/occurrences.py",
+      "blob": "57e4a739d0699462527c656d64457eed89d7b0e6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/open_input.py",
+      "blob": "42dc9de38200b0ef12153fa9f65c138297db7963",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/owners.py",
+      "blob": "dee7d1f39ed46306716b69772e0d83bff91ce81f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/process_rows.py",
+      "blob": "63f66ea26a7e7512e0fee12ec609c909a6c498b9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/redmine.py",
+      "blob": "41695aced5da0c48711616d8a258097b4d783c80",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/synonyms.py",
+      "blob": "9ab339fb97905c6026968d970ec2031ad5ef6512",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/tasks.py",
+      "blob": "d619541f2ec4c9a937cbcd2a04bc1b962e49ac65",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/templates.py",
+      "blob": "3524aad4d3ddc834dc8c8458895805d7ca358650",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/routers/trash.py",
+      "blob": "7dbcc0e68cded27fab721e2692370775b7d1e0b3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/sample_data.py",
+      "blob": "4e04d8a3d32132890db0eefcc3b24a95ee1d4834",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/schemas.py",
+      "blob": "008f04c91e492e096dde7b867cc807d20fa893e3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/__init__.py",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/browser_window.py",
+      "blob": "7f5be132ddd142dff4ee2bfaf29239bf9b23e835",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/calendar_files.py",
+      "blob": "c4869b9ace933f943773a72f1692e084d07aed4f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/csv_io.py",
+      "blob": "9fc6ceadfd344947c79aa1949acc8047be8021f6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/note_paths.py",
+      "blob": "221166906025b220eb8d52e1f36abf88cf5692d0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/obsidian_export.py",
+      "blob": "0d0809a92453007a2b60af499ce0c82e6a7c6d8f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/obsidian_steps.py",
+      "blob": "7a6b9db3d8533fef389cbf91db23bc771501be15",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/occurrences.py",
+      "blob": "6ef8d5975b23f1eeed3ece90f1fa8e48ee972585",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/owners.py",
+      "blob": "ad0a1204f0010f7a6a9bd42a705f85a2bb877bbd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/process_rows.py",
+      "blob": "63924cc0bd2bea89daeea1054ff274912c0d966d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/process_schedule.py",
+      "blob": "4acd669e60017b3d992ca4d64cb385668701198c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/redmine.py",
+      "blob": "100d87d51ce3ba806f3fbbc6679e4a51de03ec56",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/redmine_notes.py",
+      "blob": "ace9ec30f8f79ce871636b9ff8dd56a5056faf6b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/task_text.py",
+      "blob": "46f6f34a06b4910a9a2c88d1d1757ef25e8eeb36",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/trash.py",
+      "blob": "586acd2c0d6a7f6f8ba1a68718ddeb032ad9b1f4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/update_sequence.py",
+      "blob": "e4e45e5d7ed95d322b4206189cd2e030881d3339",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/windows_ca.py",
+      "blob": "a397eab4690e6737bc91307331f7fabab85a68a7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/services/workdays.py",
+      "blob": "7fec6911cc57b161d0f81282d2109fbd4487ef18",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/conftest.py",
+      "blob": "534c76504ec8eca860b7e086a63f3aeb26c6f011",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_calendar_api.py",
+      "blob": "b4ab7747e354c960ff5ac969bf6175f414b0adb4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_compression.py",
+      "blob": "9aef125b54da6d2d11853ff72e07cd70fabb6330",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_csv_io.py",
+      "blob": "b2ac9c99d3d255b0bc9e8e1b189dff7725c184cd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_database_migration.py",
+      "blob": "f0a910b3119c3d8353e73028d98ec3b3c97ce27d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_ecosystem.py",
+      "blob": "83ef275d5a793a4034f41d854c7d70e54b2d4c12",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_grid.py",
+      "blob": "a4472f665cd65aac68cef2fde9d73dbd2d1d0e16",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_links.py",
+      "blob": "1168feffa03cdcf867548da955c2176cd49b5e81",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_obsidian.py",
+      "blob": "a3b48f3cc7c26b8c79cd55af19105188c70e9d58",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_obsidian_export_sync.py",
+      "blob": "37b8e9ed3accfe11da8d48fdf8342eb9300a649e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_obsidian_steps.py",
+      "blob": "1fad7fed540634f9e9c707d94ad64a28e6aee1d2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_occurrences.py",
+      "blob": "6e2575f86006eb495fddbe7417e4c66c232d672d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_open_input.py",
+      "blob": "83ec25cd4a3a5e342a5af85b0bae4e9eb85fbc7d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_owners.py",
+      "blob": "84d0ac6f55ea8b5c146a3051ee682e44e56eae81",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_process_rows.py",
+      "blob": "5a74baa0b3c23ff5c42f3d68056ae2644202e143",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_python_env.py",
+      "blob": "0e9093e6493ecfb2dc3e330c9ec6794b60d579fe",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_redmine.py",
+      "blob": "3e92866b4a889508b4fec3f7dbaad613eba868aa",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_redmine_windows_auth.py",
+      "blob": "713fa1cd1821b2a2b85b1a7736aa59501abc2fb3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_scripts.py",
+      "blob": "a2b23d10b88e9bafc06d4f48afe40f8ad9c8203c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_static_files.py",
+      "blob": "8d6e99813f22260fddec8b1d59b1ee7470613995",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_synonyms_api.py",
+      "blob": "687bc8e56ffca9ad2642980968d77e14bad9ac8f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_task_ids.py",
+      "blob": "965ca093261ca5fa8a04d1bab24a053bb686b1b8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_tasks.py",
+      "blob": "7a61695a10f530f1c4dbb3152b6c508b63e41a87",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_templates.py",
+      "blob": "66bd0e5ce5bbb265539d2e2fc3b77ec53de422fd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_trash.py",
+      "blob": "754e6500ab191d061104966cae94cb2bca884149",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_windows_ca.py",
+      "blob": "e40863c21049c8e9b163ed1ab2ab80cfb080ae10",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/tests/test_workdays.py",
+      "blob": "100bfc1c540c9ec4721779dbf1cc544355e3abd3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "backend/uv.lock",
+      "blob": "8c709d512a150cf7959009cc03d5a228b690b0d8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/CUSTOM_GANTT_COMPARISON.md",
+      "blob": "fb5d001c4cd98b2dd2a6328c33245877528b43ee",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/CUSTOM_GANTT_DESIGN.md",
+      "blob": "c5fe8930f71ce2e3c38ef094ffc775b2741e96e9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/SPECIFICATION.md",
+      "blob": "66ee8922a4a5fcc8028c2325c28e2cbb68078d53",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/SWITCHING_TO_CUSTOM_GANTT.md",
+      "blob": "4fff192633642407d292c242dd59ec8807bd26c7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/.gitignore",
+      "blob": "20c41b1f37ac77148ec8aa904f969906c0e88f10",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/README.md",
+      "blob": "dfd8646d5caadfcfb01f3645c6a9d670d219ca7e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/assets/ApiGuide-B6N_OBxl.js",
+      "blob": "981c8dcaca72b02e6ddecabe14531747ea1df081",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/assets/ApiGuide-DBI6Z26_.css",
+      "blob": "10f9a9ea554037fe93bb1ed350032b82a2733d47",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/assets/DiffViewer-C1jZvjJo.js",
+      "blob": "f421f17c2aaf1c568541fa10f2909c91d1744171",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/assets/DiffViewer-CXB8pZeC.css",
+      "blob": "dbb35271f58607b082c6f57969b0954f3fcb98a3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/assets/UniverSheet-Be1PCtJp.js",
+      "blob": "91d7cfdb4b800faa8133df440e4db1f05c2714b8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/assets/UniverSheet-Cfnhk_as.css",
+      "blob": "5d5454c961ee100f11f27971da86e35113b32998",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/assets/index-BifiX28Q.css",
+      "blob": "bb6d5a6c93c09af50b0c28779c8b79d6666c8cac",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/assets/index-COKDUbSt.js",
+      "blob": "3b91a9894ebb4c4ba6bda3f80e9d641f622a163c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/assets/workbox-window.prod.es5-BIl4cyR9.js",
+      "blob": "96f05e8784078ea604f39309cc80fbe82460edde",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/css.svg",
+      "blob": "031bccebc7a9848e726213100283e9211b29ce6c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/excalidraw.ico",
+      "blob": "e40a39d8dedd3a07cc37a2ef93f1d8a4ea6939ec",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/file.svg",
+      "blob": "13439d0fb78efa19f015c1d833d829d7c1bbe3f9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/folder.svg",
+      "blob": "3fb8b58ca4ffbd782b31c69f90ddb761a378a523",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/folder_open.svg",
+      "blob": "0f6728207d51dfe445538c7d4543d0a7292b4f2e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/folder_project.svg",
+      "blob": "2bc53dca854e56c94112bdaa9b1f33ad60695ec9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/folder_project_open.svg",
+      "blob": "fc8cb474a31f5ac24585052a1e4400f5b7c84c86",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/html.svg",
+      "blob": "52f3df8fc90b039f6427ec492bf198c393f978fa",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/image.svg",
+      "blob": "6ae019060a90e8a31dcf6edc427d0c02f224cf2e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/javascript.svg",
+      "blob": "786cdbfb9d1386e545cf541eccf651548131684f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/json.svg",
+      "blob": "2a36f1a33a6e8d32a8ea32dd2d8dee1bc13ce5c3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/markdown.svg",
+      "blob": "064473aa297394e07c020b991cb912bf542df361",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/pdf.svg",
+      "blob": "f41d8ccc56cfba73fd14c45460e9f3f1fbdc2557",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/python.svg",
+      "blob": "890e6a1e7da4de5ecb8bef654c302967f52ed3d6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/typescript.svg",
+      "blob": "0708a9102609ad356b9de69f84d1976d9ac0fefd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/url.svg",
+      "blob": "19f70f794caa57f8dfb045750da30fc876d2aee3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/catppuccin/zip.svg",
+      "blob": "a1909ffa739925adad5aeb34025bd548e311baea",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/icon-192x192.png",
+      "blob": "73567381d32b5f5c27a90714ef810c8f89d21274",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/icons/icon-512x512.png",
+      "blob": "0ef6f19ec2cda2c6b82df635b0d74142b96f2acb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/index.html",
+      "blob": "09d767995412056cf5f9ac1fa91ccef53f3d3dbe",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/manifest.webmanifest",
+      "blob": "cedadb827b6fe56ebf8776c94774604ad0e800d1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/sw.js",
+      "blob": "cf0471b40109dc13f1f2e59c3f551c2835c7dc6c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/vite.svg",
+      "blob": "e7b8dfb1b2a60bd50538bec9f876511b9cac21e3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/dist/workbox-f19dbf24.js",
+      "blob": "d18f258a1d5faa89bfad2d7542a966445fac1d25",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/eslint.config.js",
+      "blob": "b50d4e1fda482a15d2c5d962a8311ad0ec0b2c31",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/index.html",
+      "blob": "b1093cf4a0c3486847e0291174f234ded4829246",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "blob": "759a6dfc300658c8b5be5d5080e6d89e833335d0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/package.json",
+      "blob": "5bf390814e10fd2b3539f52459577c744524eb88",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/css.svg",
+      "blob": "031bccebc7a9848e726213100283e9211b29ce6c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/excalidraw.ico",
+      "blob": "e40a39d8dedd3a07cc37a2ef93f1d8a4ea6939ec",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/file.svg",
+      "blob": "13439d0fb78efa19f015c1d833d829d7c1bbe3f9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/folder.svg",
+      "blob": "3fb8b58ca4ffbd782b31c69f90ddb761a378a523",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/folder_open.svg",
+      "blob": "0f6728207d51dfe445538c7d4543d0a7292b4f2e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/folder_project.svg",
+      "blob": "2bc53dca854e56c94112bdaa9b1f33ad60695ec9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/folder_project_open.svg",
+      "blob": "fc8cb474a31f5ac24585052a1e4400f5b7c84c86",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/html.svg",
+      "blob": "52f3df8fc90b039f6427ec492bf198c393f978fa",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/image.svg",
+      "blob": "6ae019060a90e8a31dcf6edc427d0c02f224cf2e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/javascript.svg",
+      "blob": "786cdbfb9d1386e545cf541eccf651548131684f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/json.svg",
+      "blob": "2a36f1a33a6e8d32a8ea32dd2d8dee1bc13ce5c3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/markdown.svg",
+      "blob": "064473aa297394e07c020b991cb912bf542df361",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/pdf.svg",
+      "blob": "f41d8ccc56cfba73fd14c45460e9f3f1fbdc2557",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/python.svg",
+      "blob": "890e6a1e7da4de5ecb8bef654c302967f52ed3d6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/typescript.svg",
+      "blob": "0708a9102609ad356b9de69f84d1976d9ac0fefd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/url.svg",
+      "blob": "19f70f794caa57f8dfb045750da30fc876d2aee3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/catppuccin/zip.svg",
+      "blob": "a1909ffa739925adad5aeb34025bd548e311baea",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/icon-192x192.png",
+      "blob": "73567381d32b5f5c27a90714ef810c8f89d21274",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/icons/icon-512x512.png",
+      "blob": "0ef6f19ec2cda2c6b82df635b0d74142b96f2acb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/public/vite.svg",
+      "blob": "e7b8dfb1b2a60bd50538bec9f876511b9cac21e3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/App.css",
+      "blob": "aecfdeeeca7443337e5d4ca80d6d0340b4704b81",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "blob": "beac1cecaa443eb2311bdccd13718e775357be8d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/assets/react.svg",
+      "blob": "6c87de9bb3358469122cc991d5cf578927246184",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/ApiGuide/ApiGuide.css",
+      "blob": "5d35a675e5379f9f102281775991274f70207e2d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/ApiGuide/ApiGuide.tsx",
+      "blob": "8cc4086c426cf363082f04318295028aa7b620a4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/ContextMenu.tsx",
+      "blob": "2b9e4ff28599b55e74c42c71aa972a957137b5ef",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/CustomGantt.css",
+      "blob": "0479f91873955e2f777007941abe0b6fed985c7d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/CustomGantt.tsx",
+      "blob": "bb6a54ddfa5e039386ca4eb0a4cf0f47462ed1ed",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/CustomGanttModals.tsx",
+      "blob": "9e8e6fbafac489c85c5a27f99f17cb7735a435be",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/DateSettingModal.tsx",
+      "blob": "98e9d0683a5b4c5bed55c9f68d40a5c4aa6430a4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/LinkLayer.tsx",
+      "blob": "3c4ef6df5825433b6a47c176131ed1dbcccc50e8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/ScheduleAddModal.tsx",
+      "blob": "ef7e49d2c29f2f151ac2360a4302a129229a8969",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/SearchPanel.tsx",
+      "blob": "64ad0f15b674c88d3609d2dac37e4f138f32be84",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/StartDateField.tsx",
+      "blob": "2faae5e527a1b20524257f9f4c6746420ccb66be",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/TemplateInstantiateModal.tsx",
+      "blob": "6840fc9afcf3ec927d2bc42a9771aa2348308e47",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/ContextMenu.test.tsx",
+      "blob": "d8785e79a90b0b40e87ec3f983b67fe1d620600d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/CustomGantt.test.tsx",
+      "blob": "8e17e3940778ae607764dd2c8525f78f187756b4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/CustomGanttEditing.test.tsx",
+      "blob": "902889ca7b4ac8689bf4c4c811091576de9d360b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/CustomGanttMenus.test.tsx",
+      "blob": "11c3e81916e1e2e74a901638dade8910cb7ddd6b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/CustomGanttRedmine.test.tsx",
+      "blob": "7ae820788ec146b2ea4c66e351fa3e5d735da8a3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/CustomGanttRows.test.tsx",
+      "blob": "73149ae1d8efdc1efe5f86ef04b3a64d6085f570",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/CustomGanttSearch.test.tsx",
+      "blob": "9cc6817f3d3a4051c79b456428127cce6aaf0f57",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/TemplateInstantiateModal.test.tsx",
+      "blob": "5c35512e68fe6bdec05bd793875dfc6ffd894a10",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/contextMenuItems.test.ts",
+      "blob": "0384ec2806eb6797c44737d25e37ad025d31dead",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/customGanttTestProps.ts",
+      "blob": "e440739227ca210e9d27f26f2c4b1186a931bf7d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/dateShift.test.ts",
+      "blob": "6f98255d1a87a9a1d339c4463a51866fa52a4746",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/ganttCommands.test.ts",
+      "blob": "38c0488164d0002e7c7b4dd30b0e1e2ceccea254",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/linkGeometry.test.ts",
+      "blob": "0434e6e2e4e487b18cc9a81a7c29c66963b48ab4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/rowKeyboardMove.test.ts",
+      "blob": "d23263a2a23860e847bfe1ac9084152343974a3f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/rowModel.test.ts",
+      "blob": "ba542b71faec61ad699e9cdf5cb25c359046b248",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/taskSearch.test.ts",
+      "blob": "8df1bd37230d00a5cdf95f3a5adcb43e95fd5933",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/timeScale.test.ts",
+      "blob": "6a651e7f12815d46477843fb8e58feefd214de05",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/useLongPressContextMenu.test.tsx",
+      "blob": "bfadecd1d03df55e5b9821428e07276dbe58c18e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/useTaskHyperlinks.test.ts",
+      "blob": "ef0c055652ad7084f250999b9c948e2fd9a87ca0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/__tests__/useUndoStack.test.ts",
+      "blob": "b7177439ecec8942899576ee275fe5fec8db735a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/contextMenuItems.ts",
+      "blob": "ffc1840520efcd4594227ef7edb6334aee4bcee3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/dateShift.ts",
+      "blob": "7c0e721508c980c138869904bfa91357e21545f9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/ganttCommands.ts",
+      "blob": "fccb1b337aa4dea016115bef0d62a3e6921f3dc1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/linkGeometry.ts",
+      "blob": "68bf4f71a17399d993151cbed8a5f7ea47c8dc89",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/rowKeyboardMove.ts",
+      "blob": "9093f66be219e118ab0a378eda951bc53b32650a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/rowModel.ts",
+      "blob": "c96860e351fee432d8ccdc3495613f9f3b1a626a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/taskSearch.ts",
+      "blob": "bbc5211fca0a551ed84ca386ca907faa84229f2b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/timeScale.ts",
+      "blob": "d37fe14bba874379a7c591cf6859c209488ec4dc",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/useColumnWidths.ts",
+      "blob": "24c8dc14b178852f279e605cc9641687cd947e91",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/useCustomGanttKeyboard.ts",
+      "blob": "2d44e0a2488bdf7aaa17f5e7fd1845d6ea9da3fe",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/useGanttEditing.tsx",
+      "blob": "05aa9b63445044df92ea084274d111262009ebeb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/useGanttMenus.tsx",
+      "blob": "17b895d6bda0781a7a6e4b2212e76371a445a1d3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/useLongPressContextMenu.ts",
+      "blob": "f830ffe23893dd7b4bf37b9ebf5ca22ea1f40102",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/useOpenState.ts",
+      "blob": "74610dee8f9a060b5e16bb8e97eca3fc05d6a632",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/useRowDrag.ts",
+      "blob": "6fcf5e805e156679db492d5820f8bb5109c18cf9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/useSearchDrop.ts",
+      "blob": "da90dc738af569a2d470f7ede37121ac2ae4ad71",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/useStartShift.ts",
+      "blob": "27f2d21a7ec89b69a781685a3451dc67cc83bcc9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/useTaskHyperlinks.ts",
+      "blob": "4a665dad82caf9832c0a768fb23fccd95a050390",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/CustomGantt/useUndoStack.ts",
+      "blob": "663d8d878e3286817bbee8af240ae143ba29749d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/DialogHost/DialogHost.css",
+      "blob": "f6e9df12e5cf0cad9ab332a27f02d33aa65d925e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/DialogHost/DialogHost.test.tsx",
+      "blob": "374ac74483ec24b80c607a9804a8e038e0bff83b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/DialogHost/DialogHost.tsx",
+      "blob": "ab939e4a81e10339b1ff0741e5c7cac27f4ba115",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/DiffViewer/DiffViewer.css",
+      "blob": "3ff37ddbd12ae15f73ad6344fb0a545408fb2dde",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/DiffViewer/DiffViewer.test.tsx",
+      "blob": "78aa5057e774f36b036b30d09dec8ab81a9eba9d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/DiffViewer/DiffViewer.tsx",
+      "blob": "faeaa50f1a92c18680688457079bff701afd4230",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/GridDiffPanel/GridDiffPanel.css",
+      "blob": "30337bb6a2e0949001637b80f26a194b9f8e7309",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/GridDiffPanel/GridDiffPanel.test.tsx",
+      "blob": "18c450a5d38aa93c1bbf7b0b56438295e28cfca1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/GridDiffPanel/GridDiffPanel.tsx",
+      "blob": "2ca8d12abe69925ff5b2e8508eb3240e8566affd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/CalendarSettingsModal.test.tsx",
+      "blob": "abfd059f15d2c393f36e454706c4e6f192389d4c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/CalendarSettingsModal.tsx",
+      "blob": "dfa1d164fde3c0a91913326957c1e2a1c1a11218",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/CsvSyncSummaryModal.test.tsx",
+      "blob": "205b48f3381d2c9157bb6b0e71d96868685a73d9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/CsvSyncSummaryModal.tsx",
+      "blob": "c1f9957036a1ca2af5f3f6eb0e806ed117189e68",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/DayRangeInput.test.tsx",
+      "blob": "e7f11cc142eb5792683207df4bb9494b68142061",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/DayRangeInput.tsx",
+      "blob": "4a7000246caa6cdc3d7fbe38d8ffef3beff9e144",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/FilterPresetMenu.test.tsx",
+      "blob": "62c90fb8496a9d516cd6575520d6731a10989060",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/FilterPresetMenu.tsx",
+      "blob": "aae596e583b64f8ff90617e7237e2d4d0326081c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/HamburgerMenu.tsx",
+      "blob": "23dff37e898a453820238716a9199700135cb362",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/Header.css",
+      "blob": "465dac8e285f48b20e4d247f9da0386d8d040793",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/Header.test.tsx",
+      "blob": "4568257c8646e2d47bf30ef613a6c694e69ce98f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/Header.tsx",
+      "blob": "d1cc735b197cfc205fdd3b5af30125dd60a04d5e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/OptionButtonGroup.tsx",
+      "blob": "4e2d16fb55ad759d8526a7f9822ce2762fae3ab8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/OptionSelect.tsx",
+      "blob": "20a13439d2059cdb2914207ed3b4e9fdaf56b9b4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/OwnerSettingsModal.test.tsx",
+      "blob": "62acc1e170bb145a866e5c29f1ac72e6c092e9bf",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/OwnerSettingsModal.tsx",
+      "blob": "449099beef4d383bd5f18504acb3f5de6af1ef6b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/TemplateManagerModal.test.tsx",
+      "blob": "780cd5ea6183c0e68a256aaaf8a01e7e9640e8dc",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/TemplateManagerModal.tsx",
+      "blob": "b56d7ebcd8df07ba1102c1b1dc5eca59496baa0c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/TrashModal.test.tsx",
+      "blob": "b2a24986f87f6a57a9e12d3792ae9f4422aab82a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/TrashModal.tsx",
+      "blob": "378ce0acba5cda8bf1a1dc3ac130cbabc322c251",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Header/toolbarNavigation.ts",
+      "blob": "21268b83223fb6fe206b9c64265055663b15093b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Redmine/Redmine.css",
+      "blob": "f74ac30be5c7f689dc1c1347e059391b03c2b4d3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Redmine/Redmine.test.tsx",
+      "blob": "51e3cf0131f969133745d2c9c536c2a020552dfb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Redmine/RedmineRegisterPanel.tsx",
+      "blob": "f4a8fd5f6982630d6ee5f81126b3aa1c49340a9d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Redmine/RedmineSettingsModal.tsx",
+      "blob": "4955d4970b45f982c935d858226c1fe4c43401fb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/Redmine/RedmineSyncModal.tsx",
+      "blob": "c13f8167500295fb7d0e82e24db3ccc6bcece0af",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/UniverSheet/UniverSheet.css",
+      "blob": "2cf4cf884563c91e9e722a55e73f81c738f55bd9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/UniverSheet/UniverSheet.tsx",
+      "blob": "86e139fa2f2379727738b5a056996432803063e4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/UniverSheet/gridCells.test.ts",
+      "blob": "504c421745a0caaec65fe72633b64e9a73a1b730",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/UniverSheet/gridCells.ts",
+      "blob": "a6982959b3f809a2adcbe8a80e99d27c03728542",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/UniverSheet/gridColumns.ts",
+      "blob": "70ebf884d2a2211d797601c1ebbbf7206460880a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/UniverSheet/gridRows.test.ts",
+      "blob": "dfb897fee7eef928eeb754607eea5b7aed2ab08a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/UniverSheet/gridRows.ts",
+      "blob": "708f5fcef07f1d18b73e71eb52bde702c96272fd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/UniverSheet/gridTaskName.test.ts",
+      "blob": "8d91b7487994070b06dc19be77b432633928f075",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/components/UniverSheet/gridTaskName.ts",
+      "blob": "442be92d30c9933577aff39e0790ca90a25b7954",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/constants/gantt.ts",
+      "blob": "42413c9f1b974f48c578ac8147491e5d8b8bb133",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/contexts/ThemeContext.tsx",
+      "blob": "aaf8269f966935bd86e74c0638f98c8a8e770f7c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/contexts/useTheme.ts",
+      "blob": "10506772f7ecad1ddf4dd0b17a4c210bf316ef80",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/hooks/__tests__/useAppSettings.test.ts",
+      "blob": "7d1c0be7eea4b982e2d2128605088e982d5474ba",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/hooks/__tests__/useGanttData.test.ts",
+      "blob": "93a10772a798fa1183255b6ad82b1f542fee9684",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/hooks/__tests__/useGridStaging.test.ts",
+      "blob": "f9bb90b205da4038d03dffffe732192822750499",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/hooks/__tests__/useModal.test.tsx",
+      "blob": "7ffd12d2a5f256f3f95dfe2fad3f5e064bf03a0f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/hooks/__tests__/useOpenInputRequests.test.tsx",
+      "blob": "1cdd36261448d2425f5f415812706f3c9fb16aa6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/hooks/useAppSettings.ts",
+      "blob": "70a886fac87661f7d66b8ab4fa3f6d53452532bb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/hooks/useGanttData.ts",
+      "blob": "0a3b9c011067a855512ff2a1c3e77d8b29ecc3b9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/hooks/useGridStaging.ts",
+      "blob": "f2f096a239882621a0df94257bb6477d86d4f768",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/hooks/useLatestRef.ts",
+      "blob": "f7683085f28a1134f0a8f96e86e56af49badc3a6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/hooks/useLocalStorage.ts",
+      "blob": "2f799571e26e4ebdb2d42fa05b2c6a8c854700de",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/hooks/useModal.ts",
+      "blob": "2a472e50e837250b52aef32f7c419f4f3a9bfeeb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/hooks/useOpenInputRequests.ts",
+      "blob": "3931513a8e4b7efa5d9158336a16976a06f16266",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/hooks/useRedmineAutoCheck.ts",
+      "blob": "8bba91efb822b1d012d7f59635a21a9154c6d691",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/hooks/useSyncedState.ts",
+      "blob": "07779ded227ac24c3f329fffc2d18666a553c3c8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/index.css",
+      "blob": "c96b8d848bf2ab25c2f46969feedc94aa58de3ef",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "blob": "8b30ee450ea6001af9f69958f113fe369f713271",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/services/__tests__/api.test.ts",
+      "blob": "94bec2f8c71a22e987690b70abdd3e12799d65b2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/services/api.ts",
+      "blob": "13ca8ce55f33e24cb26260b5a8c691a7448af605",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/styles/gantt.css",
+      "blob": "db889f601a1f1e10fe4603f6cccbe1bde3cd0e1b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/styles/print.css",
+      "blob": "d9e3c8985eedc5118c795e29490e878da91f2a74",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/styles/variables.css",
+      "blob": "ca4241f11e53aa1f2fe07efbc23786b92725a692",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/types/diff.ts",
+      "blob": "a1e50e7cdc9a993e084d5579469aef972d72d585",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/types/gantt.ts",
+      "blob": "97be3fc910cdc2fb3c26672c23ecf284f2fdc134",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/__tests__/autoMoveTasks.test.ts",
+      "blob": "758b09093b20a58db463c82a33aa3bb83edd3740",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/__tests__/dateUtils.test.ts",
+      "blob": "708960a288564a8aeb29aff32b172c1870583026",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/__tests__/dayInput.test.ts",
+      "blob": "99afc9eb3eb2b26d9cebf64a4692638cd7723cf6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/__tests__/diffActions.test.ts",
+      "blob": "b40ac81b55b98cba681dc88f7724b04d07616163",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/__tests__/diffUtils.test.ts",
+      "blob": "8cb2abfca059b483a7c89a6563856a3ca8257b2e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/__tests__/filterUtils.test.ts",
+      "blob": "af85fcee77c94f6edc8ad74a579b6c3cb5ac3f0e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/__tests__/iconUtils.test.ts",
+      "blob": "1b1751eb95fa58d05ffa8d31a09967f084fdd5aa",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/__tests__/ime.test.ts",
+      "blob": "2dc2b2ddbc2553599e03915a0fe8c008acf420ef",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/__tests__/numberInput.test.ts",
+      "blob": "84af6bf1714956caec839e646d52504a88a34715",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/__tests__/occurrenceDiff.test.ts",
+      "blob": "54e1eadd6730aa56634acb34f1fe7125c53df0c5",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/__tests__/ownerStore.test.ts",
+      "blob": "469760509af37ad45fd3f8e161797f90602134e1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/__tests__/processRows.test.ts",
+      "blob": "fb2bf0d7e2c18cf32ed89b731220ca8095a62702",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/__tests__/workdays.test.ts",
+      "blob": "a1ff6bcf18a1200edd00e316fff84e0e305b18f2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/autoMoveTasks.ts",
+      "blob": "d2e68f017c5698b93c418b35d989a6a56868b219",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/dateUtils.ts",
+      "blob": "93e13cb5a34f83230b253a23709fcf3fdb3c9730",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/dayInput.ts",
+      "blob": "62ef52ca4d4947783848e6d9c19a1a61ffab7ec5",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/dialogs.ts",
+      "blob": "b4da9280389fc1d75caccd19e3287ef769a8e6b3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/diffActions.ts",
+      "blob": "3ce79902b57b1eff9f0817cae9bd41f2c88d840a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/diffUtils.ts",
+      "blob": "ce0f4838b57c604ce97112e86b2844e308e6fd9c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/filterPresets.ts",
+      "blob": "75ab031becc53df5916b9b1b4ac2e253ccbf9093",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/filterUtils.ts",
+      "blob": "e1970704b5c815aed6e5ed0ad87a4f5de805b460",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/hyperlinks.ts",
+      "blob": "830a1ccf8fcb84a197ec53cdf361e82b08527289",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/iconUtils.ts",
+      "blob": "2043bb2473becd8b24afceeefc140aa1e8a93354",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/ime.ts",
+      "blob": "2ffeec097412d5b57255bf72a1db2f770d9b7901",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/numberInput.ts",
+      "blob": "34a6a86ea19c63107a06d228cf2af782f6da5d99",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/occurrenceDiff.ts",
+      "blob": "6bb23a192a94da99007084ee07db68b2a7831f23",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/ownerStore.ts",
+      "blob": "30a45853f960b9521f7de77d68624dc200b5ed0f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/processRows.ts",
+      "blob": "f99d6168bcb21fce9b4b342f4a225ccce52754dd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/redmineStore.ts",
+      "blob": "f0d21cb60ee9cffc30a2feef81ec35c30b4a69cd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/redmineSync.ts",
+      "blob": "9475571b35da5d6a746208bb3ebb977993f1cb0c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/scheduleParser.test.ts",
+      "blob": "dee3a6ff4d98f04b9f686ef935a4a0731967deb5",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/scheduleParser.ts",
+      "blob": "c5560b3a5f6fda9b25d09eac13c3c78a730d3631",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/templateText.ts",
+      "blob": "e753978201da1ad8decd2f28bdb7da1ff3fafa7e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/utils/workdays.ts",
+      "blob": "4859a8e4b4db35fad5056069236efe02754e2326",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/src/vite-env.d.ts",
+      "blob": "f703c570a43b0d7875758a3c551d5931be59a622",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/tsconfig.app.json",
+      "blob": "a9b5a59ca647ca0102d2501b56cedd83ad7b6818",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "blob": "1ffef600d959ec9e396d5a260bd3f5b927b2cef8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/tsconfig.node.json",
+      "blob": "8a67f62f4ceebff3424e6e8cd4b3c25b17347546",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "blob": "3da70417b47982ffd3ee444494498abb45f5d531",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "obsidian/gantt-sync/main.js",
+      "blob": "5bd24e51fe287f79895234fc3c304de2a2d47f61",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "obsidian/gantt-sync/main.test.cjs",
+      "blob": "583cf5c60ec68f4d767cb13610684655960dae9e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "obsidian/gantt-sync/manifest.json",
+      "blob": "6c4a94da69539ada684c5fab0f0faedfb28d6d5d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "setup_windows.bat",
+      "blob": "5bec303d56127f4a0de054ffe10ece35311cbc51",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "start_app.bat",
+      "blob": "cfc9230272e2eae29f521cdf4643f610d4590bc2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "start_app.sh",
+      "blob": "ca16d6ae3d4ec5c6a19895d1de5131d70f294851",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "start_dev.bat",
+      "blob": "6d41ad985af8c1ac1de1b97c1ddeb840d89c90b4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "start_dev.sh",
+      "blob": "6692e18eb6554c5e90083c6d23767e52e6c08da3",
+      "mode": "100755",
+      "type": "blob"
+    }
+  ],
+  "signature": "fea06496abcdfdffcdb7eb93caa3b679cea600085c330b12dd989378ed3627f6"
+}

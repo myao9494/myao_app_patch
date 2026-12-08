@@ -4,24 +4,24 @@
   "packages": [
     {
       "repo_id": "excalidraw_myao9494",
-      "sequence": 8,
-      "manifest_path": "packages/excalidraw_myao9494/000008/manifest.json"
+      "sequence": 9,
+      "manifest_path": "packages/excalidraw_myao9494/000009/manifest.json"
     },
     {
       "repo_id": "obsidian-settings",
-      "sequence": 36,
-      "manifest_path": "packages/obsidian-settings/000036/manifest.json"
+      "sequence": 37,
+      "manifest_path": "packages/obsidian-settings/000037/manifest.json"
     },
     {
       "repo_id": "gantt_react_myao",
-      "sequence": 11,
-      "manifest_path": "packages/gantt_react_myao/000011/manifest.json"
+      "sequence": 12,
+      "manifest_path": "packages/gantt_react_myao/000012/manifest.json"
     },
     {
-      "repo_id": "visual-diff-tool",
-      "sequence": 15,
-      "manifest_path": "packages/visual-diff-tool/000015/manifest.json"
+      "repo_id": "opencode",
+      "sequence": 5,
+      "manifest_path": "packages/opencode/000005/manifest.json"
     }
   ],
-  "signature": "e3f1d857d7e46b237446f04959f446b318fb39d92e14af4250b8f1bbb37fca2a"
+  "signature": "f8df40cfb21a4d24fe0c3af00d59d62d21b9ea0efbbb311fca573834244551e6"
 }
