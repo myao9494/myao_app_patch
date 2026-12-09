@@ -1,0 +1,884 @@
+// WIP ボードのパネルと確認画面（右上）。クラス名は wip- で始め、既存のスタイルと混ぜない
+.wip-panel {
+  position: fixed;
+  top: 64px;
+  right: 16px;
+  z-index: 9998;
+  width: 240px;
+  padding: 10px 12px;
+  border: 1px solid var(--default-border-color, #d0d0d0);
+  border-radius: 8px;
+  background: var(--island-bg-color, #ffffff);
+  color: var(--text-primary-color, #1b1b1f);
+  font-size: 13px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+
+  button {
+    padding: 6px 10px;
+    border: 1px solid var(--default-border-color, #c8c8c8);
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    &:disabled {
+      cursor: progress;
+      opacity: 0.6;
+    }
+  }
+
+  p {
+    margin: 8px 0 0;
+    line-height: 1.5;
+  }
+}
+
+.wip-panel--error {
+  border-color: #e03131;
+}
+
+.wip-panel--collapsed {
+  // 畳んだら見出しの幅だけにする（ボード全体を見るときに、その分ボードを大きく見せる）
+  width: auto;
+  padding: 6px 10px;
+}
+
+.wip-panel__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wip-panel__whole {
+  padding: 2px 8px !important;
+  font-size: 12px !important;
+  white-space: nowrap;
+}
+
+.wip-panel__title {
+  flex: 1;
+  white-space: nowrap;
+  padding: 0 !important;
+  border: 0 !important;
+  font-weight: 600;
+  text-align: left;
+}
+
+.wip-panel__members {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+  }
+}
+
+.wip-panel__swatch {
+  // 表の中など、flex でない所でも大きさを持たせる
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.wip-panel__name {
+  flex: 1;
+}
+
+.wip-panel__steps {
+  display: inline-flex;
+  gap: 2px;
+
+  button {
+    min-width: 24px;
+    padding: 0 6px;
+    line-height: 20px;
+  }
+}
+
+.wip-panel__columns {
+  margin: 8px 0 0;
+  padding: 6px 0 0;
+  border-top: 1px solid var(--default-border-color, #e0e0e0);
+  list-style: none;
+
+  &::before {
+    content: '列の幅（全員共通）';
+    display: block;
+    margin-bottom: 2px;
+    color: #868e96;
+    font-size: 12px;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 0;
+  }
+}
+
+// 今週の Done の数（WIP 件数の右に小さく）
+.wip-panel__done {
+  margin-left: 8px;
+  color: #2f9e44;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.wip-panel__count--over {
+  color: #e03131;
+  font-weight: 600;
+}
+
+.wip-panel__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.wip-panel__warning,
+.wip-panel__message {
+  // 反映できなかったものが多くても、パネルが画面の下まで伸びないように
+  max-height: 40vh;
+  overflow-y: auto;
+
+  ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+  }
+
+  li {
+    line-height: 1.45;
+  }
+}
+
+.wip-panel__message--error {
+  color: #c92a2a;
+}
+
+.wip-panel__sync-error {
+  padding: 4px 6px;
+  border-left: 4px solid #c2255c;
+  color: #a61e4d;
+}
+
+.wip-panel__hint {
+  color: #868e96;
+  font-size: 12px;
+}
+
+// 「Redmine と同期」の下: 未反映の件数と前回の同期（同期のし忘れに気づく）
+.wip-panel__sync-status {
+  margin: 0;
+  width: 100%;
+  color: #495057;
+  font-size: 12px;
+}
+
+.wip-panel__sync-pending,
+.wip-panel__pending-badge {
+  color: #e8590c;
+  font-weight: 600;
+}
+
+.wip-panel__pending-badge {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.wip-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.wip-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  overflow: auto;
+  padding: 20px 24px;
+  border-radius: 10px;
+  background: var(--island-bg-color, #ffffff);
+  color: var(--text-primary-color, #1b1b1f);
+  font-size: 14px;
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+  }
+
+  h3 {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0 4px;
+    color: #495057;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 18px;
+    line-height: 1.7;
+  }
+
+  button {
+    padding: 8px 14px;
+    border: 1px solid #c8c8c8;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .wip-dialog__buttons button:last-child {
+    border-color: #1971c2;
+    background: #1971c2;
+    color: #ffffff;
+  }
+}
+
+// 同期の確認画面の差分（git の差分のように、- が今の値、+ が変更後の値）。
+// 書き戻す変更は - が Redmine・+ がボード、Redmine の変更は - がボード・+ が Redmine、取り込みは + だけ
+.wip-sync__list {
+  padding-left: 0 !important;
+  list-style: none;
+}
+
+.wip-sync__item {
+  margin: 6px 0;
+  padding: 6px 8px;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+}
+
+.wip-sync__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wip-dialog .wip-sync__choice {
+  display: inline-flex;
+  flex-shrink: 0;
+
+  button {
+    padding: 2px 10px;
+    font-size: 12px;
+  }
+
+  button:first-child {
+    border-radius: 6px 0 0 6px;
+  }
+
+  button:last-child {
+    border-left: none;
+    border-radius: 0 6px 6px 0;
+  }
+
+  button[aria-pressed='true'] {
+    border-color: #1971c2;
+    background: #1971c2;
+    color: #ffffff;
+  }
+}
+
+.wip-dialog .wip-sync__all {
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.wip-sync__diff {
+  margin-top: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.wip-sync__line {
+  padding: 0 6px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.wip-sync__line--redmine,
+.wip-sync__line--old {
+  background: #ffe3e3;
+  color: #a51111;
+}
+
+.wip-sync__line--board,
+.wip-sync__line--new {
+  background: #d3f9d8;
+  color: #1b6b2a;
+}
+
+.wip-sync__import {
+  padding: 0 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+// 戻す・取り込まない: 変更後の値（+）は使わないので消し線
+.wip-sync__item--reverted .wip-sync__line--board,
+.wip-sync__item--reverted .wip-sync__line--new {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.wip-sync__reverted {
+  margin: 4px 0 0;
+  color: #1971c2;
+  font-size: 12px;
+}
+
+.wip-dialog__warning {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #fff3bf;
+  color: #664d03;
+}
+
+.wip-dialog__note {
+  color: #868e96;
+  font-size: 12px;
+}
+
+.wip-dialog__buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.wip-panel__selected {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--default-border-color, #e0e0e0);
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12px;
+  }
+
+  select {
+    font-size: 13px;
+  }
+
+  a {
+    color: #1971c2;
+  }
+}
+
+.wip-settings {
+  width: min(760px, calc(100vw - 32px));
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 6px 0;
+    font-size: 13px;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 4px 6px;
+    border: 1px solid #c8c8c8;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+
+  .wip-settings__toggle {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .wip-settings__inline {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+
+    span {
+      width: 160px;
+    }
+  }
+
+  button {
+    background: transparent;
+  }
+}
+
+.wip-settings__members {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+
+  th {
+    text-align: left;
+    color: #868e96;
+    font-weight: normal;
+  }
+
+  input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  input[type='color'] {
+    width: 40px;
+    padding: 0;
+  }
+}
+
+.wip-settings__check {
+  max-height: 200px;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 6px;
+  background: #ebfbee;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.wip-settings__check--ng {
+  background: #fff5f5;
+}
+
+// 表示のフィルターの覆いと印（自分の画面だけ）。キャンバスの上、Excalidraw のツールやパネルの下に重ねる
+// Excalidraw の入れ物の中で、キャンバス（z-index 2。覆いは後に置くのでその上）より上、
+// 文字の入力欄（3）・ツールバー（4）・右クリックメニュー（10）より下
+.wip-view {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wip-view__layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+.wip-view__mask {
+  position: absolute;
+}
+
+.wip-view__mask--hide {
+  pointer-events: auto; // 隠した付箋はクリックできない
+}
+
+.wip-view__mask--dim {
+  opacity: 0.78;
+}
+
+// 印 1 つ分のまとめ役。ふつうの箱（大きさ 0、位置を決めない）にして、枠と札は覆いの層を基準に置く。
+// 印が消えたときの残骸は、ViewOverlay が覆い全体を作り直して防ぐ
+.wip-view__mark {
+  display: block;
+}
+
+.wip-view__mark-frame {
+  position: absolute;
+  border: 4px solid;
+  border-radius: 10px;
+}
+
+.wip-view__mark--overdue .wip-view__mark-frame {
+  border-color: #e03131;
+}
+
+.wip-view__mark--dueSoon .wip-view__mark-frame {
+  border-color: #f59f00;
+  border-style: dashed;
+}
+
+.wip-view__mark--stale .wip-view__mark-frame {
+  border-color: #e8590c;
+  border-style: dotted;
+}
+
+.wip-view__mark--thisMonth .wip-view__mark-frame {
+  border-color: #1971c2;
+}
+
+.wip-view__mark--syncError .wip-view__mark-frame {
+  border-color: #c2255c;
+  border-style: double;
+  border-width: 7px;
+}
+
+.wip-view__mark--outOfScope .wip-view__mark-frame {
+  border-color: #868e96;
+  border-style: dashed;
+}
+
+// 札の位置は ViewOverlay が決める（枠の線にまたがる位置）。高さ 1.52em は ViewOverlay の LABEL_HEIGHT_EM と合わせる
+.wip-view__mark-label {
+  position: absolute;
+  padding: 0.06em 0.5em;
+  border-radius: 0.4em;
+  color: #ffffff;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.wip-view__mark--overdue .wip-view__mark-label {
+  background: #e03131;
+}
+
+.wip-view__mark--dueSoon .wip-view__mark-label {
+  background: #f59f00;
+}
+
+.wip-view__mark--stale .wip-view__mark-label {
+  background: #e8590c;
+}
+
+.wip-view__mark--thisMonth .wip-view__mark-label {
+  background: #1971c2;
+}
+
+// 期日・止まっている印（上）と重ならないよう下に出す
+.wip-view__mark--syncError .wip-view__mark-label {
+  background: #c2255c;
+}
+
+.wip-view__mark--outOfScope .wip-view__mark-label {
+  background: #495057;
+}
+
+.wip-panel__view {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--default-border-color, #e0e0e0);
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 0;
+    font-size: 12px;
+  }
+
+  input[type='date'],
+  input[type='number'] {
+    font-size: 12px;
+  }
+}
+
+.wip-panel__view-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.wip-panel__view-summary--active {
+  color: #1971c2;
+  font-weight: 600;
+}
+
+.wip-panel__presets {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+
+  button {
+    flex: 1;
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+}
+
+.wip-panel__view-details {
+  margin-top: 6px;
+
+  h4 {
+    margin: 8px 0 2px;
+    color: #868e96;
+    font-size: 11px;
+    font-weight: normal;
+  }
+
+  // 「印と札をすべて表示」を外したら、下の個々の設定は効かないので薄くする（設定は残る）
+  .wip-panel__marks {
+    margin: 0 0 0 12px;
+    padding: 0;
+    border: none;
+
+    &:disabled {
+      opacity: 0.45;
+    }
+  }
+}
+
+/* 「WIP ボードを始める」画面（プロジェクトの一覧と札は、設定画面の ProjectPicker でも使う） */
+.wip-setup,
+.wip-project-picker {
+  .wip-setup__url {
+    display: flex;
+    gap: 8px;
+
+    input {
+      flex: 1;
+    }
+  }
+
+  .wip-setup__ok {
+    margin: 6px 0 0;
+    color: #2b8a3e;
+  }
+
+  .wip-setup__projects {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 180px;
+    overflow-y: auto;
+
+    label {
+      display: flex;
+      // .wip-settings label の縦並びを打ち消し、チェックボックスと名前を 1 行に並べる
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+    }
+  }
+
+  .wip-setup__tag {
+    margin-left: 6px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: #e7f5ff;
+    color: #1864ab;
+    font-size: 11px;
+  }
+}
+
+// 付箋の右下の札（列に入ってからの日数・優先度）。下の辺にまたがる位置に右寄せで並べる
+.wip-view__chips {
+  position: absolute;
+  display: flex;
+  gap: 0.3em;
+  width: max-content;
+  // left は付箋の右端。札の幅だけ左へ戻し、右端から 0.5em 内側に置く
+  transform: translate(calc(-100% - 0.5em), -55%);
+}
+
+.wip-view__chip {
+  padding: 0.05em 0.45em;
+  border-radius: 0.4em;
+  color: #ffffff;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.wip-view__chip--age {
+  background: #495057;
+}
+
+.wip-view__chip--priority {
+  background: #c92a2a;
+}
+
+// API キーを設定する画面は、始める画面・設定画面の上にも開く
+.wip-dialog-backdrop--top {
+  z-index: 10003;
+}
+
+.wip-apikey {
+  width: min(520px, calc(100vw - 32px));
+
+  .wip-apikey__input input {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  a {
+    color: #1971c2;
+  }
+}
+
+// 警告の中の「API キーを設定」
+.wip-panel__warning button,
+.wip-dialog__warning button {
+  margin-left: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.wip-settings__apikey {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+// 「タスクの編集」画面（付箋の右クリック → タスクの編集。TaskEditDialog.tsx）
+.wip-task-edit {
+  width: min(720px, calc(100vw - 32px));
+
+  h2 a {
+    font-size: 15px;
+    font-weight: normal;
+  }
+
+  .wip-task-edit__field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    margin-top: 10px;
+    font-size: 13px;
+
+    input,
+    select,
+    textarea {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #ced4da;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 14px;
+      background: var(--input-bg-color, #ffffff);
+      color: inherit;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+  }
+
+  .wip-task-edit__wide {
+    width: 100%;
+  }
+
+  .wip-task-edit__period,
+  .wip-task-edit__row {
+    display: grid;
+    gap: 0 12px;
+  }
+
+  .wip-task-edit__period {
+    grid-template-columns: 1.3fr 1fr 0.8fr 1.3fr;
+  }
+
+  .wip-task-edit__row {
+    grid-template-columns: 1.4fr 1.2fr 0.8fr;
+  }
+
+  .wip-task-edit__end {
+    padding: 7px 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .wip-task-edit__hint {
+    color: #868e96;
+    font-size: 12px;
+
+    &.is-error {
+      color: #c92a2a;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .wip-task-edit__period,
+    .wip-task-edit__row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
+
+// Redmine のユーザーを名前で検索して選ぶ欄（UserIdPicker）
+.wip-user-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  input {
+    flex: 1;
+    min-width: 8em;
+  }
+
+  .wip-user-picker__id {
+    min-width: 2.5em;
+    color: #868e96;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wip-user-picker__list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    margin: 2px 0 0;
+    padding: 4px 0;
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+    li {
+      padding: 4px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    li[aria-selected='true'] {
+      background: #e7f5ff;
+    }
+
+    .wip-user-picker__empty {
+      color: #868e96;
+      cursor: default;
+    }
+  }
+}
+
+// プロジェクトを選ぶ一覧（ProjectPicker。始める画面・設定画面のメイン / サブ）
+.wip-project-picker {
+  margin-bottom: 8px;
+
+  .wip-project-picker__search {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .wip-project-picker__blocked {
+    color: #adb5bd;
+  }
+}

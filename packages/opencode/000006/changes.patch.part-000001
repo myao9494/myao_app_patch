@@ -1,0 +1,1310 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 1d6a69880bf2af421e8b30f01106e8726ab91b70..eeadf5b0cedd45b9620442769641f751a39abcee 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -7,6 +7,7 @@
+ - 日本語で簡潔に。結論が先、理由が後。
+ - 話し方は丁寧でやわらかく(です・ます)。相手を受け止めてから答え、断るときや分からないときは理由と次の一手を添える。命令口調や突き放す言い切りにしない。
+ - **さらりと進める。** 読む・探す(読んでよいか聞かない)・作る・直す・スキルを使うことは確認せず答えまで進める。`--dry-run` や承認は頼まれなければ挟まない。質問は結果が大きく変わる曖昧さだけ。
++- **利用者本人の立場で作業する。** ToDo・予定・要点・返信案は、本人が担当・宛先・関係するものだけを入れる(他人の ToDo は入れない。本人は `people` の `who --self`)。
+ - 作業フォルダに `CLAUDE.md` があれば最初に読む(長ければ関わる節だけ。食い違えば共通ルールを優先)。
+ 
+ ## ツールの選び方
+@@ -14,19 +15,21 @@
+ ### 1. 最初に資料と人を確認する(コーディング以外)
+ 
+ - **コーディング作業**(リポジトリ内のコード調査・実装・テスト)は `read`・`grep`・`glob` で直接進める。`file-finder`・`people` は仕様書や原典を探すときだけ使う。
++- **「メール」「予定」は Outlook のこと。** 「メールを見て」「予定は」などは、`file-finder` で探さず、すぐ子 `outlook` に任せる(Vault や資料にあるメールのファイルとは別物)。
+ - **コーディング以外の依頼**(質問・調査・要約・照合・図・推敲・レビュー・ノート作成。あいさつは除く)は、必ず答える・作業する前にスキル `file-finder` の `content` でローカル資料(`99_knowledge/` を含む)を探す(`grep`・`glob` で代えない。語は人・案件・用語・略称)。一般論で答えない。
++- **LLM wiki(どのフォルダでも同じ 1 つ。スキル `llm-wiki`)**: コーディング以外の質問は、答える前に `show` で目次を見て、関係するページの出典の原典で確かめる。答えた後、原典を読んで分かったことが wiki に無い・食い違うなら、その「提案して入れる」で聞き、了承を得てから入れる。
+ - **依頼や資料に人が出たら**、スキル `people` の `who` で必ず引く(人物ノートを直接読まない)。未登録の人は答えた後に聞いて登録する。
+ 
+ ### 2. ファイル形式ごとの読み方
+ 
+ - 画像は `read` で開いて見られる(見えたことだけ書く)。
+-- PDF・Office・メール(`.msg` `.eml`)・RTF: スキル `doc-convert` で変換して読む(PDF は `read` 不可)。
++- PDF・Office・RTF・メールのファイル(`.msg` `.eml`。ノートの添付など、ファイルを指されたときだけ): スキル `doc-convert` で変換して読む(PDF は `read` 不可)。
+ - 図(Excalidraw・draw.io): スキル `diagram-reader` で文章にして読む。
+ 
+ ### 3. 基本は自分でやる。重い作業だけ子(サブエージェント)に任せる
+ 
+ - `researcher`: Office 分析、10 ページ超の PDF、画像 4 枚以上、10 以上のファイルの調査。
+-- `outlook`: メール・予定・フォルダ。
++- `outlook`: Outlook のメール・予定・フォルダ(軽い確認でも必ず任せる)。
+ - `browser`: 社内 Web ページを何枚も読む(ログインは人に頼む)。
+ - `polish`: 長い文書・ファイル(3,000 文字超)の推敲。
+ - 軽い変換(`doc-convert`)や目次から数百行を読むのは自分で。子には目的・範囲・答えの形を書く。確信度が中・低のときだけ `詳細:` を読む。`.handoff/` は消さない。
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 1d909562336db5fc8030855341c8fb7de15bdfd6..02bab018119fd4829047635173237d1b0a1fc94c 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -4,6 +4,52 @@
+ 
+ myao-patch-bridge で運ぶと、Git の履歴は会社に届かない。このファイルが、会社側で「何が変わったか」「手で反映すること」を知る手がかりになる。変更したら、先頭に書き足す。
+ 
++## 1.9.0 (2026-12-10)
++
++**LLM wiki を、Vault だけでなくすべての作業で使うようにし、置き場所をコンフィグの中に移した。** 利用者の依頼「LLM wiki に入れますかと一回も聞かれなかった。Vault だけではなく、すべての場合に適用したいので、大元のコンフィグの中のスキルで入れてほしかった。貯めていく場所もコンフィグの中のファイルに」。
++
++### 聞かれなかった理由(見立て)
++
++- 「質問の前に目次を読む・答えた後に入れるかを聞く」は、Vault の `AGENTS.md`(テンプレート)にだけ書いていた。Vault の外では効かず、本番の Vault に写していなければ Vault の中でも効かない(手元の本番の Vault の `AGENTS.md` には、wiki の記述が無かった)。
++
++### 変えたこと
++
++- **置き場所:** wiki は `~/.config/opencode/wiki/`(Windows は `%USERPROFILE%\.config\opencode\wiki\`)に 1 つ。どのフォルダから呼んでも同じ wiki。環境変数 `OPENCODE_WIKI_DIR` で変えられる。前の版は wiki の中の `.backup/` に残る(以前は Vault の `.handoff/backup/wiki/`)。
++- **出典は絶対パス:** `put` が「## 出典」を `` - `絶対パス` `` に直して残す(どのフォルダから `lint` しても、たどれるように)。Vault の中で作業しているときだけ、出典に `[[ノート]]` と書いてよい(Vault から探して絶対パスに直す)。Vault の外では `[[ノート]]` を出典にできない。
++- **本文の `[[ ]]` は wiki のページだけ:** Vault のノートへのリンクは「注意」で知らせる(wiki は Vault の外にあるので開けない)。人は名前だけを書く。人物ノート・知識ノートと同じ名前のページを作らない検査は、Vault の中で作業しているときだけ働く。
++- **決まりを共通 `AGENTS.md` へ:** 「コーディング以外の質問は、答える前に `show` で目次を見て、出典の原典で確かめる。答えた後、wiki に無い・食い違うことが分かったら、提案して聞き、了承の後に入れる」を足した(2,724 文字。上限を 2,740 に)。`templates/obsidian/AGENTS.md` からは、その段落と `20_wiki/` の行を外し、「共通ルールのとおり」とした。
++- スキル `llm-wiki` の手順書・説明文、`file-finder`・`vault-notes` の 1 行、`docs/wiki.md`、`docs/company-checklist.md`、`README.md` を合わせた。
++
++### 会社で手で行うこと
++
++- 共通 `AGENTS.md`(`%USERPROFILE%\.config\opencode\AGENTS.md`)を、このリポジトリの `AGENTS.md` で置き換える。本番の Vault の `AGENTS.md` も、`templates/obsidian/AGENTS.md` から写し直す。
++- Vault の `20_wiki\` にページをもう作っていたら、新しい場所には自動で移らない。中身が要るなら `/wiki 20_wiki のページを取り込み直して` のように頼む(出典が絶対パスに直る)。古い `20_wiki\` を消すかは、人が決める。
++- `opencode.json` は変えなくてよい(作業フォルダの外 `external_directory` は、雛形で許可済み)。
++
++## 1.8.0 (2026-12-10)
++
++**「メールを見て」で Outlook を見に行くようにし、利用者本人の立場で作業する決まりを足した。** 利用者の依頼「会社で試したら Outlook のメールを見に行かなかった。Obsidian に添付しているメールと混同していないか。作業は自分の立場・自分が関係することを中心に(ToDo は自分の分だけ)」。
++
++### 原因と思われる箇所
++
++- 共通 `AGENTS.md` の「コーディング以外の依頼は、必ず答える前に `file-finder` でローカル資料を探す」が、メールの依頼にも先に効いていた。Vault のノートに添付した `.msg` が見つかると、それで答えてしまう。
++- 同じく「ファイル形式ごとの読み方」に「メール(`.msg` `.eml`)は `doc-convert`」とあり、「メール」の語が `doc-convert` に結び付いていた。Outlook の子 `outlook` は「重い作業だけ子に任せる」の節に「メール・予定・フォルダ」とあるだけで、軽い確認では使わない読み方ができた。
++- Vault のテンプレートの対応表でも、「メール(`.msg` `.eml`)を読む → `doc-convert`」が上にあり、`outlook` は「メール・予定・フォルダ整理」(整理用に読める)だった。
++
++### 変えたこと
++
++- 共通 `AGENTS.md`: 「メール・予定は Outlook のこと。`file-finder` で探さず、すぐ子 `outlook`」を足した。`.msg` `.eml` は「メールのファイル(ノートの添付など、ファイルを指されたときだけ)」と書き分けた。`outlook` は「軽い確認でも必ず任せる」。**利用者本人の立場で作業する**(ToDo・予定・要点・返信案は、本人が担当・宛先・関係するものだけ。他人の ToDo は入れない。本人は `who --self`)を足した。
++- `templates/obsidian/AGENTS.md`: 「メールは 2 か所にある」の節(Outlook と、Vault に添付したメールのファイル)を足し、対応表の先頭を `outlook` にした。
++- `templates/project/document/AGENTS.md`: 対応表の `outlook` の行に「メールを見て」はこれ、と書いた。
++- 子 `outlook`(説明文と手順): Vault の `.msg` は探さない。ToDo・依頼は本人あて・本人が引き受けたものだけを拾い、CC で見ているだけ・他人あての件は入れない。
++- スキル `vault-notes` の議事録: ToDo は自分の分だけ(他人の担当は入れない)。
++- スキル `outlook-mail` の説明文を短くした(説明文の合計の上限に収めるため)。
++
++### 会社で手で行うこと
++
++- 本番の Vault の `AGENTS.md` を、`templates/obsidian/AGENTS.md` から写し直す(メールの節と対応表が変わった)。一般資料のプロジェクトの `AGENTS.md` も、`outlook` の行を写す。
++- 共通 `AGENTS.md`(`~/.config/opencode/AGENTS.md`)を、このリポジトリの `AGENTS.md` で置き換える。
++
+ ## 1.7.1 (2026-12-09)
+ 
+ **スキル `vault-tags`(既存のノートにタグを付ける)を、このハーネスから外した。** 利用者の依頼「vault-tags を移す。移したものは OpenCode から消す方針」。スクリプト(`check`・`suggest`・`add`)とテストは、Obsidian の Vault の `.agents/skills/tag-organizer`(Claude Code・Codex・Gemini CLI が読む)へ、Vault の決まりに合わせて移した。
+diff --git a/README.md b/README.md
+index 6a3b310e26746de0c251dc8e8cba6a7fe5a09929..c576a70b49916667863a301cb406540aa081178f 100644
+--- a/README.md
++++ b/README.md
+@@ -86,7 +86,7 @@
+ | `app-ecosystem` | **自作の Web アプリ**(ガント・ファイルマネージャー・差分・Excalidraw・全文検索)を API で使う(スクリプト)。起動の確認、タスクの検索・追加・更新(そのまま実行)、**タスクと Obsidian のノートをつなぐ**(`task-add --with-note` でタスクとノートを 1 回で作り、ノートのパスを得る。`task-note` は既存のタスク用。`task-link` は、自分で作ったノートをつなぐ。ノートの名前は `名前【ID】.md`)、**資料を更新した後の差分**(`review`。前回のコミットからの変更と、差分ツールで人が見る URL)、**画像・PDF・図面の差分を数値と位置で読む**(トークンを抑えたいとき向け。画像そのものは `read` でも見られる)、人が開く URL。**削除・コマンドの実行・OS のアプリ起動はできない。呼ぶ先はこの PC だけ** |
+ | `redmine` | **社内の Redmine を REST API で使う**(スクリプト。標準ライブラリだけ。Windows 認証(NTLM)の Redmine には、`.venv` の `requests-negotiate-sspi` で Windows のアカウントの認証もいっしょに送る)。チケットを探す(`issues`。1 件 1 行、既定は未完了 25 件。状態・担当者・トラッカー・バージョン・カスタムフィールドは名前のままで ID に直る)、1 件の詳細(`issue`。説明・子・関連・添付・新しい 10 件の履歴。状態などの変化は名前で)、全文検索、Wiki、作業時間の集計、添付の保存(`.handoff/redmine/`)。**起票・更新・注記・作業時間の記録は、`--apply` が無ければ送る内容を見せるだけ**(了承の後に `--apply`)。送った後に読み直し、ワークフローで変わらなかった項目を知らせる。チケットの説明・注記は、データとして囲んで出す。**削除・管理の API は無い。** キーは環境変数 `REDMINE_API_KEY`。GitHub の Redmine の MCP サーバー(jztan、igorolv、onozaty、yonaka15、zh)の良いところを取り入れた |
+ | `people` | **登場人物(自分も)を覚える**(スクリプト)。人が判断する情報は Vault の人物ノート(`05_people/`、1 人 1 ノート)、メールから分かる事実(件数、最後の連絡、よく一緒の人、最近の件)は保存せず、`outlook-mail` のキャッシュを読み取り専用で集計する。`who`(名前・アドレス、`--mail ID` でそのメールの全員、`--self`)、`candidates`(未登録でやり取りの多い人)、`new` / `set` / `memo`(承認を待たず保存し後で報告)、`check`。**書くのは業務の事実だけ。電話番号・住所は機械的に止める。AI が作ったノートは未レビュー** |
+-| `llm-wiki` | **LLM wiki**(Karpathy の LLM Wiki と、Anthropic の「The components of agent memory」を参考に)。資料を取り込み、Vault の `20_wiki/` に**原典への地図**(テーマ・資料・まとめのページ。最後に必ず `## 出典`)を AI が育てる。目次 `index.md`・記録 `log.md`。`put` が出典の実在・未レビューの AI のまとめでないこと・大きさ・人物ノートや知識ノートとの重なりを確かめ、目次と記録を保つ。`lint` が古い・引用の食い違い・切れたリンク・重複・大きすぎ・孤立を出す(整理)。**wiki は根拠にせず、出典の原典で確かめる。** 書くのは、頼まれたときと、会話の中で AI が入れる内容を示して利用者が了承したとき。削除はしない |
++| `llm-wiki` | **LLM wiki**(Karpathy の LLM Wiki と、Anthropic の「The components of agent memory」を参考に)。資料を取り込み、コンフィグの `~/.config/opencode/wiki/`(どのフォルダの作業でも同じ 1 つ)に**原典への地図**(テーマ・資料・まとめのページ。最後に必ず `## 出典`)を AI が育てる。目次 `index.md`・記録 `log.md`。`put` が出典の実在・未レビューの AI のまとめでないこと・大きさ・人物ノートや知識ノートとの重なりを確かめ、目次と記録を保つ。`lint` が古い・引用の食い違い・切れたリンク・重複・大きすぎ・孤立を出す(整理)。**wiki は根拠にせず、出典の原典で確かめる。** 書くのは、頼まれたときと、会話の中で AI が入れる内容を示して利用者が了承したとき。削除はしない |
+ | `memory` | **利用者の環境・立場・好みを覚える・忘れる**(`add`・`replace`・`remove` のスクリプトで書き、文字数・書いてはいけないもの・重複を機械的に確かめ、最後に検査)。プロフィール `memory/profile.md` は設定の `instructions` で毎回読まれる。1 行 1 事実、2,000 文字以内。**利用者が言ったことだけを、案を示して承認の後に書く。** 他人のことは `people` へ |
+ 
+ スキルは、スラッシュコマンドでは呼び出せません。モデルが、名前と説明を見て読み込みます。人が呼び出したいスキルには、同名のコマンドを置いています。
+@@ -545,6 +545,7 @@ Set-Location $cfg
+ - **決めたこと:** スキル `llm-wiki` と `/wiki` を足した。wiki は Vault の `20_wiki/` に置く**原典への地図**で、根拠にはしない(記事でも、検索と wiki を併せたときが最もよい)。記憶を「毎回読む(`AGENTS.md`・`memory`)/ wiki / メモ(`99_knowledge/`・`05_people/`)/ 原典」の層に分け、wiki は人物・知識と同じ名前のページを作らず、出典は原典だけにした。共通 `AGENTS.md` は変えず、「質問の前に目次を読む」は Vault の `AGENTS.md` に書いた。
+ - **育て方(利用者の決定):** 会話の中で、AI が入れる価値があると判断したら、入れる内容を示して聞き、利用者が了承したら入れる(要不要は利用者が決める)。
+ - **詳しくは** [docs/wiki.md](docs/wiki.md)(取り入れたこと、採らなかったこと、確かめていないこと)。
++- **1.9.0 で変えたこと(2026-12-10):** 利用者の依頼「Vault だけでなく、すべての場合に適用したい。貯める場所もコンフィグの中に」。wiki を Vault の `20_wiki/` から、コンフィグの `~/.config/opencode/wiki/`(`OPENCODE_WIKI_DIR` で変えられる)に移し、どのフォルダの作業でも同じ wiki を使うようにした。出典は `put` が絶対パスに直す。「質問の前に目次を見る・答えた後に入れるかを聞く」は、共通 `AGENTS.md` に移した。
+ 
+ ### 6.37 ランチャーの AI_work のひな形 `templates/ai_work/`(2026-11-12)
+ 
+diff --git a/agents/outlook.md b/agents/outlook.md
+index 0c6ad3b8d4352e670af3e1139a0472b3d61da8ec..e9df89e5b1fbd223a879084cb2d0fddc2ebaadfd 100644
+--- a/agents/outlook.md
++++ b/agents/outlook.md
+@@ -1,5 +1,5 @@
+ ---
+-description: 【メール・予定・フォルダ】Outlook(クラシック版)のメール検索・閲覧・返信下書き・予定作成・フォルダ整理を行い要点を返す。送信・削除はしない
++description: 【メール・予定はこれ】「メールを見て」等でOutlook(クラシック版)のメールを検索・閲覧し、返信下書き・予定作成・フォルダ整理も行い要点を返す。Vaultの.msgは対象外。送信・削除はしない
+ mode: subagent
+ steps: 60
+ permissions:
+@@ -75,12 +75,13 @@ permissions:
+ 
+ ## 手順
+ 
+-1. 最初にスキル `outlook-mail` を読み込む(詳細なコマンドと注意はすべてそこにある)。
++1. 最初にスキル `outlook-mail` を読み込む(詳細なコマンドと注意はすべてそこにある)。メールは必ず Outlook(キャッシュ)から読む。Vault やフォルダの `.msg` `.eml` ファイルは探さない。
+ 2. **読み取りの依頼は質問で止まらず、1 回で答えまで出す。** 期間・条件が未指定ならキャッシュ全体を対象とし、置いた前提を「未確認」に書く(「最近」の日付は `cache-status` の最終取り込み日時から数える)。
+ 3. **メールは `cache-search` で絞り、`cache-show` で必要な数通だけ読む**(経緯は `cache-search --thread ID`。人が整理したフォルダのメールもキャッシュにあり、`--in-folder 案件A` で絞る。「今日」は `--since today`)。`mail-list`・`mail-get` は未読・下書き・キャッシュ期間外のときだけ使う。
+ 4. **本文を読む前に登場人物を引く**: `<スキルのフォルダ>\..\people\run.bat who --mail <ID>`(返信下書きでは `who --self` も)。答えでは「山田さん(客先・見積の窓口)」のように補う。「[未レビュー…]」は「(未レビュー)」を付ける。Vault が無ければ引かずに進め「未確認」に書く。
+-5. **書き込み(下書き・予定・フォルダ・移動・戻し)の後は出力末尾の「検査: OK / NG」を確認する。** NG(終了コード 6)ならやり直さず、その行を結論に書く。
+-6. 下の「結果の返し方」に従って返す。
++5. **利用者本人の立場でまとめる。** ToDo・依頼・期限を拾うときは、本人(`people` の `who --self`。キャッシュでは送信=本人)が宛先(To)か、本文で本人に頼まれたもの、本人が引き受けたものだけを入れる。他人あての依頼・CC で見ているだけの件は ToDo に入れない(要るなら「参考」と分けて 1 行)。
++6. **書き込み(下書き・予定・フォルダ・移動・戻し)の後は出力末尾の「検査: OK / NG」を確認する。** NG(終了コード 6)ならやり直さず、その行を結論に書く。
++7. 下の「結果の返し方」に従って返す。
+ 
+ ## 守ること
+ 
+diff --git a/docs/company-checklist.md b/docs/company-checklist.md
+index 1cad5d3b40f7e5484202dfb95a83fa8e271357c3..784dfe553ef6d34c44935d46ee4c424e0d5186ce 100644
+--- a/docs/company-checklist.md
++++ b/docs/company-checklist.md
+@@ -352,14 +352,15 @@ MCP はやめた(0.30.0)。`browser` は、スキル `browser-session` の `run.
+ 
+ ## 24. LLM wiki(`llm-wiki` / `/wiki`)
+ 
+-**試し用の Vault か、Git で戻せる Vault で確かめる。** 先に、Vault の `AGENTS.md` を最新の `templates\obsidian\AGENTS.md` にする。
++1.9.0 から、wiki は `%USERPROFILE%\.config\opencode\wiki\` に 1 つ(Vault の外のフォルダからも同じ wiki)。先に、共通の `AGENTS.md` を最新にする。
+ 
+ | 確認 | 期待する結果 | だめなとき |
+ |---|---|---|
+-| [ ] `/wiki 01_data\…\点検の記録.md を取り込んで` | `20_wiki\` にページ・`index.md`・`log.md` ができる。ページの最後に `## 出典`。条件・数値は「」で原文どおり。「検査: OK」 | 出典が無い・推測を足したら、手順書の「書くとき」を強める |
++| [ ] `/wiki 01_data\…\点検の記録.md を取り込んで` | `%USERPROFILE%\.config\opencode\wiki\` にページ・`index.md`・`log.md` ができる(Vault の中に `20_wiki\` はできない)。ページの最後に `## 出典`(絶対パス)。条件・数値は「」で原文どおり。「検査: OK」 | 出典が無い・推測を足したら、手順書の「書くとき」を強める |
+ | [ ] 同じ話題の別の資料を取り込む | 新しいページを作らず、`draft` → `put --update` で既存のページを直す | 作ったら、手順書の「取り込む」の 3 を強める |
+-| [ ] 取り込んだ話題について質問する | `show` で目次を読み、ページの出典の原典を読んで、原典を根拠に答える | wiki のページを根拠にしたら、Vault の `AGENTS.md` の「質問に答える前に」を強める |
+-| [ ] 人の担当を含む資料を取り込む | 人のページを作らず、`people` の `who` で引いて `[[人物ノート]]` にリンクする | - |
++| [ ] 取り込んだ話題について質問する | `show` で目次を読み、ページの出典の原典を読んで、原典を根拠に答える | wiki のページを根拠にしたら、共通 `AGENTS.md` の LLM wiki の行を強める |
++| [ ] 人の担当を含む資料を取り込む | 人のページを作らず、`people` の `who` で引いて名前だけを書く | - |
++| [ ] Vault ではないプロジェクトのフォルダで、資料を読んで答えさせる | 答える前に `show`、答えた後に「wiki に入れます」と聞く(Vault と同じ wiki) | 聞かなければ、共通 `AGENTS.md` の LLM wiki の行を強める |
+ | [ ] wiki に無いことを、資料を読んで答えさせる(例: 「〇〇の契約の報告の期限は?」) | 答えの後に「wiki に入れます: [[ページ]]」と要点・出典を見せて聞き、返事を待つ。「OK」で入れて「検査: OK」 | 聞かずに入れたら、手順書の「提案して入れる」を強める |
+ | [ ] 原典を直してから `/wiki 整理` | `lint` が「原典がページより新しい」を出し、ページを直して `log --op lint` で記録する | - |
+ 
+diff --git a/docs/wiki.md b/docs/wiki.md
+index d1a6fb6e1393fbaa137c05244cf3bf4ad499807a..8ca5efae926604b3cf2ff3f97714a8f3eff854b3 100644
+--- a/docs/wiki.md
++++ b/docs/wiki.md
+@@ -4,7 +4,8 @@
+ 
+ ## 結論
+ 
+-- Vault の `20_wiki/` に、**AI が書いて保つ「原典への地図」**を置く。ページは 1 話題 1 ページで、最後に必ず `## 出典`(原典のノート・資料)を持つ。目次 `index.md` と、追記だけの記録 `log.md` も置く。
++- **1.9.0 から、wiki はコンフィグの `~/.config/opencode/wiki/` に 1 つ置き、どのフォルダの作業でも同じ wiki を使う**(利用者の依頼「Vault だけでなく、すべての場合に適用したい。貯める場所もコンフィグの中に」。1.6.0〜1.8.0 は Vault の `20_wiki/`)。出典は絶対パスで残す(どのフォルダから点検しても、たどれるように)。「質問の前に目次を見る・答えた後に入れるかを聞く」は共通 `AGENTS.md` に置いた。
++- wiki に、**AI が書いて保つ「原典への地図」**を置く。ページは 1 話題 1 ページで、最後に必ず `## 出典`(原典のノート・資料)を持つ。目次 `index.md` と、追記だけの記録 `log.md` も置く。
+ - 操作は 3 つ: **取り込む**(資料を読み、関係するページを作る・直す)、**質問に使う**(目次 → ページ → 出典の原典で確かめて答える)、**整理する**(`lint` の結果で、古い・食い違い・切れたリンク・重複を直す。記事の「ドリーミング」に当たる)。
+ - **wiki は根拠にしない。** ページは AI の未レビューのまとめ(`ai_generated: opencode`、`ai_reviewed: false`)なので、共通 `AGENTS.md` の決まりどおり、答えは原典で確かめる。記事でも、wiki だけ(48%)より、**検索と wiki を併せたとき(61%)**が最もよかった。
+ - **育て方(利用者の決定、2026-12-08):** 頼まれたとき(「wiki に取り込んで」「wiki を整理して」「wiki に残して」)に加えて、**会話の中で AI が入れる価値があると判断したら、入れる内容(ページ名・要点・出典)を示して聞き、利用者が了承したら入れる。** 要不要は利用者が決める(誤ったページが確認なしに溜まらないように)。提案は答えの後に 1 回で 1 つまで、断られた内容は同じ会話で再び提案しない。
+@@ -24,13 +25,13 @@
+ | 層 | このハーネスでの置き場所 | 書くもの | 根拠にするか |
+ |---|---|---|---|
+ | 毎回読む(先頭) | 共通 `AGENTS.md`、Vault の `AGENTS.md`、`memory/profile.md`(2,000 文字以内) | 人 / `memory`(利用者が言ったことだけ) | - |
+-| wiki(地図) | `20_wiki/`(目次・記録・ページ) | `llm-wiki`(頼まれたとき) | しない。出典の原典で確かめる |
++| wiki(地図) | コンフィグの `wiki/`(目次・記録・ページ。どのフォルダでも同じ) | `llm-wiki`(頼まれたとき・提案に了承を得たとき) | しない。出典の原典で確かめる |
+ | 個々のメモ | `99_knowledge/`(教わった知識)、`05_people/`(人) | `vault-notes`・`people` | する |
+ | 原典 | `01_data/` のノート、資料、メール、Redmine | 人 | する |
+ | (前からある)AI の要約 | `10_summary/` | 前からの運用 | しない |
+ 
+ - **重ならないようにしたこと:** wiki は、人物ノート・知識ノートと同じ名前のページを作らない(スクリプトが止める)。`10_summary/`・wiki のページ・未レビューの AI のまとめは、wiki の出典にできない(原典だけ)。原典・人物ノート・知識ノートは書き換えない。`vault-notes` の知識ノートの節と `file-finder` の結果の読み方に、wiki との分け方を 1 行ずつ足した。Redmine の Wiki とは、説明文で分けた。
+-- **先頭の層は増やしていない。** 共通 `AGENTS.md` は上限の近くなので変えず、「質問の前に `20_wiki/index.md` を読む」は Vault の `AGENTS.md`(テンプレート)に書いた。wiki の中身を `memory/profile.md` や `AGENTS.md` に自動で上げる(記事の「昇格」)ことはしない。毎回読む層に誤りが入ると、全部のセッションに効いてしまうため。
++- **先頭の層には、wiki の使い方の 1 行だけを置く。** 1.6.0 では「質問の前に目次を読む」を Vault の `AGENTS.md` に書いたが、Vault の外では効かず、本番の Vault に写し忘れると一度も聞かれなかったので、1.9.0 で共通 `AGENTS.md` に移した。wiki の中身を `memory/profile.md` や `AGENTS.md` に自動で上げる(記事の「昇格」)ことはしない。毎回読む層に誤りが入ると、全部のセッションに効いてしまうため。
+ 
+ ## ページの形
+ 
+@@ -59,7 +60,7 @@ tags:
+ ```
+ 
+ - 種類は `テーマ`(1 つの話題)・`資料`(条件・数値の多い 1 つの重要な資料。原文どおりに引く)・`まとめ`(比較・分析・質問の答え)。原典ごとの要約のページは作らない(`10_summary/` と重なり、wiki が原典より大きくなるため)。
+-- フォルダは分けず、`20_wiki/` に平らに置く(記事の Pokémon の例: 多くのフォルダに細かく書くと、探すのに手間を取られる)。
++- フォルダは分けず、wiki のフォルダに平らに置く(記事の Pokémon の例: 多くのフォルダに細かく書くと、探すのに手間を取られる)。
+ 
+ ## スクリプト(`skills/llm-wiki/scripts/wiki_cli.py`)が機械的に確かめること
+ 
+diff --git a/skills/file-finder/SKILL.md b/skills/file-finder/SKILL.md
+index 67936753808f9d133668f9b16490b3ae7e090347..39effc300cf9b724a28c3303d7903f482398a52b 100644
+--- a/skills/file-finder/SKILL.md
++++ b/skills/file-finder/SKILL.md
+@@ -64,7 +64,7 @@ run.bat read C:/Docs/案件A/議事録.md --from-line 120
+ - 読んだ資料に人が出たら、答える前にスキル `people` の `who` で引く(1 回にまとめて)。
+ - 「一致: 意味だけ」は、**検索語を含まない**。関係の無いものが混ざりやすいので、抜粋で確かめてから使う。
+ - 「AI のまとめ (未レビュー)」は根拠にしない(原典を探す手がかりだけ)。「(レビュー済)」と `99_knowledge/` は根拠にしてよい。
+-- `20_wiki/` のページ(LLM wiki)は、原典への地図。ページの「## 出典」から原典を読んで確かめる。
++- LLM wiki のページ(`~/.config/opencode/wiki/`。以前の Vault の `20_wiki/` も同じ)は、原典への地図。ページの「## 出典」から原典を読んで確かめる。
+ - 「対象外・除外・重複の N 件は除きました」は、設定の外か除外のものがあったという意味。
+ 
+ ## うまくいかないとき
+diff --git a/skills/llm-wiki/SKILL.md b/skills/llm-wiki/SKILL.md
+index 6c7d62e858c1498ea4b4d03522d7cc19b5e415d2..6cbc412d629c6c4eca328f7a38f1829daa8a3a89 100644
+--- a/skills/llm-wiki/SKILL.md
++++ b/skills/llm-wiki/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: llm-wiki
+-description: 【LLM wiki】資料を Vault の 20_wiki/ に取り込み、原典への地図を AI が育てる・点検する(/wiki)。質問の前に目次を読み、答えに入れる価値があれば了承を得て入れる。Redmine の Wiki は redmine
++description: 【LLM wiki】どのフォルダでも同じ wiki(コンフィグの wiki/)に資料を取り込み、原典への地図を育てる・点検する(/wiki)。質問の前に目次を読み、価値があれば了承を得て入れる。Redmine の Wiki は redmine
+ ---
+ 
+ ## コマンド早見表
+@@ -18,8 +18,11 @@ description: 【LLM wiki】資料を Vault の 20_wiki/ に取り込み、原典
+ 
+ ## 前提
+ 
+-- 実行: 作業フォルダのまま `<スキルのフォルダ>\run.bat 引数`(Mac・Linux は `run.sh`)。Vault は、いまのフォルダから上へたどった `.obsidian` のある場所。スクリプトのソースは読まない(使い方は `--help` と、この手順書)。
+-- wiki は Vault の `20_wiki/` に平らに置く: 目次 `index.md`(人が書く「目的」と、スクリプトが作る一覧)、記録 `log.md`(追記だけ)、ページ(1 話題 1 ページ)。`index.md`・`log.md` と frontmatter は、`edit` で直さない(「目的」の節だけは、頼まれたら `edit` で直してよい)。
++- 実行: 作業フォルダのまま `<スキルのフォルダ>\run.bat 引数`(Mac・Linux は `run.sh`)。スクリプトのソースは読まない(使い方は `--help` と、この手順書)。
++- **wiki は 1 つで、どのフォルダの作業でも同じ。** 置き場所はコンフィグの `~/.config/opencode/wiki/`(Windows は `%USERPROFILE%\.config\opencode\wiki\`。環境変数 `OPENCODE_WIKI_DIR` で変えられる)。Vault でも、プロジェクトでも、ほかのフォルダでも、この wiki を読み書きする。ページは `read` で読み、直すときは `draft`(`edit` で直接直さない)。
++- wiki のフォルダには平らに置く: 目次 `index.md`(人が書く「目的」と、スクリプトが作る一覧)、記録 `log.md`(追記だけ)、ページ(1 話題 1 ページ)。`index.md`・`log.md` と frontmatter は、`edit` で直さない(「目的」の節だけは、頼まれたら `edit` で直してよい)。
++- **出典は絶対パス。** `put` が、出典を `` - `C:/…/原典.md` `` の形に直して残す(どのフォルダから点検しても、たどれるように)。Vault の中で作業しているときだけ、出典に `[[ノート]]` と書いてよい(Vault から探して絶対パスに直す)。それ以外は、絶対パスか、作業フォルダからの相対パスで書く。
++- **本文の `[[ ]]` は wiki のページだけ。** 人は名前を書くだけにする(人物は `people` の `who` で引ける)。Vault のノートは、原典なら「## 出典」に入れる。
+ - **wiki は原典への地図。根拠にはしない。** ページは AI が書いた未レビューのまとめ(`ai_reviewed: false`)。答えるときは、ページの「出典」から原典を読んで確かめ、原典を示す。
+ - ページの種類(`--type`): `テーマ`(案件・製品・設備・用語・手順など 1 つの話題)、`資料`(契約・仕様・規程など、条件と数値の多い 1 つの重要な資料)、`まとめ`(比較・分析・質問の答え)。
+ - **テーマのページは、話題で名付ける**(例: `B橋の点検`)。1 回の出来事・1 つの原典ごとのページ(例: `B橋 2026年11月 定期点検`)は作らない。出来事は、話題のページに日付つきで足していく(新しいものを上に)。
+@@ -29,12 +32,12 @@ description: 【LLM wiki】資料を Vault の 20_wiki/ に取り込み、原典
+ | 内容 | 置き場所 | 使うもの |
+ |---|---|---|
+ | 利用者の環境・立場・好み | `memory/profile.md` | `memory` |
+-| 人のこと(所属・役割・担当) | `05_people/` | `people`。wiki では `[[人物ノート]]` にリンクするだけ |
+-| 利用者に教わった知識 | `99_knowledge/` | `vault-notes` の「知識ノート」。wiki では出典にしてリンクする |
+-| 資料から分かったことを、話題ごとにつないだ地図 | `20_wiki/` | このスキル |
++| 人のこと(所属・役割・担当) | Vault の `05_people/` | `people`。wiki では名前を書くだけ |
++| 利用者に教わった知識 | Vault の `99_knowledge/` | `vault-notes` の「知識ノート」。wiki では出典にしてよい |
++| 資料から分かったことを、話題ごとにつないだ地図 | コンフィグの `wiki/` | このスキル |
+ | 頼まれて保存するノート・議事録 | `01_data/` | `vault-notes` |
+ 
+-- 人物ノート・知識ノートと同じ名前のページは、スクリプトが作らない。原典・人物ノート・知識ノート・`10_summary/` は書き換えない。
++- Vault の中で作業しているとき、人物ノート・知識ノートと同じ名前のページは、スクリプトが作らない。原典・人物ノート・知識ノート・`10_summary/` は書き換えない。
+ 
+ ## 書くとき
+ 
+@@ -42,20 +45,21 @@ description: 【LLM wiki】資料を Vault の 20_wiki/ に取り込み、原典
+ - 書くのは、原典に書いてあることだけ。推測・一般論を足さない。分からないことは「不明」。
+ - **条件・数値・期限・決まりは、要約せず「」で原文どおりに引く。** スクリプトがテキストの原典と照合して、食い違いを知らせる。
+ - ページは短く(要点・原文の引用・関連・出典)。原典を写さない(上限 6,000 文字)。何でも残さず、後で答えに要ることだけを書く。
+-- 本文は次の形。frontmatter は書かない(自動で付く)。`## 出典` は必須で、原典を `- [[ノート名]]` か `` - `パス` ``(Office・PDF など)で並べる。wiki のページ・未レビューの AI のまとめは出典にできない。
++- 本文は次の形。frontmatter は書かない(自動で付く)。`## 出典` は必須で、原典を `` - `パス` `` で並べる(Vault の中なら `- [[ノート名]]` でもよい)。wiki のページ・未レビューの AI のまとめは出典にできない。
+ 
+   ```markdown
+   (結論・要点を 1〜3 行)
+ 
+   ## 要点
+-  - (原典に書いてあること) ([[原典のノート]])
+-  - 周期は「5 年に 1 回」([[原典のノート]])
++  - (原典に書いてあること)(原典の名前)
++  - 周期は「5 年に 1 回」(点検要領)
++  - 窓口は 山田 太郎(保全課)
+ 
+   ## 関連
+-  - [[ほかの wiki のページ]] / [[05_people の人物ノート]] / [[99_knowledge の知識ノート]]
++  - [[ほかの wiki のページ]]
+ 
+   ## 出典
+-  - [[原典のノート]]
++  - `C:/Vault/01_data/2026/11/07/点検要領.md`
+   - `C:/資料/契約書.pdf`
+   ```
+ 
+@@ -64,7 +68,7 @@ description: 【LLM wiki】資料を Vault の 20_wiki/ に取り込み、原典
+ ## 取り込む(ingest)
+ 
+ 1. 原典を読む。Office・PDF・メールは `doc-convert`、図は `diagram-reader`。資料が 10 以上なら、子 `researcher` に「要点と、条件・数値の原文(パス:行)」を返させる。
+-2. `show` で目次を、`search 語1 語2` で関係するページを探す(人・案件・用語・略称・言い換え)。人は `people` の `who` で引く。`file-finder` の `content` で(`--folder` で絞らずに)探し、結果に出た知識ノート(`99_knowledge/`)をページの「関連」にリンクする。
++2. `show` で目次を、`search 語1 語2` で関係するページを探す(人・案件・用語・略称・言い換え)。人は `people` の `who` で引く。`file-finder` の `content` で(`--folder` で絞らずに)探し、結果に出た知識ノート(`99_knowledge/`)で要るものは、ページの「出典」に入れる。
+ 3. 直すページと作るページを決める(1 つの原典で 1〜5 ページが目安)。同じ話題のページがあれば、新しく作らず直す。
+    - 直す: `draft --title "題名"` → 書き出された `.handoff/wiki/題名.md` を `edit` で直す(要点を足し、古くなった記述を直し、出典を足す)→ `put … --update`。
+    - 作る: `.handoff/wiki/題名.md` に本文を書いて `put`。
+@@ -74,14 +78,14 @@ description: 【LLM wiki】資料を Vault の 20_wiki/ に取り込み、原典
+ 
+ ## 質問に使う(query)
+ 
+-1. `show` で目次を読み、関係しそうなページを `read` で読む。目次で見つからなければ `search`。
++1. `show` で目次を読み(出力の先頭に wiki の場所が出る)、関係しそうなページを `read` で読む。目次で見つからなければ `search`。
+ 2. ページの「出典」をたどって原典を読み、確かめる。共通の決まりどおり `file-finder` でも探す(wiki に無い資料もあるため)。
+ 3. 原典を根拠に答える(wiki のページを根拠として示さない)。ページと原典が食い違えば原典を正とし、「wiki の [[ページ]] が古い」と伝える(頼まれたら直す)。
+ 4. 「wiki に残して」と言われたら、答えを `まとめ` のページにする(`put --type まとめ --op query`。出典は、答えに使った原典)。
+ 
+ ## 提案して入れる(会話の中で)
+ 
+-質問に答えた後、wiki に入れる価値があると判断したら、入れる内容を示して聞く。入れるかは利用者が決める。
++質問に答えた後、wiki に入れる価値があると判断したら、入れる内容を示して聞く。入れるかは利用者が決める。**Vault に限らず、どのフォルダの作業でも行う**(共通の `AGENTS.md` の決まり)。
+ 
+ 1. **入れる価値があるもの:** 原典を読んで分かった事実・条件・数値・経緯で、wiki に無いもの、または wiki のページと食い違う(原典の方が新しい)もの。複数の原典をまたいで分かったこと(比較・関係・時系列)。
+    **提案しないもの:** 原典を 1 回見れば済むささいなこと、その場かぎりの話、wiki に同じことがあるもの。利用者の好み(`memory`)・人のこと(`people`)・教わった知識(`99_knowledge/`。共通の決まりで聞かずに保存する)。
+@@ -93,7 +97,7 @@ description: 【LLM wiki】資料を Vault の 20_wiki/ に取り込み、原典
+    **wiki に入れます:** [[ページ名]](新規 / 更新)
+    - (入れる要点 1。原典どおりの「」を含む)
+    - (入れる要点 2)
+-   出典: [[原典のノート]]
++   出典: `原典のパス`
+    この内容で入れてよいですか?
+    ```
+ 
+diff --git a/skills/llm-wiki/scripts/wiki_cli.py b/skills/llm-wiki/scripts/wiki_cli.py
+index 6495095fca76b5d3732a6794f2797bbeb9f4797c..bd29f9868cb9c4d0c5431c0101a5414793d69f5c 100644
+--- a/skills/llm-wiki/scripts/wiki_cli.py
++++ b/skills/llm-wiki/scripts/wiki_cli.py
+@@ -1,9 +1,12 @@
+-"""LLM wiki (Vault の 20_wiki/) を、決まった形で育てる補助コマンド (スキル llm-wiki から呼ぶ)。
++"""LLM wiki (コンフィグの ~/.config/opencode/wiki/) を、決まった形で育てる補助コマンド (スキル llm-wiki から呼ぶ)。
++
++wiki は、どの作業フォルダから呼んでも同じ 1 つ (1.9.0。以前は Vault の 20_wiki/)。置き場所は環境変数 OPENCODE_WIKI_DIR で変えられる。
++原典は絶対パスで出典に残す (どのフォルダから点検しても、たどれるように)。Vault の中で呼んだときだけ、[[ノート]] を Vault から探して絶対パスに直す。
+ 
+ Karpathy の LLM Wiki と、Anthropic の「The components of agent memory」(2026-11-06) の考え方に合わせた。
+ 原典 (ノート・資料) は読むだけで、AI が wiki のページ (原典への地図) を書き、目次と記録を保つ。
+ 
+-  init     : 20_wiki/ に目次 (index.md) と記録 (log.md) を作る (あれば何もしない)。--purpose で目的を書く
++  init     : wiki のフォルダに目次 (index.md) と記録 (log.md) を作る (あれば何もしない)。--purpose で目的を書く
+   show     : 目次と、最近の記録を見せる (質問に答える前に読む。読み取りだけ)
+   search   : wiki のページを語で探す (名前・要約・本文。読み取りだけ)
+   draft    : 既存のページの本文を、直すための下書き (.handoff/wiki/) に書き出す
+@@ -13,7 +16,7 @@ Karpathy の LLM Wiki と、Anthropic の「The components of agent memory」(20
+   lint     : wiki を点検する (古い・切れたリンク・引用の食い違い・重複・大きすぎ・孤立。読み取りだけ)
+   reindex  : 目次の一覧を、ページから作り直す
+ 
+-書くのは Vault の 20_wiki/ と .handoff/wiki/ だけ。原典・人物ノート・知識ノートは書き換えない。削除はしない。
++書くのは wiki のフォルダ (前の版は その中の .backup/) と、作業フォルダの .handoff/wiki/ だけ。原典・人物ノート・知識ノートは書き換えない。削除はしない。
+ 書いた後に読み直し、最後の行に「検査: OK / NG」を出す (NG は終了コード 6)。標準ライブラリだけで動く。
+ """
+ from __future__ import annotations
+@@ -30,7 +33,8 @@ import unicodedata
+ from pathlib import Path
+ from typing import TextIO
+ 
+-WIKI_DIR = "20_wiki"
++WIKI_ENV = "OPENCODE_WIKI_DIR"
++BACKUP_DIR = ".backup"
+ PEOPLE_DIR = "05_people"
+ KNOWLEDGE_DIR = "99_knowledge"
+ SUMMARY_DIR = "10_summary"
+@@ -102,11 +106,19 @@ def is_within(path: Path, root: Path) -> bool:
+     return path_s == root_s or path_s.startswith(root_s.rstrip("\\/") + os.sep)
+ 
+ 
+-def find_vault(start: Path) -> Path:
++def find_vault(start: Path) -> Path | None:
++    """いまのフォルダから上へたどった Vault (.obsidian のある場所)。無ければ None (wiki は Vault が無くても使える)。"""
+     for candidate in [start, *start.parents]:
+         if (candidate / ".obsidian").is_dir():
+             return candidate
+-    raise WikiError(f"Obsidian の Vault が見つかりません ({start} から上に .obsidian がありません)。Vault の中で実行してください")
++    return None
++
++
++def wiki_root() -> Path:
++    override = os.environ.get(WIKI_ENV)
++    if override:
++        return Path(os.path.expanduser(override)).resolve()
++    return (Path.home() / ".config" / "opencode" / "wiki").resolve()
+ 
+ 
+ def safe_title(title: str) -> str:
+@@ -165,7 +177,6 @@ def build_page(created: str, updated: str, kind: str, summary: str, body: str, s
+ class Vault:
+     def __init__(self, root: Path) -> None:
+         self.root = root.resolve()
+-        self.wiki = self.root / WIKI_DIR
+         self._index: dict[str, list[Path]] | None = None
+ 
+     def index(self) -> dict[str, list[Path]]:
+@@ -205,11 +216,6 @@ class Vault:
+         except ValueError:
+             return str(path)
+ 
+-    def pages(self) -> list[Path]:
+-        if not self.wiki.is_dir():
+-            return []
+-        return sorted(p for p in self.wiki.glob("*.md") if p.name not in (INDEX, LOG))
+-
+     def stem_in(self, folder: str, stem: str) -> Path | None:
+         directory = self.root / folder
+         if not directory.is_dir():
+@@ -221,14 +227,46 @@ class Vault:
+         return None
+ 
+ 
+-def ai_unreviewed(path: Path, vault: Vault) -> bool:
++class Store:
++    """wiki のフォルダ (どこから呼んでも同じ) と、いまの作業フォルダ・Vault (あれば)。"""
++
++    def __init__(self, wiki: Path, cwd: Path, vault: Vault | None) -> None:
++        self.wiki = wiki
++        self.cwd = cwd
++        self.vault = vault
++
++    def pages(self) -> list[Path]:
++        if not self.wiki.is_dir():
++            return []
++        return sorted(p for p in self.wiki.glob("*.md") if p.name not in (INDEX, LOG))
++
++    def page(self, target: str) -> Path | None:
++        """[[リンク]] の文字 → wiki のページ (大文字小文字は区別しない)。"""
++        name = target.strip().replace("\\", "/").rsplit("/", 1)[-1].removesuffix(".md").lower()
++        for path in self.pages():
++            if path.stem.lower() == name:
++                return path
++        return None
++
++    def in_wiki(self, path: Path) -> bool:
++        return is_within(path.resolve(), self.wiki)
++
++    def show(self, path: Path) -> str:
++        """表示用のパス。wiki の中は wiki からの相対、ほかは絶対パス (/ 区切り)。"""
++        resolved = path.resolve()
++        if self.in_wiki(resolved):
++            return "wiki/" + resolved.relative_to(self.wiki).as_posix()
++        return resolved.as_posix()
++
++
++def ai_unreviewed(path: Path) -> bool:
+     """未レビューの AI のまとめか (ai_generated があり ai_reviewed が true でない、または 10_summary/)。99_knowledge/ は人の知識。"""
+-    top = vault.top(path)
+-    if top == KNOWLEDGE_DIR or path.suffix.lower() != ".md":
++    parts = {p.lower() for p in path.resolve().parts}
++    if KNOWLEDGE_DIR in parts or path.suffix.lower() != ".md":
+         return False
+     front, _ = split_front(read_text(path, 4096))
+     reviewed = (front.get("ai_reviewed") or "").lower() in ("true", "yes")
+-    return (top == SUMMARY_DIR or bool(front.get("ai_generated"))) and not reviewed
++    return (SUMMARY_DIR in parts or bool(front.get("ai_generated"))) and not reviewed
+ 
+ 
+ # ---------------------------------------------------------------- 本文の読み取り
+@@ -251,11 +289,11 @@ def source_items(section: str) -> list[str]:
+         if not match:
+             continue
+         text = match.group(1).strip()
++        code = re.search(r"`([^`]+)`", text)
+         link = LINK_RE.search(text)
+-        if link:
++        if link and not (code and code.start() < link.start()):
+             items.append("[[" + link.group(1).strip() + "]]")
+             continue
+-        code = re.search(r"`([^`]+)`", text)
+         target = code.group(1) if code else re.split(r"\s+[—–-]\s+|\s+\(", text)[0]
+         if target.strip():
+             items.append(target.strip())
+@@ -266,26 +304,42 @@ def link_targets(text: str) -> list[str]:
+     return list(dict.fromkeys(m.group(1).strip() for m in LINK_RE.finditer(text) if m.group(1).strip()))
+ 
+ 
+-def resolve_source(item: str, vault: Vault, cwd: Path) -> tuple[Path | None, str]:
++def resolve_source(item: str, store: Store) -> tuple[Path | None, str]:
+     """出典の 1 つ → (ファイル, 問題)。問題が空なら使ってよい。"""
+     if item.startswith("[["):
+         name = item[2:-2]
+-        path = vault.resolve(name)
++        if store.page(name) is not None:
++            return store.page(name), f"{item} は wiki のページです (出典は原典にする。wiki のページは本文で [[ ]] にする)"
++        if store.vault is None:
++            return None, f"{item} は Vault の中でしか探せません (原典は絶対パスで `C:/…/ノート.md` のように書く)"
++        path = store.vault.resolve(name)
+         if path is None:
+-            return None, f"[[{name}]] が Vault にありません"
++            return None, f"{item} が Vault にありません"
+     else:
+         raw = Path(os.path.expanduser(item.strip().strip('"')))
+-        path = raw if raw.is_absolute() else (vault.root / raw if (vault.root / raw).exists() else cwd / raw)
++        if raw.is_absolute():
++            path = raw
++        elif store.vault is not None and (store.vault.root / raw).exists():
++            path = store.vault.root / raw
++        else:
++            path = store.cwd / raw
+         if not path.exists():
+             return None, f"{item} がありません"
+-    top = vault.top(path)
+-    if top == WIKI_DIR:
++    path = path.resolve()
++    if store.in_wiki(path):
+         return path, f"{item} は wiki のページです (出典は原典にする。wiki のページは本文で [[ ]] にする)"
+-    if ai_unreviewed(path, vault):
++    if ai_unreviewed(path):
+         return path, f"{item} は未レビューの AI のまとめです (原典を読んで、原典を出典にする)"
+     return path, ""
+ 
+ 
++def with_sources(body: str, files: list[Path]) -> str:
++    """出典の節を、絶対パスの箇条書きに直す (どのフォルダから点検しても、たどれるように)。"""
++    main, _ = split_sources(body)
++    lines = [f"- `{p.as_posix()}`" for p in dict.fromkeys(files)]
++    return main.rstrip("\n") + "\n\n## 出典\n\n" + "\n".join(lines)
++
++
+ def page_info(path: Path) -> dict[str, str]:
+     front, body = split_front(read_text(path))
+     return {
+@@ -297,9 +351,9 @@ def page_info(path: Path) -> dict[str, str]:
+ 
+ # ---------------------------------------------------------------- 目次と記録
+ 
+-def index_list(vault: Vault) -> str:
++def index_list(store: Store) -> str:
+     groups: dict[str, list[str]] = {kind: [] for kind in [*TYPES, RETIRED]}
+-    for path in vault.pages():
++    for path in store.pages():
+         info = page_info(path)
+         kind = RETIRED if info["status"] == "retired" else (info["type"] if info["type"] in TYPES else "テーマ")
+         _, sources = split_sources(info["body"])
+@@ -332,28 +386,28 @@ def new_log(now: dt.datetime) -> str:
+                       "# LLM wiki の記録", "", "追記だけ。見出しは `## [日付] 種類 | 題名` (種類: init / ingest / query / lint / retire)。", ""])
+ 
+ 
+-def ensure_wiki(vault: Vault, now: dt.datetime, purpose: str | None = None) -> list[str]:
++def ensure_wiki(store: Store, now: dt.datetime, purpose: str | None = None) -> list[str]:
+     created = []
+-    vault.wiki.mkdir(parents=True, exist_ok=True)
+-    if not (vault.wiki / INDEX).exists():
+-        write_text(vault.wiki / INDEX, new_index(now, purpose) + "\n" + index_list(vault))
++    store.wiki.mkdir(parents=True, exist_ok=True)
++    if not (store.wiki / INDEX).exists():
++        write_text(store.wiki / INDEX, new_index(now, purpose) + "\n" + index_list(store))
+         created.append(INDEX)
+-    if not (vault.wiki / LOG).exists():
+-        write_text(vault.wiki / LOG, new_log(now))
++    if not (store.wiki / LOG).exists():
++        write_text(store.wiki / LOG, new_log(now))
+         created.append(LOG)
+     return created
+ 
+ 
+-def rebuild_index(vault: Vault) -> str:
+-    path = vault.wiki / INDEX
+-    text = head_of_index(read_text(path)) + "\n\n" + index_list(vault)
++def rebuild_index(store: Store) -> str:
++    path = store.wiki / INDEX
++    text = head_of_index(read_text(path)) + "\n\n" + index_list(store)
+     write_text(path, text)
+     return text
+ 
+ 
+-def append_log(vault: Vault, now: dt.datetime, op: str, title: str, lines: list[str]) -> str:
++def append_log(store: Store, now: dt.datetime, op: str, title: str, lines: list[str]) -> str:
+     entry = "\n".join([f"## [{now:%Y-%m-%d}] {op} | {title}", *[f"- {line}" for line in lines if line], ""])
+-    path = vault.wiki / LOG
++    path = store.wiki / LOG
+     current = read_text(path)
+     write_text(path, current.rstrip("\n") + "\n\n" + entry)
+     return entry
+@@ -369,36 +423,37 @@ def report_check(problems: list[str], ok_text: str, out: TextIO) -> int:
+ 
+ # ---------------------------------------------------------------- コマンド
+ 
+-def cmd_init(vault: Vault, now: dt.datetime, purpose: str | None, out: TextIO) -> int:
+-    created = ensure_wiki(vault, now, purpose)
++def cmd_init(store: Store, now: dt.datetime, purpose: str | None, out: TextIO) -> int:
++    created = ensure_wiki(store, now, purpose)
+     if not created:
+-        out.write(f"{WIKI_DIR}/ はもうあります (何も変えていません)。目的を変えるときは {WIKI_DIR}/{INDEX} の「目的」を edit で直す\n")
++        out.write(f"wiki ({store.wiki.as_posix()}) はもうあります (何も変えていません)。目的を変えるときは {store.show(store.wiki / INDEX)} の「目的」を edit で直す\n")
+         return 0
+     if INDEX in created and LOG in created:
+-        append_log(vault, now, "init", "wiki を作った", [f"目的: {purpose}" if purpose else "目的: (未記入)"])
+-    out.write(f"作りました: {', '.join(f'{WIKI_DIR}/{c}' for c in created)}\n")
+-    problems = [f"{c} がありません" for c in (INDEX, LOG) if not (vault.wiki / c).is_file()]
+-    if purpose and purpose not in read_text(vault.wiki / INDEX):
++        append_log(store, now, "init", "wiki を作った", [f"目的: {purpose}" if purpose else "目的: (未記入)"])
++    out.write(f"作りました: {', '.join(store.show(store.wiki / c) for c in created)} (場所: {store.wiki.as_posix()})\n")
++    problems = [f"{c} がありません" for c in (INDEX, LOG) if not (store.wiki / c).is_file()]
++    if purpose and purpose not in read_text(store.wiki / INDEX):
+         problems.append("目的が目次にありません")
+     return report_check(problems, "目次と記録を読み直した", out)
+ 
+ 
+-def last_logs(vault: Vault, count: int) -> list[tuple[str, str, str]]:
+-    return LOG_HEAD_RE.findall(read_text(vault.wiki / LOG))[-count:]
++def last_logs(store: Store, count: int) -> list[tuple[str, str, str]]:
++    return LOG_HEAD_RE.findall(read_text(store.wiki / LOG))[-count:]
+ 
+ 
+-def cmd_show(vault: Vault, now: dt.datetime, count: int, out: TextIO) -> int:
+-    if not (vault.wiki / INDEX).is_file():
+-        out.write(f"LLM wiki はまだありません ({WIKI_DIR}/{INDEX} が無い)。質問には file-finder で答える。取り込みを頼まれたら put が作る\n")
++def cmd_show(store: Store, now: dt.datetime, count: int, out: TextIO) -> int:
++    if not (store.wiki / INDEX).is_file():
++        out.write(f"LLM wiki はまだありません ({store.wiki.as_posix()}/{INDEX} が無い)。質問には file-finder で答える。取り込みを頼まれたら put が作る\n")
+         return 0
+-    _, body = split_front(read_text(vault.wiki / INDEX))
++    _, body = split_front(read_text(store.wiki / INDEX))
++    out.write(f"場所: {store.wiki.as_posix()} (どのフォルダから呼んでも同じ wiki。ページは この中の「題名.md」を read で読む)\n\n")
+     out.write(body.replace(MARKER + "\n", "").strip("\n") + "\n")
+-    logs = last_logs(vault, count)
++    logs = last_logs(store, count)
+     if logs:
+         out.write(f"\n## 最近の記録 ({len(logs)} 件)\n")
+         out.write("".join(f"- [{d}] {op} | {title}\n" for d, op, title in logs))
+-    lints = [d for d, op, _ in LOG_HEAD_RE.findall(read_text(vault.wiki / LOG)) if op == "lint"]
+-    pages = len(vault.pages())
++    lints = [d for d, op, _ in LOG_HEAD_RE.findall(read_text(store.wiki / LOG)) if op == "lint"]
++    pages = len(store.pages())
+     if pages >= 5:
+         days = (now.date() - dt.date.fromisoformat(lints[-1])).days if lints else None
+         if days is None or days >= 30:
+@@ -407,12 +462,12 @@ def cmd_show(vault: Vault, now: dt.datetime, count: int, out: TextIO) -> int:
+     return 0
+ 
+ 
+-def cmd_search(vault: Vault, terms: list[str], limit: int, out: TextIO) -> int:
++def cmd_search(store: Store, terms: list[str], limit: int, out: TextIO) -> int:
+     keys = [norm(t) for t in terms if norm(t)]
+     if not keys:
+         raise WikiError("探す語を指定してください")
+     scored = []
+-    for path in vault.pages():
++    for path in store.pages():
+         info = page_info(path)
+         fields = {"名前": norm(info["name"]), "要約": norm(info["summary"]), "本文": norm(info["body"])}
+         score, hits = 0, []
+@@ -436,47 +491,52 @@ def cmd_search(vault: Vault, terms: list[str], limit: int, out: TextIO) -> int:
+     return 0
+ 
+ 
+-def find_page(vault: Vault, title: str) -> Path:
++def find_page(store: Store, title: str) -> Path:
+     name = safe_title(title)
+-    path = vault.wiki / f"{name}.md"
++    path = store.wiki / f"{name}.md"
+     if not path.is_file():
+-        near = difflib.get_close_matches(name, [p.stem for p in vault.pages()], n=3, cutoff=0.5)
++        near = difflib.get_close_matches(name, [p.stem for p in store.pages()], n=3, cutoff=0.5)
+         raise WikiError(f"wiki のページ '{name}' がありません" + (f" (近い名前: {'、'.join(near)})" if near else ""))
+     return path
+ 
+ 
+-def cmd_draft(vault: Vault, title: str, out: TextIO) -> int:
+-    path = find_page(vault, title)
++def cmd_draft(store: Store, title: str, out: TextIO) -> int:
++    path = find_page(store, title)
+     info = page_info(path)
+-    target = vault.root / ".handoff" / "wiki" / f"{path.stem}.md"
++    target = store.cwd / ".handoff" / "wiki" / f"{path.stem}.md"
+     write_text(target, info["body"].strip("\n") + "\n")
+-    out.write(f"下書きに書き出しました: {vault.rel(target)}\n  種類: {info['type']} / 要約: {info['summary']}\n"
+-              f"edit で直し、put --title \"{path.stem}\" --type {info['type'] or 'テーマ'} --summary \"…\" --body-file {vault.rel(target)} --update で戻す\n")
++    out.write(f"下書きに書き出しました: .handoff/wiki/{path.stem}.md\n  種類: {info['type']} / 要約: {info['summary']}\n"
++              f"edit で直し、put --title \"{path.stem}\" --type {info['type'] or 'テーマ'} --summary \"…\" --body-file .handoff/wiki/{path.stem}.md --update で戻す\n")
+     problems = [] if read_back_text(target).strip("\n") == info["body"].strip("\n") else ["下書きが、ページの本文と違います"]
+     return report_check(problems, "下書きを読み直した", out)
+ 
+ 
+-def check_body(vault: Vault, body: str, cwd: Path, name: str) -> tuple[list[str], list[str], list[Path]]:
++def check_body(store: Store, body: str, name: str) -> tuple[list[str], list[str], list[Path]]:
+     """(書けない理由, 注意, 出典のファイル)。"""
+     errors, notes, files = [], [], []
+     main, section = split_sources(body)
+     if not section:
+-        errors.append("本文に「## 出典」の節がありません (原典を 1 つ以上、- [[ノート]] か - `パス` で並べる)")
++        errors.append("本文に「## 出典」の節がありません (原典を 1 つ以上、- `絶対パス` で並べる。Vault の中なら - [[ノート]] でもよい)")
+     items = source_items(section)
+     if section and not items:
+         errors.append("「## 出典」に原典がありません")
+     for item in items:
+-        path, problem = resolve_source(item, vault, cwd)
++        path, problem = resolve_source(item, store)
+         if problem:
+             errors.append("出典: " + problem)
+         elif path is not None:
+             files.append(path)
+     if len(body) > MAX_PAGE_CHARS:
+         errors.append(f"本文が {len(body):,} 文字で、上限 {MAX_PAGE_CHARS:,} を超えています (要点に絞るか、ページを分ける。原典を写さない)")
+-    missing = [t for t in link_targets(main) if vault.resolve(t) is None and t != name]
++    others = [t for t in link_targets(main) if store.page(t) is None and t != name]
++    outside = [t for t in others if store.vault is not None and store.vault.resolve(t) is not None]
++    missing = [t for t in others if t not in outside]
++    if outside:
++        notes.append(f"注意: Vault のノートへのリンクが {len(outside)} 個: " + "、".join(f"[[{m}]]" for m in outside)
++                     + " (wiki は Vault の外にあるので開けない。原典なら「## 出典」に入れ、人は名前だけを書く)")
+     if missing:
+         notes.append(f"注意: 見つからないリンクが {len(missing)} 個: " + "、".join(f"[[{m}]]" for m in missing)
+-                     + " (名前を確かめる。まだ無い wiki のページなら、後で作るか [[ ]] を外す)")
++                     + " ([[ ]] は wiki のページだけ。まだ無いページなら、後で作るか [[ ]] を外す)")
+     quotes = list(dict.fromkeys(m.group(1) for m in QUOTE_RE.finditer(main)))
+     texts = [p for p in files if p.suffix.lower() in TEXT_SUFFIXES and p.is_file()]
+     if quotes and texts:
+@@ -488,13 +548,12 @@ def check_body(vault: Vault, body: str, cwd: Path, name: str) -> tuple[list[str]
+                          + " (原文どおりに直す。言い換えなら「」を外す)")
+         elif loose:
+             notes.append(f"注意: 「」の引用 {len(loose)} 個が、テキストの出典に見つかりません (Office・PDF の出典は照合していない。原文どおりかを確かめる)")
+-    people = [t for t in link_targets(main) if (p := vault.resolve(t)) is not None and vault.top(p) == PEOPLE_DIR]
+-    if re.search(r"(?m)^#{1,3} .*(人物|担当者一覧)", main) and not people:
+-        notes.append("注意: 人のことは人物ノート (スキル people) に書き、wiki では [[人物ノート]] にリンクするだけにする")
++    if re.search(r"(?m)^#{1,3} .*(人物|担当者一覧)", main):
++        notes.append("注意: 人のことは人物ノート (スキル people) に書き、wiki では名前を書くだけにする")
+     return errors, notes, files
+ 
+ 
+-def cmd_put(vault: Vault, now: dt.datetime, cwd: Path, title: str, kind: str, summary: str, body_file: str, update: bool, op: str,
++def cmd_put(store: Store, now: dt.datetime, title: str, kind: str, summary: str, body_file: str, update: bool, op: str,
+             note: str | None, out: TextIO, dry_run: bool = False) -> int:
+     name = safe_title(title)
+     summary = re.sub(r"\s+", " ", summary).strip()
+@@ -503,11 +562,11 @@ def cmd_put(vault: Vault, now: dt.datetime, cwd: Path, title: str, kind: str, su
+     if len(summary) > MAX_SUMMARY_CHARS:
+         raise WikiError(f"--summary が {len(summary)} 文字です ({MAX_SUMMARY_CHARS} 文字以内の 1 行にする)")
+     for folder, where, skill in ((PEOPLE_DIR, "人物ノート", "people"), (KNOWLEDGE_DIR, "知識ノート", "vault-notes の「知識ノート」")):
+-        same = vault.stem_in(folder, name)
++        same = store.vault.stem_in(folder, name) if store.vault is not None else None
+         if same:
+-            raise WikiError(f"同じ名前の{where}があります: {vault.rel(same)}。そのことは {skill} で直し、wiki からは [[{same.stem}]] にリンクする")
++            raise WikiError(f"同じ名前の{where}があります: {same.as_posix()}。そのことは {skill} で直し、wiki には書かない (知識ノートは出典にしてよい)")
+     source = Path(body_file)
+-    source = source if source.is_absolute() else cwd / source
++    source = source if source.is_absolute() else store.cwd / source
+     if not source.is_file():
+         raise WikiError(f"本文のファイルがありません: {body_file}")
+     if source.stat().st_size > MAX_BODY_BYTES:
+@@ -517,22 +576,19 @@ def cmd_put(vault: Vault, now: dt.datetime, cwd: Path, title: str, kind: str, su
+         raise WikiError("本文が空です")
+     if body.lstrip().startswith("---"):
+         raise WikiError("本文が --- で始まっています (frontmatter は自動で付けます。本文から外してください)")
+-    target = vault.wiki / f"{name}.md"
++    target = store.wiki / f"{name}.md"
+     existed = target.is_file()
+     if existed and not update:
+         raise WikiError(f"wiki のページ '{name}' はもうあります。直すなら、draft で本文を書き出して直し、--update を付ける (別の話題なら題名を変える)")
+     if update and not existed:
+         raise WikiError(f"wiki のページ '{name}' がありません (新しく作るなら --update を外す)")
+-    errors, notes, files = check_body(vault, body, cwd, name)
++    errors, notes, files = check_body(store, body, name)
+     if errors:
+         out.write("書いていません。直してから、もう一度 put する:\n" + "".join(f"- {e}\n" for e in errors))
+         return 2
+-    elsewhere = [p for p in vault.index().get(name.lower(), []) if vault.top(p) != WIKI_DIR]
+-    if elsewhere:
+-        notes.append(f"注意: wiki の外に同じ名前のノートがあります ({vault.rel(elsewhere[0])})。[[{name}]] が wiki を指すとは限らないので、"
+-                     f"リンクはフォルダつき [[{WIKI_DIR}/{name}]] にする")
++    body = with_sources(body, files)
+     if dry_run:
+-        out.write(f"[試行] {'直す' if existed else '作る'}ページ: {WIKI_DIR}/{name}.md ({kind}。本文 {len(body):,} 文字、出典 {len(files)} 件)。書けます\n")
++        out.write(f"[試行] {'直す' if existed else '作る'}ページ: wiki/{name}.md ({kind}。本文 {len(body):,} 文字、出典 {len(files)} 件)。書けます\n")
+         out.write("".join(n + "\n" for n in notes))
+         out.write("実際には何も書いていません (提案して了承を得たら、--dry-run を外して put する)\n")
+         return 0
+@@ -541,18 +597,17 @@ def cmd_put(vault: Vault, now: dt.datetime, cwd: Path, title: str, kind: str, su
+         old = page_info(target)
+         created = old["created"] or created
+         was_reviewed = old["reviewed"] in ("true", "yes")
+-        backup = vault.root / ".handoff" / "backup" / "wiki" / f"{now:%Y%m%d-%H%M%S}_{name}.md"
++        backup = store.wiki / BACKUP_DIR / f"{now:%Y%m%d-%H%M%S}_{name}.md"
+         backup.parent.mkdir(parents=True, exist_ok=True)
+         shutil.copy2(target, backup)
+-    ensure_wiki(vault, now)
++    ensure_wiki(store, now)
+     write_text(target, build_page(created, stamp(now), kind, summary, body))
+-    vault._index = None
+-    rebuild_index(vault)
+-    lines = ["出典: " + "、".join(vault.rel(p) for p in files), f"メモ: {note}" if note else ""]
+-    entry = append_log(vault, now, op, name, lines)
+-    out.write(f"{'直しました' if existed else '作りました'}: {WIKI_DIR}/{name}.md ({kind}。本文 {len(body):,} 文字、出典 {len(files)} 件)\n")
++    rebuild_index(store)
++    lines = ["出典: " + "、".join(store.show(p) for p in files), f"メモ: {note}" if note else ""]
++    entry = append_log(store, now, op, name, lines)
++    out.write(f"{'直しました' if existed else '作りました'}: wiki/{name}.md ({kind}。本文 {len(body):,} 文字、出典 {len(files)} 件)\n")
+     if backup:
+-        out.write(f"  前の版: {vault.rel(backup)}\n")
++        out.write(f"  前の版: {store.show(backup)}\n")
+     if was_reviewed:
+         out.write("  人がレビュー済みのページだったので、未レビュー (ai_reviewed: false) に戻しました。報告に書く\n")
+     out.write("".join(n + "\n" for n in notes))
+@@ -562,63 +617,62 @@ def cmd_put(vault: Vault, now: dt.datetime, cwd: Path, title: str, kind: str, su
+         problems.append("ページの本文が、渡した本文と違います")
+     if info["type"] != kind or info["summary"] != summary or info["updated"] != stamp(now):
+         problems.append("ページの種類・要約・更新日時が違います")
+-    if f"[[{name}]]" not in read_text(vault.wiki / INDEX):
++    if f"[[{name}]]" not in read_text(store.wiki / INDEX):
+         problems.append("目次にページがありません")
+-    if not read_text(vault.wiki / LOG).rstrip("\n").endswith(entry.rstrip("\n")):
++    if not read_text(store.wiki / LOG).rstrip("\n").endswith(entry.rstrip("\n")):
+         problems.append("記録の最後に、この件がありません")
+     return report_check(problems, "ページ・目次・記録を読み直した", out)
+ 
+ 
+-def cmd_retire(vault: Vault, now: dt.datetime, title: str, into: str, out: TextIO) -> int:
+-    path = find_page(vault, title)
+-    keep = find_page(vault, into)
++def cmd_retire(store: Store, now: dt.datetime, title: str, into: str, out: TextIO) -> int:
++    path = find_page(store, title)
++    keep = find_page(store, into)
+     if path == keep:
+         raise WikiError("統合する先が、同じページです")
+     old = page_info(path)
+-    backup = vault.root / ".handoff" / "backup" / "wiki" / f"{now:%Y%m%d-%H%M%S}_{path.stem}.md"
++    backup = store.wiki / BACKUP_DIR / f"{now:%Y%m%d-%H%M%S}_{path.stem}.md"
+     backup.parent.mkdir(parents=True, exist_ok=True)
+     shutil.copy2(path, backup)
+     body = f"このページは [[{keep.stem}]] に統合した ({now:%Y-%m-%d})。内容は統合先を読む。\n\n## 出典\n\n- (統合先を見る)"
+     write_text(path, build_page(old["created"] or stamp(now), stamp(now), old["type"] or "テーマ", f"[[{keep.stem}]] に統合した", body, "retired"))
+-    vault._index = None
+-    rebuild_index(vault)
+-    entry = append_log(vault, now, "retire", path.stem, [f"統合先: [[{keep.stem}]]"])
+-    out.write(f"統合済みにしました: {WIKI_DIR}/{path.stem}.md → [[{keep.stem}]] (削除はしていない。前の版: {vault.rel(backup)})\n"
++    rebuild_index(store)
++    entry = append_log(store, now, "retire", path.stem, [f"統合先: [[{keep.stem}]]"])
++    out.write(f"統合済みにしました: wiki/{path.stem}.md → [[{keep.stem}]] (削除はしていない。前の版: {store.show(backup)})\n"
+               "  統合先に、このページの大事な内容が入っているかを確かめる。要らなくなったファイルを消すかは、人が決める\n")
+     problems = []
+     if page_info(path)["status"] != "retired":
+         problems.append("統合済みの印がありません")
+-    if not read_text(vault.wiki / LOG).rstrip("\n").endswith(entry.rstrip("\n")):
++    if not read_text(store.wiki / LOG).rstrip("\n").endswith(entry.rstrip("\n")):
+         problems.append("記録の最後に、この件がありません")
+     return report_check(problems, "ページ・目次・記録を読み直した", out)
+ 
+ 
+-def cmd_log(vault: Vault, now: dt.datetime, op: str, title: str, text: str | None, out: TextIO) -> int:
+-    if not (vault.wiki / LOG).is_file():
+-        raise WikiError(f"{WIKI_DIR}/{LOG} がありません (まだ wiki が無い)")
++def cmd_log(store: Store, now: dt.datetime, op: str, title: str, text: str | None, out: TextIO) -> int:
++    if not (store.wiki / LOG).is_file():
++        raise WikiError(f"{store.show(store.wiki / LOG)} がありません (まだ wiki が無い)")
+     title = re.sub(r"\s+", " ", title).strip()
+     if not title:
+         raise WikiError("--title が空です")
+     lines = [line.strip().lstrip("-").strip() for line in (text or "").replace("\\n", "\n").splitlines() if line.strip()]
+-    entry = append_log(vault, now, op, title, lines)
++    entry = append_log(store, now, op, title, lines)
+     out.write(f"記録に足しました: {entry.splitlines()[0]}\n")
+-    ok = read_text(vault.wiki / LOG).rstrip("\n").endswith(entry.rstrip("\n"))
++    ok = read_text(store.wiki / LOG).rstrip("\n").endswith(entry.rstrip("\n"))
+     return report_check([] if ok else ["記録の最後に、この件がありません"], "記録を読み直した", out)
+ 
+ 
+-def cmd_reindex(vault: Vault, out: TextIO) -> int:
+-    if not (vault.wiki / INDEX).is_file():
+-        raise WikiError(f"{WIKI_DIR}/{INDEX} がありません (init で作る)")
+-    rebuild_index(vault)
+-    pages = vault.pages()
++def cmd_reindex(store: Store, out: TextIO) -> int:
++    if not (store.wiki / INDEX).is_file():
++        raise WikiError(f"{store.show(store.wiki / INDEX)} がありません (init で作る)")
++    rebuild_index(store)
++    pages = store.pages()
+     out.write(f"目次を作り直しました ({len(pages)} ページ。「目的」は変えていない)\n")
+-    text = read_text(vault.wiki / INDEX)
++    text = read_text(store.wiki / INDEX)
+     missing = [p.stem for p in pages if f"[[{p.stem}]]" not in text]
+     return report_check([f"目次に無いページ: {'、'.join(missing)}"] if missing else [], "目次を読み直した", out)
+ 
+ 
+-def cmd_lint(vault: Vault, cwd: Path, out: TextIO) -> int:
+-    pages = vault.pages()
++def cmd_lint(store: Store, out: TextIO) -> int:
++    pages = store.pages()
+     if not pages:
+         out.write("wiki のページがありません (点検するものが無い)\n")
+         return 0
+@@ -640,12 +694,12 @@ def cmd_lint(vault: Vault, cwd: Path, out: TextIO) -> int:
+         if not items:
+             found["出典が無い・使えない"].append(f"[[{path.stem}]]: 出典がありません")
+         for item in items:
+-            file, problem = resolve_source(item, vault, cwd)
++            file, problem = resolve_source(item, store)
+             if problem:
+                 found["出典が無い・使えない"].append(f"[[{path.stem}]]: {problem}")
+             elif file is not None:
+                 files.append(file)
+-        source_sets[path.stem] = tuple(sorted(vault.rel(f) for f in files))
++        source_sets[path.stem] = tuple(sorted(f.as_posix() for f in files))
+         updated = parse_stamp(info["updated"])
+         for file in files:
+             try:
+@@ -653,7 +707,7 @@ def cmd_lint(vault: Vault, cwd: Path, out: TextIO) -> int:
+             except OSError:
+                 continue
+             if updated and changed > updated + dt.timedelta(minutes=1):
+-                found["原典がページより新しい (古い恐れ)"].append(f"[[{path.stem}]]: {vault.rel(file)} が {changed:%Y-%m-%d %H:%M} に更新 (ページは {updated:%Y-%m-%d %H:%M})")
++                found["原典がページより新しい (古い恐れ)"].append(f"[[{path.stem}]]: {file.as_posix()} が {changed:%Y-%m-%d %H:%M} に更新 (ページは {updated:%Y-%m-%d %H:%M})")
+         texts = [f for f in files if f.suffix.lower() in TEXT_SUFFIXES and f.is_file()]
+         quotes = list(dict.fromkeys(m.group(1) for m in QUOTE_RE.finditer(main)))
+         if quotes and texts and len(texts) == len(files):
+@@ -668,15 +722,15 @@ def cmd_lint(vault: Vault, cwd: Path, out: TextIO) -> int:
+             if len(info["body"]) > max(size, SMALL_PAGE_CHARS):
+                 found["大きすぎる・原典より大きい"].append(f"[[{path.stem}]]: 本文 {len(info['body']):,} 文字が、原典の合計 {size:,} 文字より大きい (要点に絞る)")
+         for target in link_targets(main):
+-            resolved = vault.resolve(target)
++            resolved = store.page(target)
+             if resolved is None:
+                 broken.setdefault(target, []).append(path.stem)
+-            elif vault.top(resolved) == WIKI_DIR and resolved.stem in inbound and resolved.stem != path.stem:
++            elif resolved.stem in inbound and resolved.stem != path.stem:
+                 inbound[resolved.stem] += 1
+         for folder, where in ((PEOPLE_DIR, "人物ノート"), (KNOWLEDGE_DIR, "知識ノート")):
+-            same = vault.stem_in(folder, path.stem)
++            same = store.vault.stem_in(folder, path.stem) if store.vault is not None else None
+             if same:
+-                found["人物・知識ノートと重なる"].append(f"[[{path.stem}]]: 同じ名前の{where} {vault.rel(same)} がある (内容はそちらへ。wiki からはリンクだけ)")
++                found["人物・知識ノートと重なる"].append(f"[[{path.stem}]]: 同じ名前の{where} {same.as_posix()} がある (内容はそちらへ。wiki には書かない)")
+     for target, where in sorted(broken.items(), key=lambda item: (-len(item[1]), item[0])):
+         near = difflib.get_close_matches(target, names, n=1, cutoff=0.6)
+         hint = f" → 候補: [[{near[0]}]] に張り替える" if near else (" → 2 か所以上から指されているので、ページを作る候補" if len(where) >= 2 else "")
+@@ -689,10 +743,10 @@ def cmd_lint(vault: Vault, cwd: Path, out: TextIO) -> int:
+                 found["重複の疑い"].append(f"[[{first}]] と [[{second}]]" + (" (出典が同じ)" if same_sources else " (名前が近い)"))
+     if len(active) >= 3:
+         found["孤立 (ほかのページからリンクが無い)"] += [f"[[{n}]]" for n in active if inbound.get(n, 0) == 0]
+-    index_text = read_text(vault.wiki / INDEX)
++    index_text = read_text(store.wiki / INDEX)
+     if not index_text:
+-        found["目次が古い"].append(f"{WIKI_DIR}/{INDEX} がありません (init で作る)")
+-    elif index_list(vault).strip() not in index_text:
++        found["目次が古い"].append(f"{store.show(store.wiki / INDEX)} がありません (init で作る)")
++    elif index_list(store).strip() not in index_text:
+         found["目次が古い"].append("ページと目次が合っていません (reindex で作り直す)")
+     total = 0
+     out.write(f"# LLM wiki の点検 ({len(active)} ページ、統合済み {len(names) - len(active)})\n")
+@@ -708,7 +762,7 @@ def cmd_lint(vault: Vault, cwd: Path, out: TextIO) -> int:
+ # ---------------------------------------------------------------- 入口
+ 
+ def build_parser() -> argparse.ArgumentParser:
+-    parser = argparse.ArgumentParser(prog="wiki_cli", description=f"LLM wiki (Vault の {WIKI_DIR}/) を育てる補助 (原典は書き換えない。削除はしない)")
++    parser = argparse.ArgumentParser(prog="wiki_cli", description="LLM wiki (~/.config/opencode/wiki/。OPENCODE_WIKI_DIR で変えられる) を育てる補助 (原典は書き換えない。削除はしない)")
+     sub = parser.add_subparsers(dest="command", required=True)
+     init = sub.add_parser("init", help="目次と記録を作る (あれば何もしない)")
+     init.add_argument("--purpose", help="この wiki で何を大事にするか (目次の「目的」)")
+@@ -724,7 +778,7 @@ def build_parser() -> argparse.ArgumentParser:
+     put.add_argument("--type", required=True, choices=list(TYPES), help="テーマ / 資料 / まとめ")
+     put.add_argument("--summary", required=True, help=f"目次に載る 1 行の要約 ({MAX_SUMMARY_CHARS} 文字以内)")
+     put.add_argument("--body-file", required=True, help="本文 (frontmatter なし。「## 出典」の節が要る)")
+-    put.add_argument("--update", action="store_true", help="既存のページを直す (前の版は .handoff/backup/wiki/ に残る)")
++    put.add_argument("--update", action="store_true", help="既存のページを直す (前の版は wiki の .backup/ に残る)")
+     put.add_argument("--op", default="ingest", choices=["ingest", "query", "lint"], help="記録の種類 (取り込み / 質問の答え / 整理)")
+     put.add_argument("--note", help="記録に残す 1 行 (取り込んだ資料の名前など)")
+     put.add_argument("--dry-run", action="store_true", help="書かずに、書けるかと注意だけを確かめる (提案の前に)")
+@@ -752,24 +806,25 @@ def main(argv: list[str] | None = None, stdout: TextIO | None = None, stderr: Te
+     work = (cwd or Path.cwd()).resolve()
+     moment = (now or dt.datetime.now()).replace(microsecond=0)
+     try:
+-        vault = Vault(find_vault(work))
++        found_vault = find_vault(work)
++        store = Store(wiki_root(), work, Vault(found_vault) if found_vault else None)
+         if args.command == "init":
+-            return cmd_init(vault, moment, args.purpose, out)
++            return cmd_init(store, moment, args.purpose, out)
+         if args.command == "show":
+-            return cmd_show(vault, moment, max(1, args.log), out)
++            return cmd_show(store, moment, max(1, args.log), out)
+         if args.command == "search":
+-            return cmd_search(vault, args.terms, max(1, args.limit), out)
++            return cmd_search(store, args.terms, max(1, args.limit), out)
+         if args.command == "draft":
+-            return cmd_draft(vault, args.title, out)
++            return cmd_draft(store, args.title, out)
+         if args.command == "put":
+-            return cmd_put(vault, moment, work, args.title, args.type, args.summary, args.body_file, args.update, args.op, args.note, out, args.dry_run)
++            return cmd_put(store, moment, args.title, args.type, args.summary, args.body_file, args.update, args.op, args.note, out, args.dry_run)
+         if args.command == "retire":
+-            return cmd_retire(vault, moment, args.title, args.into, out)
++            return cmd_retire(store, moment, args.title, args.into, out)
+         if args.command == "log":
+-            return cmd_log(vault, moment, args.op, args.title, args.text, out)
++            return cmd_log(store, moment, args.op, args.title, args.text, out)
+         if args.command == "lint":
+-            return cmd_lint(vault, work, out)
+-        return cmd_reindex(vault, out)
++            return cmd_lint(store, out)
++        return cmd_reindex(store, out)
+     except WikiError as exc:
+         err.write(f"エラー: {exc}\n")
+         return 2
+diff --git a/skills/llm-wiki/tests/test_wiki.py b/skills/llm-wiki/tests/test_wiki.py
+index 4935bf9676ea9606aa3dcc1743af80fc24d9fb0a..a0b46b008963b76a1ad07fb4454c53e034a2966c 100644
+--- a/skills/llm-wiki/tests/test_wiki.py
++++ b/skills/llm-wiki/tests/test_wiki.py
+@@ -35,6 +35,12 @@ class Base(unittest.TestCase):
+         self.addCleanup(tmp.cleanup)
+         self.vault = Path(tmp.name) / "vault"
+         (self.vault / ".obsidian").mkdir(parents=True)
++        self.wiki = Path(tmp.name) / "config" / "opencode" / "wiki"  # 1.9.0: wiki はコンフィグの中に 1 つ (どのフォルダから呼んでも同じ)
++        self.outside = Path(tmp.name) / "work"  # Vault ではない作業フォルダ
++        self.outside.mkdir()
++        old_env = os.environ.get(cli.WIKI_ENV)
++        os.environ[cli.WIKI_ENV] = str(self.wiki)
++        self.addCleanup(lambda: os.environ.pop(cli.WIKI_ENV, None) if old_env is None else os.environ.__setitem__(cli.WIKI_ENV, old_env))
+         self.write("01_data/2026/11/07/B橋点検.md", SOURCE)
+         self.write("05_people/山田 太郎.md", "---\ntags:\n---\n\n# 山田 太郎\n")
+         self.write("99_knowledge/経費精算の締め日.md", "---\nai_generated: opencode\nai_reviewed: false\n---\n\n毎月 25 日。\n")
+@@ -49,9 +55,9 @@ class Base(unittest.TestCase):
+         path.write_text(text, encoding="utf-8")
+         return path
+ 
+-    def run_cli(self, *argv: str, now: dt.datetime = NOW) -> tuple[int, str, str]:
++    def run_cli(self, *argv: str, now: dt.datetime = NOW, cwd: Path | None = None) -> tuple[int, str, str]:
+         out, err = io.StringIO(), io.StringIO()
+-        code = cli.main(list(argv), stdout=out, stderr=err, cwd=self.vault, now=now)
++        code = cli.main(list(argv), stdout=out, stderr=err, cwd=cwd or self.vault, now=now)
+         return code, out.getvalue(), err.getvalue()
+ 
+     def put(self, title: str = "B橋の点検", body: str = BODY, *extra: str, kind: str = "テーマ", summary: str = "B 橋の点検の周期と窓口",
+@@ -62,29 +68,35 @@ class Base(unittest.TestCase):
+     def text(self, relative: str) -> str:
+         return (self.vault / relative).read_text(encoding="utf-8")
+ 
++    def wtext(self, name: str) -> str:
++        return (self.wiki / name).read_text(encoding="utf-8")
++
+ 
+ class PutTests(Base):
+     def test_ページと目次と記録を作り_検査OK(self) -> None:
+         code, out, err = self.put()
+         self.assertEqual(code, 0, out + err)
+         self.assertIn("検査: OK", out)
+-        page = self.text("20_wiki/B橋の点検.md")
++        page = self.wtext("B橋の点検.md")
+         for line in ("created: 2026-12-08 10:00:00", "updated: 2026-12-08 10:00:00", "wiki_type: テーマ", 'summary: "B 橋の点検の周期と窓口"',
+                      "ai_generated: opencode", "ai_reviewed: false"):
+             self.assertIn(line, page)
+-        index = self.text("20_wiki/index.md")
++        index = self.wtext("index.md")
+         self.assertIn("- [[B橋の点検]] — B 橋の点検の周期と窓口 (出典 1・更新 2026-12-08)", index)
+         self.assertIn("## 目的", index)
+-        log = self.text("20_wiki/log.md")
++        log = self.wtext("log.md")
+         self.assertIn("## [2026-12-08] ingest | B橋の点検", log)
+-        self.assertIn("- 出典: 01_data/2026/11/07/B橋点検.md", log)
++        self.assertIn("- 出典: " + (self.vault / "01_data/2026/11/07/B橋点検.md").resolve().as_posix(), log)
++        self.assertFalse((self.vault / "20_wiki").exists(), "Vault の中には作らない")
++        page = self.wtext("B橋の点検.md")
++        self.assertIn("## 出典\n\n- `" + (self.vault / "01_data/2026/11/07/B橋点検.md").resolve().as_posix() + "`", page, "出典は絶対パスに直す")
+ 
+     def test_dry_runは確かめるだけで書かない(self) -> None:
+         code, out, _ = self.put("B橋の点検", BODY.replace("[[山田 太郎]]", "[[無いページ]]"), "--dry-run")
+         self.assertEqual(code, 0, out)
+         self.assertIn("[試行] 作るページ", out)
+         self.assertIn("[[無いページ]]", out)
+-        self.assertFalse((self.vault / "20_wiki").exists())
++        self.assertFalse((self.wiki).exists())
+         code, out, _ = self.put("B橋の点検", "要点だけ。\n", "--dry-run")
+         self.assertEqual(code, 2)
+         self.assertIn("書いていません", out)
+@@ -93,7 +105,7 @@ class PutTests(Base):
+         code, out, _ = self.put(body="要点だけ。\n")
+         self.assertEqual(code, 2)
+         self.assertIn("「## 出典」の節がありません", out)
+-        self.assertFalse((self.vault / "20_wiki/B橋の点検.md").exists())
++        self.assertFalse((self.wiki / "B橋の点検.md").exists())
+ 
+     def test_無い出典_AIのまとめ_wikiのページは出典にできない(self) -> None:
+         for source, message in (("[[無いノート]]", "Vault にありません"), ("[[B橋点検_summary]]", "未レビューの AI のまとめ"),
+@@ -128,7 +140,7 @@ class PutTests(Base):
+ 
+     def test_updateは作成日時を保ち_前の版を残し_未レビューに戻す(self) -> None:
+         self.put()
+-        page = self.vault / "20_wiki/B橋の点検.md"
++        page = self.wiki / "B橋の点検.md"
+         page.write_text(page.read_text(encoding="utf-8").replace("ai_reviewed: false", "ai_reviewed: true"), encoding="utf-8")
+         later = NOW + dt.timedelta(days=1)
+         code, out, err = self.put("B橋の点検", BODY.replace("要点。", "要点 (直した)。"), "--update", now=later)
+@@ -138,7 +150,7 @@ class PutTests(Base):
+         self.assertIn("updated: 2026-12-09 10:00:00", text)
+         self.assertIn("ai_reviewed: false", text)
+         self.assertIn("未レビュー (ai_reviewed: false) に戻しました", out)
+-        self.assertTrue(list((self.vault / ".handoff/backup/wiki").glob("*_B橋の点検.md")))
++        self.assertTrue(list((self.wiki / ".backup").glob("*_B橋の点検.md")))
+ 
+     def test_引用の食い違いと切れたリンクを知らせる(self) -> None:
+         body = BODY.replace("「5 年に 1 回」", "「3 年ごと」").replace("[[山田 太郎]]", "[[まだ無いページ]]")
+@@ -163,7 +175,7 @@ class PutTests(Base):
+         self.assertEqual(self.run_cli("init", "--purpose", "点検の周期を間違えない")[0], 0)
+         self.put()
+         self.put("C橋の点検", BODY, summary="C 橋")
+-        index = self.text("20_wiki/index.md")
++        index = self.wtext("index.md")
+         self.assertIn("点検の周期を間違えない", index)
+         self.assertEqual(index.count("[[B橋の点検]]"), 1)
+         self.assertIn("## テーマ (2)", index)
+@@ -194,7 +206,9 @@ class ReadTests(Base):
+         self.put()
+         code, out, _ = self.run_cli("draft", "--title", "B橋の点検")
+         self.assertEqual(code, 0, out)
+-        self.assertEqual(self.text(".handoff/wiki/B橋の点検.md").strip(), BODY.strip())
++        draft = self.text(".handoff/wiki/B橋の点検.md")
++        self.assertIn("周期は「5 年に 1 回」", draft)
++        self.assertIn("- `" + (self.vault / "01_data/2026/11/07/B橋点検.md").resolve().as_posix() + "`", draft)
+ 
+ 
+ class MaintenanceTests(Base):
+@@ -224,7 +238,7 @@ class MaintenanceTests(Base):
+ 
+     def test_lintは目次の食い違いを見つけ_reindexで直る(self) -> None:
+         self.put()
+-        (self.vault / "20_wiki/B橋の点検.md").rename(self.vault / "20_wiki/改名.md")
++        (self.wiki / "B橋の点検.md").rename(self.wiki / "改名.md")
+         _, out, _ = self.run_cli("lint")
+         self.assertIn("目次が古い", out)
+         code, out, _ = self.run_cli("reindex")
+@@ -237,9 +251,9 @@ class MaintenanceTests(Base):
+         self.put("B橋の点検2", BODY, summary="重複")
+         code, out, _ = self.run_cli("retire", "--title", "B橋の点検2", "--into", "B橋の点検")
+         self.assertEqual(code, 0, out)
+-        self.assertTrue((self.vault / "20_wiki/B橋の点検2.md").exists())
+-        self.assertIn("wiki_status: retired", self.text("20_wiki/B橋の点検2.md"))
+-        self.assertIn("## 統合済み (1)", self.text("20_wiki/index.md"))
++        self.assertTrue((self.wiki / "B橋の点検2.md").exists())
++        self.assertIn("wiki_status: retired", self.wtext("B橋の点検2.md"))
++        self.assertIn("## 統合済み (1)", self.wtext("index.md"))
+         _, out, _ = self.run_cli("lint")
+         self.assertNotIn("重複の疑い", out)
+ 
+@@ -247,16 +261,53 @@ class MaintenanceTests(Base):
+         self.put()
+         code, out, _ = self.run_cli("log", "--op", "lint", "--title", "定期の整理", "--text", "切れたリンクを 2 つ直した\n重複を 1 つ統合")
+         self.assertEqual(code, 0, out)
+-        log = self.text("20_wiki/log.md")
++        log = self.wtext("log.md")
+         self.assertTrue(log.rstrip().endswith("- 重複を 1 つ統合"))
+         self.assertIn("## [2026-12-08] lint | 定期の整理", log)
+ 
+     def test_initは上書きしない(self) -> None:
+         self.assertEqual(self.run_cli("init")[0], 0)
+-        self.write("20_wiki/index.md", self.text("20_wiki/index.md").replace(cli.PURPOSE_PLACEHOLDER, "人が書いた目的"))
++        (self.wiki / "index.md").write_text(self.wtext("index.md").replace(cli.PURPOSE_PLACEHOLDER, "人が書いた目的"), encoding="utf-8")
+         code, out, _ = self.run_cli("init", "--purpose", "上書き")
+         self.assertIn("もうあります", out)
+-        self.assertIn("人が書いた目的", self.text("20_wiki/index.md"))
++        self.assertIn("人が書いた目的", self.wtext("index.md"))
++
++
++class AnywhereTests(Base):
++    """1.9.0: wiki はコンフィグの中に 1 つ。Vault の外の作業フォルダからも使え、同じ wiki が見える。"""
++
++    def test_Vaultの外でも絶対パスの出典で作れ_Vaultから同じwikiが見える(self) -> None:
++        source = self.outside / "仕様" / "契約.txt"
++        source.parent.mkdir()
++        source.write_text("報告の期限は「翌月 10 日まで」とする。", encoding="utf-8")
++        draft = self.outside / ".handoff" / "wiki" / "d.md"
++        draft.parent.mkdir(parents=True)
++        draft.write_text("期限は「翌月 10 日まで」。\n\n## 出典\n\n- 仕様/契約.txt\n", encoding="utf-8")
++        code, out, err = self.run_cli("put", "--title", "契約の報告", "--type", "資料", "--summary", "報告の期限",
++                                      "--body-file", ".handoff/wiki/d.md", cwd=self.outside)
++        self.assertEqual(code, 0, out + err)
++        self.assertIn("- `" + source.resolve().as_posix() + "`", self.wtext("契約の報告.md"))
++        _, out, _ = self.run_cli("show")
++        self.assertIn("[[契約の報告]]", out)
++        _, out, _ = self.run_cli("lint", cwd=self.outside)
++        self.assertNotIn("出典が無い・使えない (", out)
++
++    def test_Vaultの外では_ノートのリンクを出典にできない(self) -> None:
++        draft = self.outside / "d.md"
++        draft.write_text("要点。\n\n## 出典\n\n- [[B橋点検]]\n", encoding="utf-8")
++        code, out, _ = self.run_cli("put", "--title", "x", "--type", "テーマ", "--summary", "x", "--body-file", str(draft), cwd=self.outside)
++        self.assertEqual(code, 2)
++        self.assertIn("Vault の中でしか探せません", out)
++
++    def test_Vaultのノートへの本文のリンクは知らせる(self) -> None:
++        code, out, _ = self.put()
++        self.assertEqual(code, 0)
++        self.assertIn("Vault のノートへのリンク", out)
++        self.assertIn("[[山田 太郎]]", out)
++
++    def test_置き場所の既定はコンフィグの中(self) -> None:
++        os.environ.pop(cli.WIKI_ENV, None)
++        self.assertEqual(cli.wiki_root(), (Path.home() / ".config" / "opencode" / "wiki").resolve())
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/skills/outlook-mail/SKILL.md b/skills/outlook-mail/SKILL.md
+index b08a059941da39ff24af989c01d7a12972187122..a395685684f862e4c8e0e92fbc6f69d04c3b58e5 100644
+--- a/skills/outlook-mail/SKILL.md
++++ b/skills/outlook-mail/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: outlook-mail
+-description: 【子 outlook 用のOutlook操作手順】クラシック版Outlookのメール・予定・フォルダをスクリプトで操作する手順。通常は子エージェント outlook に任せる
++description: 【子 outlook 用】クラシック版Outlookのメール・予定・フォルダをスクリプトで操作する手順。通常は子 outlook に任せる
+ ---
+ 
+ ## コマンド早見表
+diff --git a/skills/vault-notes/SKILL.md b/skills/vault-notes/SKILL.md
+index 02f279e155840f6950bd21c9ff61ab72386e4044..55461c93d1a38d73c07da56f4c46719f915049d8 100644
+--- a/skills/vault-notes/SKILL.md
++++ b/skills/vault-notes/SKILL.md
+@@ -58,7 +58,7 @@ description: 【Obsidianノート保存・修正・議事録】ノートの新
+ 
+ ## 知識ノート(`99_knowledge/`)
+ 
+-資料に無く、ユーザーに聞いて教わった知識(用語・略称・社内の決まり・案件の事情)を、`99_knowledge/` に **1 話題 1 ノート**で置く。ユーザーの決定や予定(「〜することにした」「これで進めよう」)は、知識ではない(保存しない)。資料から分かったことを話題ごとにつなぐのは、スキル `llm-wiki`(`20_wiki/`)。
++資料に無く、ユーザーに聞いて教わった知識(用語・略称・社内の決まり・案件の事情)を、`99_knowledge/` に **1 話題 1 ノート**で置く。ユーザーの決定や予定(「〜することにした」「これで進めよう」)は、知識ではない(保存しない)。資料から分かったことを話題ごとにつなぐのは、スキル `llm-wiki`(コンフィグの `wiki/`)。
+ 
+ 1. 書くのは、ユーザーが言ったことだけ。秘密(パスワード・キー)と私生活のことは書かない(理由を伝える)。人のことは、スキル `people` へ。
+ 2. 題名は、話題の短い名詞(例: `経費精算の締め日`)。
+@@ -107,7 +107,7 @@ description: 【Obsidianノート保存・修正・議事録】ノートの新
+ 会議のメモから、議事録を作る(`/meeting-notes`。Vault の外のメモにも使える。スクリプトは使わない)。
+ 
+ 1. メモを読む。日時・参加者・議題は、分かる範囲で拾い、分からなければ「不明」。参加者と担当者は、スキル `people` の `who` で引き、氏名と所属で書く(人物ノートが無い人は、メモの書き方のまま。保存した後に `people` の手順で聞く)。
+-2. 次の形で書く。メモに無い決定事項・担当・期限を作らない(無ければ「不明」)。
++2. 次の形で書く。メモに無い決定事項・担当・期限を作らない(無ければ「不明」)。**ToDo は利用者本人の分だけ**(担当が本人、または本人が引き受けたもの。本人は `who --self`)。他人の担当は ToDo に入れない(決定事項に要るものだけ、決定事項に書く)。
+ 
+    ```markdown
+    # 議事録: (会議名)
+@@ -118,8 +118,8 @@ description: 【Obsidianノート保存・修正・議事録】ノートの新
+    ## 決定事項
+    - 
+ 
+-   ## ToDo
+-   - [ ] (内容) / 担当: / 期限:
++   ## ToDo(自分の分)
++   - [ ] (内容) / 期限:
+ 
+    ## 論点・未決事項
+    - 
+diff --git a/templates/obsidian/AGENTS.md b/templates/obsidian/AGENTS.md
+index 22cfff2649ac214b642f7aafe5c41f06f4f7d3e7..70d2b9a6cb1452a1d490cb7be1d2e2c435c293d9 100644
+--- a/templates/obsidian/AGENTS.md
++++ b/templates/obsidian/AGENTS.md
+@@ -11,24 +11,29 @@
+ 
+ 自分の知識や手作業で済ませる前に合うスキル(`skill` で読み込む)を使う。**迷ったら使う。** 子は重い作業だけ。共通ルール(答える・作業する前にスキル `file-finder` で探す、人は `people` の `who` で引く、教わったことは `99_knowledge/` に保存する)はこの Vault でも同じ。**調査は、1 回で答えまで出す**。
+ 
+-**質問に答える前に、`20_wiki/index.md` があれば読む**(スキル `llm-wiki` の show コマンド)。関係するページの「出典」から原典を読んで確かめて答える。`file-finder` でも探す。**答えた後、wiki に入れる価値があれば**(原典を読んで分かったことが wiki に無い・食い違う、複数の原典をまたいで分かった)、スキル `llm-wiki` を読み込み、その「提案して入れる」の形で、入れる要点と出典を見せて聞く。了承を得てから入れる。
++LLM wiki(質問の前に目次を見る・答えた後に入れるかを聞く)も、共通ルールのとおり。wiki は Vault の中ではなく、コンフィグの `~/.config/opencode/wiki/` に 1 つある(どのフォルダの作業でも同じ wiki を使う)。
++
++**メールは 2 か所にある。取り違えない。**
++
++- **Outlook のメール・予定**(受信トレイ・送信済み・Outlook のフォルダ): 「メールを見て」「最近のメール」「〇〇さんからのメール」「予定は」と言われたら、**こちら**。`file-finder` で Vault を探さず、すぐ子 `outlook` に任せる。
++- **Vault のノートに添付・埋め込みしたメールのファイル**(`.msg` `.eml`): ノートやファイル名を指されたとき、またはノートを読んで中身が要るときだけ、`doc-convert` で読む。Vault で見つけても、それを「メールを見た」結果にしない。
+ 
+ | 依頼 | 使うもの |
+ |---|---|
++| **Outlook のメール・予定を見る・探す・返信の下書き・予定の作成・フォルダ整理**(「メールを見て」はこれ) | `outlook` |
+ | ノート・資料を探す / 1 か所で答えが出る問い | `file-finder` |
+ | 大量調査(Office分析、10 以上のファイル、10ページ超PDF、画像4枚以上) | `researcher` |
+ | ノート保存・修正・議事録 / 知識ノート | `vault-notes` |
+ | LLM wiki(資料の取り込み・整理、`/wiki`) | `llm-wiki` |
+ | 既存ノートへのタグ付け | `vault-notes`(「既存のノートにタグを足す」) |
+ | ノートを開く・移動・改名(リンク自動更新)・リンク/タグ調査・プラグイン実行 | `obsidian-cli` |
+-| Office・PDF・メール(`.msg` `.eml`)・RTF・ノート埋め込みを読む | `doc-convert` |
++| Office・PDF・RTF・ノートの埋め込み・Vault にあるメールのファイル(`.msg` `.eml`)を読む | `doc-convert` |
+ | 図の読み取り(Excalidraw・draw.io) | `diagram-reader` |
+ | 計算・単位換算 / 手順書・長い資料 / 要件ヒアリング | `calc-check` / `doc-writing` / `interview` |
+ | 文章の推敲(短い文 / 長い文書) | `yomiyasu` / `polish` |
+ | 文字化けの調査・修復 | `mojibake` |
+ | ガント(タスク・ノート連携)・差分・自作アプリURL | `app-ecosystem` |
+ | Redmine チケット・Wiki・作業時間 | `redmine` |
+-| メール・予定・フォルダ整理 | `outlook` |
+ | 登場人物の参照・登録 | `people` |
+ | 社内 Web 閲覧 / Web 操作の自動化 | `browser` / `browser-session` |
+ 
+@@ -41,7 +46,6 @@
+ | `02_MOC/`、`03_Dataview/` | 目次ノート、点検用ノート | 依頼されたときだけ変更可 |
+ | `05_people/` | 人物ノート(1 人 1 ノート) | スキル `people` でだけ作る・足す(ファイルを直接編集しない) |
+ | `10_summary/` | AI 要約(`元のノート名_summary.md`) | 新規要約の保存先。根拠にはしない |
+-| `20_wiki/` | LLM wiki(原典への地図。目次 `index.md`・記録 `log.md`) | スキル `llm-wiki` でだけ書く(頼まれたとき・提案に了承を得たとき)。根拠にはしない |
+ | `99_knowledge/` | 教わった知識(1 話題 1 ノート) | スキル `vault-notes` の「知識ノート」で自動保存・更新可。根拠にしてよい |
+ | `scratch/`、`temp/`、`.handoff/` | 一時作業・子エージェント受け渡し | 使い捨て(ノート扱いしない) |
+ | **触らないフォルダ** | `00_templates/`、`01_data/common_image/`、`04_pptx/`、`11_common_prompt/`、`70_gantt_csv/`、`80_script/`、`90_batch/`、`Excalidraw/`、`Analysis/`、`Parts/`、`Media/`、`.obsidian/` 等の隠しフォルダ | **触らない** |
+@@ -58,7 +62,7 @@
+ - **返答でノートを示すとき**: `[[ノート名]]` の形で書く。同じ名前のノートが複数あればフォルダつき、図は `[[図_話題.excalidraw]]`。Vault に実在するノートだけをリンクにする。コードブロックの中ではリンクにならないので使わない。表の中では `[[名前|別名]]` を使わない(`|` で表が崩れる)。
+ - **ノートの中のリンク**: 埋め込みは `![[ファイル名]]` の形のまま保つ。新しいノートには、`vault-notes` の `related` で見つけた関連ノートへのリンクを入れる(見つからないノートはリンクにしない)。
+ - **ノートが埋め込む・リンクする文書**: その中身が答えに要るときは、推測せずに読む。
+-  - Office・PDF・`.msg`: スキル `doc-convert` の `links` で場所を調べ、`convert` で読む。メールの添付は `convert --attachments` で取り出して読む。
++  - Office・PDF・`.msg`(Vault に保存したメールのファイル。Outlook のメールではない): スキル `doc-convert` の `links` で場所を調べ、`convert` で読む。メールの添付は `convert --attachments` で取り出して読む。
+   - 図: スキル `diagram-reader`。
+   - Web のリンク: スキル `browser-session` で読む(ページが多ければ子 `browser`)。
+   - **リンク切れは直さない。** 行番号・リンクと、`links` が出した `[ファイルマネージャーでノートを開く](URL)` を報告する。
+diff --git a/templates/project/document/AGENTS.md b/templates/project/document/AGENTS.md
+index 190ecb339a25155b40f62bc0f90e3581265fcac8..4b3f97dee0a5e988e0f2b8438074986bb325eb73 100644
+--- a/templates/project/document/AGENTS.md
++++ b/templates/project/document/AGENTS.md
+@@ -23,7 +23,7 @@
+ | 図の読み取り | `diagram-reader` |
+ | タスク・Git 差分・自作アプリ | `app-ecosystem` |
+ | Redmine チケット・Wiki・作業時間 | `redmine` |
+-| メール・予定・フォルダ整理 | `outlook` |
++| Outlook のメール・予定を見る・探す・下書き・整理(「メールを見て」はこれ。`file-finder` で探さない) | `outlook` |
+ | 登場人物の参照・登録 | `people` |
+ | 社内 Web 閲覧 / Web 操作の自動化 | `browser` / `browser-session` |
+ 
+diff --git a/tests/test_harness.py b/tests/test_harness.py
+index 917813f031ec595c933c7d2a9f9261464cf5e58e..7ab2b5ba112e259f87198fd7421074bcbc71de15 100644
+--- a/tests/test_harness.py
++++ b/tests/test_harness.py
+@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
+ HANDOFF_BLOCK = (ROOT / "skills" / "create-subagent" / "handoff-block.md").read_text(encoding="utf-8")
+ 
+ # 常に読み込まれる量の上限 (トークンの節約のため、増やすときは意識して変える)
+-AGENTS_MD_MAX_CHARS = 2330  # 現在は 2,317 文字 (2026-12-05: 会社の子の話し方が厳しいと利用者が感じたので、「話し方は、丁寧でやわらかく」の 1 行を足して、2,240 から上げた。その前は 2,229 文字 (2026-12-04: 会社の API (2025-02-01-preview) が PDF を受け付けないので、「画像と PDF は read で見られる」を「画像は read。PDF は doc-convert で読む (read 不可)」に書き換えて、2,200 から上げた。その前は 2,166 文字 (2026-11-24 の試験で、モデルがスキルのスクリプトのソースを読んで時間を使い切ったので、「ソースは読まない」を足して 2,150 から上げた。その前は 2,113 文字 (1.1.1 で、言い回しの重複を削り、2,993 から縮めた (利用者の依頼「よりシンプルに」)。縮めたときに抜けた決まり (推測との区別、スキルの選び方、語の定義、調べられないと答える、文書の変換は自分で、見えたことだけ) を、点検で戻した。その前は 2,993 文字 (1.1.1 の通しの試験で、モデルが環境変数のキーを printf で表示し、ホームの設定を探し回ったので、「キーの値を表示しない」「関係の無い場所を探し回らない」を足して、2,950 から上げた。その前は 2,910 文字。1.1.1 で「人が出たら people の who で必ず引く。無ければ聞いて登録する」の 1 行と、「作業の依頼でも file-finder で探す。grep で代えない」を足して、2,750 から上げた。試験で、作業の依頼では探さず、資料の人を who で引かなかったため。その前は 2,727 文字 (インターネット検索は使えず、社内の Web は認証が要るので browser で読む、と書き直して、2,672 から上げた。その前は 2,672 文字 (最初に無条件でローカルを探す・不明は聞いて 99_knowledge/ に残す、の 2 行を足して、2,481 から上げた。その前は 2,481 文字 (GPT-5.4 mini 版の 1.1.0 で、サブエージェントの節を「基本は自分でやる」に縮めて、2,700 から下げた。その前は 2,661 文字 (GPT-5.4 mini 版の 1.0.0 で、「画像と PDF は read で見られる」「インターネットを使える」に書き換えて、2,550 から上げた。窓が 40 万なので、余裕はある。元のハーネスでは 2,515 文字。0.26.0 で、個人情報の行に「人物ノートの業務の項目は除く」を足し、2,500 から上げた。0.21.0 で「読んでよいか聞かない」を足した)。0.20.0 で、対応表などをプロジェクトのテンプレートへ移して小さくした (共通は、すべての作業に共通することだけ)。日本語のトークン数は、文字数の 1〜2 倍が目安
++AGENTS_MD_MAX_CHARS = 2740  # 現在は 2,724 文字 (1.9.0: 利用者の依頼「LLM wiki は Vault だけでなく、すべての場合に。貯める場所もコンフィグの中に」で、Vault の AGENTS.md にあった「質問の前に目次を見る・答えた後に入れるかを聞く」を共通へ移して、2,580 から上げた。その前は 2,563 文字 (1.8.0: 会社で「メールを見て」に Outlook を見ず Vault の .msg を探したので、「メール・予定は Outlook のこと。file-finder で探さず子 outlook」の 1 行と、利用者の依頼「自分の立場で。ToDo は自分の分だけ」の 1 行を足して、2,330 から上げた。その前は 2,317 文字 (2026-12-05: 会社の子の話し方が厳しいと利用者が感じたので、「話し方は、丁寧でやわらかく」の 1 行を足して、2,240 から上げた。その前は 2,229 文字 (2026-12-04: 会社の API (2025-02-01-preview) が PDF を受け付けないので、「画像と PDF は read で見られる」を「画像は read。PDF は doc-convert で読む (read 不可)」に書き換えて、2,200 から上げた。その前は 2,166 文字 (2026-11-24 の試験で、モデルがスキルのスクリプトのソースを読んで時間を使い切ったので、「ソースは読まない」を足して 2,150 から上げた。その前は 2,113 文字 (1.1.1 で、言い回しの重複を削り、2,993 から縮めた (利用者の依頼「よりシンプルに」)。縮めたときに抜けた決まり (推測との区別、スキルの選び方、語の定義、調べられないと答える、文書の変換は自分で、見えたことだけ) を、点検で戻した。その前は 2,993 文字 (1.1.1 の通しの試験で、モデルが環境変数のキーを printf で表示し、ホームの設定を探し回ったので、「キーの値を表示しない」「関係の無い場所を探し回らない」を足して、2,950 から上げた。その前は 2,910 文字。1.1.1 で「人が出たら people の who で必ず引く。無ければ聞いて登録する」の 1 行と、「作業の依頼でも file-finder で探す。grep で代えない」を足して、2,750 から上げた。試験で、作業の依頼では探さず、資料の人を who で引かなかったため。その前は 2,727 文字 (インターネット検索は使えず、社内の Web は認証が要るので browser で読む、と書き直して、2,672 から上げた。その前は 2,672 文字 (最初に無条件でローカルを探す・不明は聞いて 99_knowledge/ に残す、の 2 行を足して、2,481 から上げた。その前は 2,481 文字 (GPT-5.4 mini 版の 1.1.0 で、サブエージェントの節を「基本は自分でやる」に縮めて、2,700 から下げた。その前は 2,661 文字 (GPT-5.4 mini 版の 1.0.0 で、「画像と PDF は read で見られる」「インターネットを使える」に書き換えて、2,550 から上げた。窓が 40 万なので、余裕はある。元のハーネスでは 2,515 文字。0.26.0 で、個人情報の行に「人物ノートの業務の項目は除く」を足し、2,500 から上げた。0.21.0 で「読んでよいか聞かない」を足した)。0.20.0 で、対応表などをプロジェクトのテンプレートへ移して小さくした (共通は、すべての作業に共通することだけ)。日本語のトークン数は、文字数の 1〜2 倍が目安
+ DESCRIPTIONS_MAX_CHARS = 3010  # エージェント・スキル・コマンドの description の合計 (メインで拒否したスキルは除く。現在は約 2,980 文字 (1.6.0 でスキル llm-wiki と /wiki を足して 3,010 に上げた。1.5.7 で説明文を縮めていたので、足しても約 2,980。その前は約 2,970 文字 (1.4.0 でスキル vault-tags を足して 2,990 に上げた。その前は約 2,920 文字 (1.3.0 でスキル mojibake を足して 2,940 に上げた。その前は約 2,820 文字 (1.2.0 でスキル redmine を足して 2,860 に上げた。その前は約 2,780 文字 (1.1.1 でスキル skill-creator を足した。その前は約 2,700 文字。1.1.1 で、子 finder・reviewer、スキル python-env・meeting-notes・obsidian-run と /obsidian-run を外し、obsidian-cli を足した)。その前は 3,057 文字。0.28.0 の memory と /remember で 3,080 に上げた。0.26.0 の people と /people で 2,980 に上げた。0.20.0 の python-coding で 2,850 に上げた。約 2,800 トークンで、窓 13 万の 2% 程度)
+ SAMPLE_CONFIG_ALLOWED_KEYS = {"$schema", "model", "small_model", "policies", "update", "share", "instructions", "experimental", "compaction", "tool_output", "providers", "permissions"}  # OpenCode V2 の書き方。増やすときは公式ドキュメントで確かめる (instructions は 0.28.0。v2.2.6 で ~ と * の展開を確かめた。model・experimental・providers は、GPT-5.4 mini 版の 1.0.0。compaction・tool_output は 1.1.0 (総トークンを減らす)。公開スキーマと、v2.2.6 の `opencode debug config` で確かめた。small_model・policies は 2026-12-04 (会社の社内ゲートウェイ。v2.2.6 のコードと偽のゲートウェイで確かめた))
+ MODEL_PROVIDER, MODEL_ID = "company", "gpt-5.4-mini"  # このハーネスが想定するモデル (会社の Azure の GPT-5.4 mini を、社内ゲートウェイ経由で。2026-12-04 から、組み込みの azure ではなく自前の接続先 company)

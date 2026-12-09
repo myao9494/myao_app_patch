@@ -1,0 +1,1 @@
+import{Commands as e,subsetToBinary as t}from"./subset-shared.chunk-rNw68Se4.js";import"./index-B31O76mH.js";var m=import.meta.url?new URL(import.meta.url):void 0;typeof window>"u"&&typeof self<"u"&&(self.onmessage=async a=>{switch(a.data.command){case e.Subset:let s=await t(a.data.arrayBuffer,a.data.codePoints);self.postMessage(s,{transfer:[s]});break}});export{m as WorkerUrl};

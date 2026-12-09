@@ -1,8 +1,0 @@
-fastapi>=0.115.0
-uvicorn>=0.30.0
-pydantic>=2.8.0
-lzstring
-python-multipart
-Pillow>=10
-# Windows 認証（NTLM）の社内 Redmine 用（WIP ボード）。Windows 専用なので Windows だけで入れる
-requests-negotiate-sspi>=0.5.2; sys_platform == "win32"
