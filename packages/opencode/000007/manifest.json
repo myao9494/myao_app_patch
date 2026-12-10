@@ -1,0 +1,1930 @@
+{
+  "schema_version": 1,
+  "repo_id": "opencode",
+  "display_name": "opencode",
+  "kind": "app",
+  "sequence": 7,
+  "created_at": "2026-12-10T21:34:07.509892+00:00",
+  "source_branch": "main",
+  "source_from_commit": "20a35b945ce06caf381e2a20c70255c10ca05927",
+  "source_to_commit": "d34d4d38777ebc167308cf0d1c2f79a32d1750e3",
+  "patch_size": 409388,
+  "patch_sha256": "d8cc9be8e9f75a7fb53b512eba8227fe8562305a09f1d9bc73ffcb751fdfa373",
+  "chunks": [
+    {
+      "name": "changes.patch.part-000001",
+      "size": 409388,
+      "sha256": "d8cc9be8e9f75a7fb53b512eba8227fe8562305a09f1d9bc73ffcb751fdfa373"
+    }
+  ],
+  "changed_paths": [
+    ".gitignore",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "README.md",
+    "agents/browser.md",
+    "agents/outlook.md",
+    "agents/polish.md",
+    "agents/researcher.md",
+    "docs/company-checklist.md",
+    "docs/obsidian.md",
+    "docs/operations.md",
+    "docs/people.md",
+    "docs/skill-creator.md",
+    "docs/wiki.md",
+    "skills/doc-convert/SKILL.md",
+    "skills/doc-convert/scripts/convert_cli.py",
+    "skills/doc-convert/scripts/convert_core.py",
+    "skills/doc-convert/tests/test_convert.py",
+    "skills/file-finder/SKILL.md",
+    "skills/llm-wiki/SKILL.md",
+    "skills/llm-wiki/evals/evals.json",
+    "skills/llm-wiki/scripts/wiki_cli.py",
+    "skills/llm-wiki/tests/test_wiki.py",
+    "skills/office-pdf/SKILL.md",
+    "skills/office-pdf/run.bat",
+    "skills/office-pdf/scripts/office_pdf.py",
+    "skills/office-pdf/tests/test_office_pdf.py",
+    "skills/outlook-mail/SKILL.md",
+    "skills/outlook-mail/scripts/outlook_cli.py",
+    "skills/outlook-mail/scripts/outlook_client.py",
+    "skills/outlook-mail/tests/test_outlook.py",
+    "skills/people/SKILL.md",
+    "skills/people/config.sample.json",
+    "skills/people/evals/evals.json",
+    "skills/people/scripts/people_cli.py",
+    "skills/people/tests/test_people.py",
+    "skills/redmine/SKILL.md",
+    "skills/redmine/evals/evals.json",
+    "skills/redmine/scripts/redmine_attach.py",
+    "skills/redmine/scripts/redmine_cli.py",
+    "skills/redmine/tests/test_redmine.py",
+    "skills/skill-creator/SKILL.md",
+    "skills/skill-creator/evals/evals.json",
+    "skills/skill-creator/evals/files/cost.csv",
+    "skills/skill-creator/references/evals.md",
+    "skills/skill-creator/references/placement.md",
+    "skills/skill-creator/scripts/skill_cli.py",
+    "skills/skill-creator/tests/fake_opencode.py",
+    "skills/skill-creator/tests/test_skill_cli.py",
+    "skills/vault-notes/SKILL.md",
+    "templates/obsidian/AGENTS.md",
+    "tests/test_harness.py"
+  ],
+  "added_files": [
+    {
+      "path": ".gitignore",
+      "size": 730,
+      "sha256": "6dfba2b717e88b9660a0027af19eabef39b6f8d526cb8000ccc9bdf60ce0cfaa"
+    },
+    {
+      "path": "AGENTS.md",
+      "size": 6044,
+      "sha256": "3347f03c62bf931ada71fadfce254c60d6ffe4c24c12c641f5829d0e404bb228"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "size": 275163,
+      "sha256": "7c27863c6e8a2313c697ab1b03fa08c43e9b8c4ba88b5eb492ab02fbfa9decb4"
+    },
+    {
+      "path": "README.md",
+      "size": 143087,
+      "sha256": "31c06370aa3e750933acb954684851e478057ff0e47a0e3dbe72fee7d96b0bf7"
+    },
+    {
+      "path": "agents/browser.md",
+      "size": 4394,
+      "sha256": "5e11a512309c8ae07fabe981a2df3883625caa120e70a58f336482c4fda9d43a"
+    },
+    {
+      "path": "agents/outlook.md",
+      "size": 6751,
+      "sha256": "8f0203ba049ba3ad9e17070d0f70e077b7ff1df536394b80d8ca388c8b0dc7c3"
+    },
+    {
+      "path": "agents/polish.md",
+      "size": 4049,
+      "sha256": "b9d60d10f327213675b9fc01ea444a487c6a90f3f16db716524bb070e68353b5"
+    },
+    {
+      "path": "agents/researcher.md",
+      "size": 5283,
+      "sha256": "458edb753be4490f82b2ebc668ed9c9841e2cd40a45b2f87434132bc6e01a0ef"
+    },
+    {
+      "path": "docs/company-checklist.md",
+      "size": 56900,
+      "sha256": "2fa9ac3b6676e6ee3392c3738674cc846f66c7e4f1a5393b68b6b55939538d62"
+    },
+    {
+      "path": "docs/obsidian.md",
+      "size": 23574,
+      "sha256": "2bb4f830cf6fdf20799b109cd1b41101e1a876dff96b7fcc146036a29d263c85"
+    },
+    {
+      "path": "docs/operations.md",
+      "size": 49187,
+      "sha256": "219605a4ab547066576c1c03ca8c4fd3c86811c74b23acd3acae353d710a6e14"
+    },
+    {
+      "path": "docs/people.md",
+      "size": 10161,
+      "sha256": "2ad8f01e81d80fa2a1e1fd6a753ba86c5ac40428ad95272b4de432d2c08a8796"
+    },
+    {
+      "path": "docs/skill-creator.md",
+      "size": 10949,
+      "sha256": "3f7e29aa5c321b5565222471e357654489e949fdb48de0ec5a65e84b3d72da8c"
+    },
+    {
+      "path": "docs/wiki.md",
+      "size": 15803,
+      "sha256": "f097c9a8bfc0bbf426772e66aafc4f32bc9b1368ade6a670076610be7ba0198a"
+    },
+    {
+      "path": "skills/doc-convert/SKILL.md",
+      "size": 14419,
+      "sha256": "700684f9b3415a8cb353934087b86c2b640f6e5ae09e6a2cc302587061039415"
+    },
+    {
+      "path": "skills/doc-convert/scripts/convert_cli.py",
+      "size": 33826,
+      "sha256": "de6df6d6d15b46ba1d67a0083f8aa6b62bf298ad3ac9eaad34cb808ff129c614"
+    },
+    {
+      "path": "skills/doc-convert/scripts/convert_core.py",
+      "size": 45343,
+      "sha256": "a50d1eb55f34434b76580ec1e9c5c914fbfb5d66c67b9fc4ba1ea952f9832ec9"
+    },
+    {
+      "path": "skills/doc-convert/tests/test_convert.py",
+      "size": 45022,
+      "sha256": "096a45e90a32dc341ef6a0d17118e7e15381e906980ee2f81de0057ef680effa"
+    },
+    {
+      "path": "skills/file-finder/SKILL.md",
+      "size": 6433,
+      "sha256": "b930c6f1734ee19e3bb1a3858ca43b07c4b175c1af6e0ea6f76ca39f839e6da5"
+    },
+    {
+      "path": "skills/llm-wiki/SKILL.md",
+      "size": 13648,
+      "sha256": "55ef44c368c79f495e264fdc54d32f7248f836c9a36af0f9d9b062b8071ca3f0"
+    },
+    {
+      "path": "skills/llm-wiki/evals/evals.json",
+      "size": 2147,
+      "sha256": "13990fced8d0cae23665efea949c2a416db13db4649e45cdd3d70a5d152939ab"
+    },
+    {
+      "path": "skills/llm-wiki/scripts/wiki_cli.py",
+      "size": 49342,
+      "sha256": "e18daa185e0fbbbcfbe86c5e6ca5d4bfd2f22f0d187f689c4a8035e4a280651f"
+    },
+    {
+      "path": "skills/llm-wiki/tests/test_wiki.py",
+      "size": 21185,
+      "sha256": "8b98481956e7eb7d409fc002234770f53e5eda3d9f333224b9932ad338f9c84f"
+    },
+    {
+      "path": "skills/office-pdf/SKILL.md",
+      "size": 4846,
+      "sha256": "07f5d29bee7bc698f8d81de03da9e614767033c160e9faf98e81584d41340121"
+    },
+    {
+      "path": "skills/office-pdf/run.bat",
+      "size": 483,
+      "sha256": "7c90dd076514364e59c770bcd7b99d66d17f114fd54e38d6dbeb7a515c833924"
+    },
+    {
+      "path": "skills/office-pdf/scripts/office_pdf.py",
+      "size": 21687,
+      "sha256": "6b803f83d17c557f0f15402e4865176c938ba1e7b1166f3e4101e3a9c0155f00"
+    },
+    {
+      "path": "skills/office-pdf/tests/test_office_pdf.py",
+      "size": 11791,
+      "sha256": "7d9c2c1754cc519a2f1b3586d0855d30a4f7d0335805b8c3e82f6a2b4dfaa6fd"
+    },
+    {
+      "path": "skills/outlook-mail/SKILL.md",
+      "size": 15037,
+      "sha256": "eaa11b92cf66cc90e85157d313834175807a32316440a77431df0300f1e7b07a"
+    },
+    {
+      "path": "skills/outlook-mail/scripts/outlook_cli.py",
+      "size": 42673,
+      "sha256": "aaf3db6c74bfa409b2b6dc5667d54d29229bf4fe67eebaeb90d6c8a5872ddf07"
+    },
+    {
+      "path": "skills/outlook-mail/scripts/outlook_client.py",
+      "size": 51571,
+      "sha256": "a5eaed43b121828dc1258215b75b9f14e35dca4cc69647f9b171afce6ee4582a"
+    },
+    {
+      "path": "skills/outlook-mail/tests/test_outlook.py",
+      "size": 75745,
+      "sha256": "7e17b78edad0a9406245da4591715df7e1b43023ea0ab6395bb7c7bfbc1fdcc6"
+    },
+    {
+      "path": "skills/people/SKILL.md",
+      "size": 7845,
+      "sha256": "6a55f463439a4ac9a8ab3d1f5794e5d9dad22634ce56b6fa523a66ff9d29b58f"
+    },
+    {
+      "path": "skills/people/config.sample.json",
+      "size": 280,
+      "sha256": "e3850d2fecfc791d561a3fe1ff449439fb5d2edf8e5e2db61fc158301bb423a5"
+    },
+    {
+      "path": "skills/people/evals/evals.json",
+      "size": 1094,
+      "sha256": "f09e9eafec864d5d437928a78b35446573dfc402e948ae3be539499a3b35b653"
+    },
+    {
+      "path": "skills/people/scripts/people_cli.py",
+      "size": 47366,
+      "sha256": "4cacfb18f1c1f061c4ce004435fa4891c74c2d8295f37b483b053696a45ea90d"
+    },
+    {
+      "path": "skills/people/tests/test_people.py",
+      "size": 19166,
+      "sha256": "91caecaea47f3fb574e5077930fae7321ece96911e0e03f5cbd06a24268e2f8c"
+    },
+    {
+      "path": "skills/redmine/SKILL.md",
+      "size": 10355,
+      "sha256": "99adcf19899f724d7a914bafc8d9e96c725f7df1ec760f1c5133b869f5624d3e"
+    },
+    {
+      "path": "skills/redmine/evals/evals.json",
+      "size": 1380,
+      "sha256": "2e18eb11cf86f09eeb611f20426ecd60bb12b3be7b3333c57982b9f80dbd5147"
+    },
+    {
+      "path": "skills/redmine/scripts/redmine_attach.py",
+      "size": 10481,
+      "sha256": "5923a35eba80f74b794c3dfdefd0a6d7fff36e040ddeba1929e23283e16f139c"
+    },
+    {
+      "path": "skills/redmine/scripts/redmine_cli.py",
+      "size": 59298,
+      "sha256": "043e328426721aa114c06c62c5728b4289c2e554359e6cd927ae210f37609811"
+    },
+    {
+      "path": "skills/redmine/tests/test_redmine.py",
+      "size": 59687,
+      "sha256": "0f9945d124104188ffb0f1c2989cec0db970332b4b1a369bebb9995440f846ee"
+    },
+    {
+      "path": "skills/skill-creator/SKILL.md",
+      "size": 8612,
+      "sha256": "a223ed55a9bffb406477b3e2c0268fd0d0c8e4fe16448ca282c8a7dbd82978a7"
+    },
+    {
+      "path": "skills/skill-creator/evals/evals.json",
+      "size": 1568,
+      "sha256": "60462703879e9f3fb51696f7c79ff9bac76cc77f842883741706851333825a7a"
+    },
+    {
+      "path": "skills/skill-creator/evals/files/cost.csv",
+      "size": 44,
+      "sha256": "d7c129661c0337a80555acd7aba25c578e5aa68c687b67c6055da2b2c8ff25f2"
+    },
+    {
+      "path": "skills/skill-creator/references/evals.md",
+      "size": 3695,
+      "sha256": "9642e456bff96c9089243b67d2cbf58b2cb103843161878961651d1b39a82654"
+    },
+    {
+      "path": "skills/skill-creator/references/placement.md",
+      "size": 4367,
+      "sha256": "324beab09c07fe3d637d543802d9b50f0ebd5dedc9c745cebce761cbefa58369"
+    },
+    {
+      "path": "skills/skill-creator/scripts/skill_cli.py",
+      "size": 46662,
+      "sha256": "9db8f1d264aa86b635a4dc2b4bd112a37c50afe36ca3e117f869f6448ae8d317"
+    },
+    {
+      "path": "skills/skill-creator/tests/fake_opencode.py",
+      "size": 3023,
+      "sha256": "c79720d671f5f89c38f5af28cbcfb54a42f2ff569db7f41596533c3b0e33c86c"
+    },
+    {
+      "path": "skills/skill-creator/tests/test_skill_cli.py",
+      "size": 27458,
+      "sha256": "26e48d64cb1f8b66cbc52289fd64e219211193267d3959a1c0faae7b634adc32"
+    },
+    {
+      "path": "skills/vault-notes/SKILL.md",
+      "size": 10208,
+      "sha256": "5937f2382d08cb2e8e3c1f09431d0c1609a4fd79b7e9df2564ccbc708c30a422"
+    },
+    {
+      "path": "templates/obsidian/AGENTS.md",
+      "size": 7786,
+      "sha256": "9e30a9b7b41a064ad10e8af15dfa01a7c6a7daaf6d75f1be165cced45f2e1edd"
+    },
+    {
+      "path": "tests/test_harness.py",
+      "size": 83294,
+      "sha256": "3265aed2e9846ed2c65adcc7e129013817b56555d96ee85fdaabca28aafde443"
+    }
+  ],
+  "deleted_files": [],
+  "target_files": [
+    {
+      "path": ".gitattributes",
+      "blob": "7a80ec0aba0d41ccd7988e4cac6a8875194b4ce7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": ".gitignore",
+      "blob": "6e3baf544397200bdc7f83717d2e674820a64758",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "AGENTS.md",
+      "blob": "82bb5f0bb99829af8f434143958c49633beb477f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "blob": "5c114c03bca7b5ac557ca703cb7a311117090e3c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "README.md",
+      "blob": "15e1f17e7f476e16fa9e25c3961aca0790e74a0e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "agents/browser.md",
+      "blob": "97e56d8529cae88d6c06ce91bc43ec3cb9cd2804",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "agents/outlook.md",
+      "blob": "551304f1aa2b1feda01efb7bf1600871992fddde",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "agents/polish.md",
+      "blob": "ea5719a0334089dcd763b85589d744c65ed8df26",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "agents/researcher.md",
+      "blob": "aba3e554adc379e69b86a53bf63e031103073704",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "commands/apps.md",
+      "blob": "5a4e93d9d72cfc18e22685ff073e4e6d6888f1d1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "commands/convert-doc.md",
+      "blob": "fb0f059b88d086c8e9b4ee393d58d21a1973ab5f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "commands/create-subagent.md",
+      "blob": "d459b25bf35fb4359e7a182771968d7693bb1d4f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "commands/fix-note.md",
+      "blob": "56f698a9eb8eecc2bcba75852dba0c997ef1e848",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "commands/grill-me.md",
+      "blob": "ad3384a2402371ee635e3edb0fe2a788052196b4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "commands/handoff-clean.md",
+      "blob": "a33e329e78dae8c87554391b1153ff9e5fe5a525",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "commands/init-project.md",
+      "blob": "f55b2238be0468efb108d8c2d0f23ec20a16786a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "commands/meeting-notes.md",
+      "blob": "ce99347236fa50c04a9a7f1cee76543e68f6adfb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "commands/people.md",
+      "blob": "c9cba669c99e5e6e57be2e76364873184d552d96",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "commands/polish.md",
+      "blob": "597019f915d2a3ecb3c006f1e66d4ad3b4968373",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "commands/read-diagram.md",
+      "blob": "1016368e6b4390692183dada615a953de0ffc95b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "commands/remember.md",
+      "blob": "cc8d296930fa422bf896cc35eb5c1e22f44f1153",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "commands/save-note.md",
+      "blob": "5dc71055466dbfb5d16e1ea7df3303f0d403ce1b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "commands/summarize.md",
+      "blob": "8f8639e6d2c182f5ef8506e442ca6d2dccf6f79b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "commands/wiki.md",
+      "blob": "b22bb7e604e1d87c186f3b83ad3d5d297c8231a0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/apps.md",
+      "blob": "a48d7559e56f991f1aa1f3e07de4fc1eef6b851a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/company-checklist.md",
+      "blob": "a5e4ef7aa6a638e573cacd9f7724883c06cd8831",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/convert.md",
+      "blob": "a22dc65532e9a560d02f563a36ea06b5ef85b572",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/diagram-reader.md",
+      "blob": "22ee4e2808520d06526be91f38f76c208464a4f9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/memory.md",
+      "blob": "06fabef7528dbbd6ea36ffb32862d1afe1d3ef4a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/obsidian.md",
+      "blob": "2be21c97bd656f347bfa34f0d5a7d76a4f890ea9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/operations.md",
+      "blob": "d605dddb3929873de6b7090453515d5ca726b293",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/outlook.md",
+      "blob": "39b57599d555500731d446dbfe1db49c0704dc97",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/people.md",
+      "blob": "8a27e4cf7f71d309316a88ee532f6002eccc7d9b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/project-init.md",
+      "blob": "e7f347466a6dd36214941c0717425d46c8e47c57",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/search.md",
+      "blob": "9fb0e8e733b922bd9bd1529bd6710151ed4e8208",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/skill-creator.md",
+      "blob": "134dddc6121c624de4c3d66bfa979f7d3c64da43",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/wiki.md",
+      "blob": "e10e6a679c5ce162233c78e4c472ea58a99adbc8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "requirements.in",
+      "blob": "29499441f5f2a8d78c529645480b936d5909e134",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "requirements.lock",
+      "blob": "38a91020c453c6fb562bb8853548bd15f0e845d7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "run_tests.py",
+      "blob": "60809e29637a4653b26463390edae3f50691cbf0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "sample_opencode.json",
+      "blob": "f1315a16e4257570e262ce8ff20ed528393b093c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/app-ecosystem/SKILL.md",
+      "blob": "6037228fea1798bdd805a341a536a3b2f7a36eeb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/app-ecosystem/config.sample.json",
+      "blob": "96d17864e345cc7baf797f8e33d707eb74049217",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/app-ecosystem/run.bat",
+      "blob": "abe5119c38409fc9feee9c38dc012f435e6194ea",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/app-ecosystem/run.sh",
+      "blob": "43cdd52c1302855297f17679a8b3d382518675b5",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/app-ecosystem/scripts/apps_cli.py",
+      "blob": "ea542a8960e99e38aa54aaa83ba6296fdbc167b6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/app-ecosystem/scripts/apps_core.py",
+      "blob": "490416d2deee0b048cc445ef39c269673a8ad690",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/app-ecosystem/tests/test_apps.py",
+      "blob": "c0d2d60e6351e79865ba0444118bfd47c12418e0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/browser-session/SKILL.md",
+      "blob": "d9c900e16284695efbe997ba8752f815d0852654",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/browser-session/config.sample.json",
+      "blob": "dd43a5902da398cea6ed0296c643d03a870e3b18",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/browser-session/run.bat",
+      "blob": "b1a4ae44573f33003f59c27badfd5e11cd6ef5c2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/browser-session/run.sh",
+      "blob": "b0f16a97115ff73769c490ac21b394ea1b106d4b",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/browser-session/scripts/browser_cli.py",
+      "blob": "8d28d5cf8f9fab6130a6fb79d46ecba3d63b6671",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/browser-session/scripts/browser_lib.py",
+      "blob": "b41fcc1fe5d2a07c1e41118be1b3ab3bb49d9375",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/browser-session/scripts/cdp.py",
+      "blob": "f16d5dc38b06901c0e56b2ee73b1054aca3c5a08",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/browser-session/tests/test_browser.py",
+      "blob": "07edfa3594eb991c1046c5a00c88219b905e4c6e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/calc-check/SKILL.md",
+      "blob": "ee92b78b486b4c05f2e564df795a7aba2592ac8f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/calc-check/run.bat",
+      "blob": "f99879323ae4c8e057f6aed0db2e6f99ad390e55",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/calc-check/run.sh",
+      "blob": "cc19bba23d40d435c7a6daf9685b37ccde264ca2",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/calc-check/scripts/calc_cli.py",
+      "blob": "a925ff403656d2004a97a632333dfbceb096ebd5",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/calc-check/scripts/units.py",
+      "blob": "2fb81f2ded69425a9b1ab62ee594807fbcb4654f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/calc-check/tests/test_calc.py",
+      "blob": "5d9cb1d97520aee3d1fe025ea148677f3871e066",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/create-subagent/SKILL.md",
+      "blob": "a917d73c120f6d92d07c860adc47dbf2b37fe8b3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/create-subagent/handoff-block.md",
+      "blob": "2444c74186f23f72fc2e0e4d1f0f8b9a8b315679",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/create-subagent/run.bat",
+      "blob": "f97d949d29b183451cf16e9106f1f2f542bfff48",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/create-subagent/run.sh",
+      "blob": "1cf934e80a42ebe7944c0ea308a94b312cac3784",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/create-subagent/scripts/agent_check.py",
+      "blob": "02c1df25588f078ccacbebdf2ac65d14e59054fb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/create-subagent/tests/test_agent_check.py",
+      "blob": "585d14631e418427c5f7ebc9b3e03fee1be962df",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/diagram-reader/SKILL.md",
+      "blob": "f3e1a1aa3e619bb19421a4181ce06db1275b891e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/diagram-reader/run.bat",
+      "blob": "2b007a705727748c8f604ba5107cf056d5e04052",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/diagram-reader/run.sh",
+      "blob": "b6e49334ef17f654eec9944bfa0fc2a01e85741d",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/diagram-reader/scripts/diagram_cli.py",
+      "blob": "9f8f8365f247cd1cc0e49e72071fae00b54a822e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/diagram-reader/scripts/diagram_model.py",
+      "blob": "bb596447cf610cba386cdfaa505a6ba3cbc208f3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/diagram-reader/scripts/load_drawio.py",
+      "blob": "8328ca76ae189369c767532ff6de7cc108a9dd8f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/diagram-reader/scripts/load_excalidraw.py",
+      "blob": "93bd7bface7df48486ded5b020c0e1a4156e07e0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/diagram-reader/scripts/lzstring.py",
+      "blob": "542efffae6ba051347f4208426f245f81ee85c3c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/diagram-reader/tests/fixtures/built_diagrams.json",
+      "blob": "1b4419e5ad1e782db0a6dae7ab182869eb0c61a7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/diagram-reader/tests/fixtures/compressed_samples.json",
+      "blob": "3d1b6ced496a81f2b2ab5c0df358719d801ea96d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/diagram-reader/tests/test_diagram_reader.py",
+      "blob": "e55c801d2ef32c847c5979fe64093b1f7bf967f9",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-convert/SKILL.md",
+      "blob": "45089eadfd557b6385e8a8c978bd783042eff905",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-convert/config.sample.json",
+      "blob": "bf77267cce6bad1496d0bd73e59edf60910ceb79",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-convert/run.bat",
+      "blob": "58d97cd2d62dbcf9ff5fd3580becb1e85c09cc09",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-convert/run.sh",
+      "blob": "04b90a3be8a0ae918852010b7b9ef1cbb7fea1a2",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-convert/scripts/convert_cli.py",
+      "blob": "54330cbc0cb2e9777a63c7bc5a9d7c88194dce5d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-convert/scripts/convert_core.py",
+      "blob": "005b05fd76116278b2c325c404a717390dee4791",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-convert/scripts/convert_mail.py",
+      "blob": "ba6be3359a5f406aa76c9dc9463f870a7f3ba2ca",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-convert/scripts/pdf_images.py",
+      "blob": "5c186c455f808450f83457bf4790be0a92ef694a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-convert/tests/mail_builder.py",
+      "blob": "7bf3f7fe7073d486b94055db2c74ec970dda9153",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-convert/tests/test_convert.py",
+      "blob": "f89dc6eb071b88da25f216a9a1f4c202990905d2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-convert/tests/test_mail.py",
+      "blob": "fd2936021b59163b34ff0c34afaa6ed922841c4e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-convert/tests/test_pdf_images.py",
+      "blob": "c815262505dac6b37998485d7b7d0115da3b5f69",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-writing/SKILL.md",
+      "blob": "7b452fe9d33e6160f9f57b623c3d4c7f15b79336",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-writing/run.bat",
+      "blob": "4d579fe5b96e3198946b796613ab56dd3b4015be",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-writing/run.sh",
+      "blob": "065767034cce3ba1e211e875e3e81ab887d104cc",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-writing/scripts/doc_cli.py",
+      "blob": "97a5b00e3c0ac70a34a65f72d60fc5fd2897be5a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/doc-writing/tests/test_doc.py",
+      "blob": "941abfcbf7990ae790f87fc2adf220f424adf7f3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/file-finder/SKILL.md",
+      "blob": "ff8ed110059f7cdfcf0f644faf90582a205d7e08",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/file-finder/config.sample.json",
+      "blob": "b9a8ae84c58f1cf7a4a0692d8bf0a895ef0235f1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/file-finder/run.bat",
+      "blob": "434c8eaf3a3cf83c2e5e7e6dd38402ff10d281dd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/file-finder/run.sh",
+      "blob": "59533ca257b9ce868ecb1fe2710cb1a64800e5fd",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/file-finder/scripts/finder_cli.py",
+      "blob": "6df78ac47bd48ca2762e9240fe65b0e105054aca",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/file-finder/scripts/search_core.py",
+      "blob": "cff06916db030aeb2a56ec1e804fcfab953447b1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/file-finder/tests/test_finder.py",
+      "blob": "a781dee2467b12067413371b21458778d6a8dffa",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/handoff-clean/SKILL.md",
+      "blob": "1284ed8a901b08e91c2b92b8dab7c321d9999974",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/handoff-clean/run.bat",
+      "blob": "a41337c62f47be0ff8d09c8cade1666799cff459",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/handoff-clean/run.sh",
+      "blob": "f3b9dadd621c7636e6d3d3087d99105b5e2ddcff",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/handoff-clean/scripts/handoff_cli.py",
+      "blob": "3ec9f7f052b2bbcf0303a33eea5f8c9a13261879",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/handoff-clean/tests/test_handoff.py",
+      "blob": "9ed3201bd21aea23ac62400e39d94b34949041d5",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/interview/SKILL.md",
+      "blob": "b9e5005de716c60951811b33f4633f26d4017a01",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/interview/run.bat",
+      "blob": "e4d69e53853e4c6d944bd1db029c30a9ef203de1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/interview/run.sh",
+      "blob": "2990c4b8867a961dc89cf5ff1e378277089dbe7b",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/interview/scripts/interview_cli.py",
+      "blob": "3e8d26963a7f7df5a8a41fe5e93259d83bdddd81",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/interview/tests/test_interview.py",
+      "blob": "a10a1878af35af851286f33bd59ff84b9ccd18eb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/llm-wiki/SKILL.md",
+      "blob": "d93b01cb235a3758912004613ed49112bd945fc7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/llm-wiki/evals/evals.json",
+      "blob": "419b89978d55cb02c2a5ffe8003b1d1417ec2cec",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/llm-wiki/run.bat",
+      "blob": "1a2b2e8bca9f4c4581d2f001a833f26faf7a6504",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/llm-wiki/run.sh",
+      "blob": "62d75bc6d79352ae89ece949ba37080382ed52bc",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/llm-wiki/scripts/wiki_cli.py",
+      "blob": "4f7ee925ae18bf5f4e63b4bcc4f373b0638f3576",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/llm-wiki/tests/test_wiki.py",
+      "blob": "11715f7a3bead2ab02845f00acb186585aa99f54",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/memory/SKILL.md",
+      "blob": "ac776f068a53f44e3f2868c2d25322ddc501dadc",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/memory/run.bat",
+      "blob": "de62443002ccb2e9957825f68f92be2644a2f3cb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/memory/run.sh",
+      "blob": "578a220c8eed24be04070ac4553a68c178ee1cc5",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/memory/scripts/memory_cli.py",
+      "blob": "f05d4cd95f75e6e5304591d775dc044602b4725d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/memory/tests/test_memory.py",
+      "blob": "ddd4b20dcf62d4a1e279ba2ff37e46d89a8917b3",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/mojibake/SKILL.md",
+      "blob": "4c7452cc4423d7cf662b4a575fca0b08267576cf",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/mojibake/run.bat",
+      "blob": "5999dce5d0ffc764a9f3aa8b377bdf88a096fdaf",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/mojibake/run.sh",
+      "blob": "c691f6ca41eec48060f160e87f1a5a6f8c5703e1",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/mojibake/scripts/mojibake_cli.py",
+      "blob": "c77a8f2bd0c29c5d8648d0b527bdf1df000cae32",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/mojibake/scripts/mojibake_core.py",
+      "blob": "a0595716602119ee3e2435b5b275265b24555ae7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/mojibake/tests/test_mojibake.py",
+      "blob": "1b91434811e29b2f4333a60c4a6067c8dd96dc9a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/obsidian-cli/LICENSE",
+      "blob": "33d692ee84f4464f575f2d1e927f19cf1c8ccc57",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/obsidian-cli/SKILL.md",
+      "blob": "21c62b2903126714141d9ab6226b0f236e7f232f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/obsidian-cli/VENDOR.md",
+      "blob": "060a937facefda30a56797e4542ba8bb5e50a311",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/obsidian-cli/references/upstream-SKILL.md",
+      "blob": "a72787f713b0a9051c8597d11fa91c7981db811f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/obsidian-cli/run.bat",
+      "blob": "0876d26d5f4d40c4bd84af62c909d3c26688c1c5",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/obsidian-cli/run.sh",
+      "blob": "081fad67a145d466f43d0f5e135fca3197d4f9bd",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/obsidian-cli/scripts/obsidian_tidy.py",
+      "blob": "06497b91555ee201419facf08dd4369675d4a7bb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/obsidian-cli/tests/test_obsidian_tidy.py",
+      "blob": "ccdb165f6b54c3ee343fa9726532d4c4aac9c3c6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/office-pdf/SKILL.md",
+      "blob": "f2162393416285f2b470a7a112e5bc920ae6fbee",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/office-pdf/run.bat",
+      "blob": "0fa1686bb55de914db9a9bd7a2994213982be699",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/office-pdf/scripts/office_pdf.py",
+      "blob": "9a86c54179d1501f524a0d4bf0e36f52cac01e93",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/office-pdf/tests/test_office_pdf.py",
+      "blob": "d94779cf2c357902baadbb850e40c005cb2dde0b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/outlook-mail/SKILL.md",
+      "blob": "343889a80e0a6dd458089edae323ef5f88324f9a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/outlook-mail/run.bat",
+      "blob": "788537808424832a03a84b60910f0521989ec77f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/outlook-mail/scripts/outlook_cache.py",
+      "blob": "d6f020a32575c69ac9ccd5dd8bb759a3434400fa",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/outlook-mail/scripts/outlook_cli.py",
+      "blob": "e9bd2f868da25fdda16f648a42fd98595741d9ec",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/outlook-mail/scripts/outlook_client.py",
+      "blob": "c72da46f7c627b0b7755c95b603d67ca744b60b8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/outlook-mail/tests/test_outlook.py",
+      "blob": "553a24c32f02931a343c077b639aa5e36b0c8f8e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/people/SKILL.md",
+      "blob": "3616807e233a2272ba963c45e0b08e7e27e34d57",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/people/config.sample.json",
+      "blob": "fb9ba299ac6e5d828c308fffbfe72fcde5114265",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/people/evals/evals.json",
+      "blob": "b1baa08eab57596ebcd68956ad0c1e02b7763f2d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/people/run.bat",
+      "blob": "9d51ee642a6de8dcad4ad159bf495dccdadfafbd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/people/run.sh",
+      "blob": "2ddb29956c2e97162859b1b23ba5430361c1268e",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/people/scripts/people_cli.py",
+      "blob": "5f78cd44a44bfa311e357304af1d65e38aa24fe4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/people/tests/test_people.py",
+      "blob": "1254469d29175b471f4e85a349f7dff11f6690e1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/project-init/SKILL.md",
+      "blob": "8609dc17e00289ca88c28c1a7aadf480b1820531",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/project-init/run.bat",
+      "blob": "2d380961649247e4afe45e8199b7ed4a3ce32094",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/project-init/run.sh",
+      "blob": "b4de685f0a07e42a341635e3404f57e1f463c284",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/project-init/scripts/project_init.py",
+      "blob": "a1ff22ac83ef7ce76e3b0efb259c82092b0bd506",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/project-init/tests/test_project_init.py",
+      "blob": "0983bb6546b916d6abe6142e771b481153c6c4ea",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/python-coding/SKILL.md",
+      "blob": "c24671e04ea19884d7b3d119fa2dc51326d220f2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/python-coding/references/windows_http.py",
+      "blob": "468b02dfc17c8835f92248d1d189ce0fef605f94",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/python-coding/tests/test_windows_http.py",
+      "blob": "d2e0ae74472a5aab4bbc1a12cae889947470419a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/redmine/SKILL.md",
+      "blob": "985b6abd784cf2fe8ff178177b54a9e07d213ed7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/redmine/config.sample.json",
+      "blob": "ab001714832c56766bee4039e0e27662e2458051",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/redmine/evals/evals.json",
+      "blob": "5ad0a4281744750524cb546469fd6b1cd6a09e7e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/redmine/run.bat",
+      "blob": "db66c32a6ecb7eee7e4a58a06238417530dbbfae",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/redmine/run.sh",
+      "blob": "feabbd2c0932772ef02962f2730534216f52c63b",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/redmine/scripts/redmine_attach.py",
+      "blob": "ff69c52bc40fcb0d04997649469557db3e34a042",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/redmine/scripts/redmine_cli.py",
+      "blob": "f5e21635b4e9cce6f3c01251118b3e6533f7ad2b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/redmine/scripts/redmine_core.py",
+      "blob": "e59e34265bb3a928242edf0739d3b91d06522917",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/redmine/tests/test_redmine.py",
+      "blob": "e03f070297eb7ca22140606431839d9dc951ed61",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/skill-creator/SKILL.md",
+      "blob": "d2ec4ae59316735c40079d25c4ec038347cef331",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/skill-creator/evals/evals.json",
+      "blob": "416d9d5cea5f704231f19e0f0b19071becf591ff",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/skill-creator/evals/files/cost.csv",
+      "blob": "e051c27a07a5d29b1b49f831c140a99343a7cc4a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/skill-creator/references/LICENSE.txt",
+      "blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/skill-creator/references/evals.md",
+      "blob": "b64d497b6be4608af315fd881e6d79cc29590e39",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/skill-creator/references/placement.md",
+      "blob": "5d939dfaab55ddc358a7d3465f0bd4a80add9d87",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/skill-creator/references/upstream-SKILL.md",
+      "blob": "65b3a402dbd09b8e83f9d637c6b553875189085c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/skill-creator/run.bat",
+      "blob": "d4bbff5f2bd2ddd0062eba2a5db77fb44932f2c4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/skill-creator/run.sh",
+      "blob": "91635d59e769214fbb9883ab9d1c3acfabea0af3",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/skill-creator/scripts/skill_cli.py",
+      "blob": "8dab6470ab4c0e9d3ffb39dd37e803f1c32e9d64",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/skill-creator/tests/fake_opencode.py",
+      "blob": "d71f2d2c04c2a4dc28a672eb8836e444ac3edc64",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/skill-creator/tests/test_skill_cli.py",
+      "blob": "9239918d4ebd548b058507ea44bab4fcf0213627",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/vault-notes/SKILL.md",
+      "blob": "fdd9af421cd9424bbd8ed1ba74d1fb1694904adf",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/vault-notes/config.sample.json",
+      "blob": "2f13a6a421ada36d008c5793a1ea9773cb24706c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/vault-notes/run.bat",
+      "blob": "c01125b23369aff8b34852071326907915139971",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/vault-notes/run.sh",
+      "blob": "71785e4e5daae182880a7fe72448a90fde0fe48c",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/vault-notes/scripts/vault_cli.py",
+      "blob": "a7fdb5fe3d402f3e86830f3e230439e00c34d917",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/vault-notes/tests/test_vault.py",
+      "blob": "a0851f2e21d0d4de7115e8fcbb4c3557f2749361",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/.codex-plugin/plugin.json",
+      "blob": "5a19ff8aea13384325c12c2f8bd6c4720e88fb3e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/LICENSE",
+      "blob": "f0d06f87f9b209d47c7f7963321ff71bab68c1e8",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/SKILL.md",
+      "blob": "cdb259c2c92c885fbbc4465a01c57aea2ad90d18",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/UNICODE-LICENSE.txt",
+      "blob": "56da58912807030b451a4700687d5bd02c72d6ed",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/VENDOR.md",
+      "blob": "fdb86fc2f779284a094193fbe7aa9b974c7b8301",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/assets/algo-artis.png",
+      "blob": "21f28805968be9191621b00d64efe6b5f70c1ec6",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/audience.md",
+      "blob": "9d5225499745346d48a2fb51cd72ec3fa04a0c4e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/calques.md",
+      "blob": "891994cb79fc214e816013cba02a493c80c55816",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/doc-types/article.md",
+      "blob": "5555ad6fac4139c443c30bcc71bd31b90b126787",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/doc-types/essay.md",
+      "blob": "b7759e424621f7e79bc3aee052fbd54b65b5dce2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/doc-types/formal.md",
+      "blob": "38b2060b773b5a1c24e4e37926afd4c0ae5ccf76",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/doc-types/incident.md",
+      "blob": "287165f83caa12e08065a187d9c5754a91aee3c5",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/doc-types/mail.md",
+      "blob": "6f6300df44e8203b5764f67ab07106b3726200ea",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/doc-types/manual.md",
+      "blob": "72685c6d34b023e3d22a7814ef360c20a2e7fd32",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/doc-types/minutes.md",
+      "blob": "0e21a3edb43c7b3ecc1c613d1a6294322570e093",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/doc-types/paper.md",
+      "blob": "44c20162f3802b4de97db71beb28700a3f8aa716",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/doc-types/pr.md",
+      "blob": "a49dccda870f97f8e2bbf3b437c1b5910f8fe00b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/doc-types/promo.md",
+      "blob": "8c39d48e968faa7aa134f2d865c6258fff77badb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/doc-types/proposal.md",
+      "blob": "cc03100c37ec983afc3cdc69cb48223a39c28fe2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/doc-types/script.md",
+      "blob": "7d1f4b1de06a4670ff290f80e311df17fb9180bb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/doc-types/slides.md",
+      "blob": "60f4b6b05a5df5d0f192f0b5793db532241790aa",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/domains/business.md",
+      "blob": "15158385647366a52a9736b2f59d470f151df9dd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/domains/essay.md",
+      "blob": "1450f9fec4a986eb8fc734853d997addbeef0976",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/domains/tech.md",
+      "blob": "1727e8c34ecce7ce6bb30e1a991949064996125c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/fact-recovery-details.md",
+      "blob": "e37590d4c1f03c8df48fa90c009f54b1d557f400",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/fact-recovery.md",
+      "blob": "3f05677b4fe5cac0090504337796bd00d5fe8a4d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/gemini-syntax.md",
+      "blob": "62750b5081dad379c36fe3863821d2302fd7e4c4",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/lists/fact-gaps.txt",
+      "blob": "2a178e536400ac3a8d0e356a5f73a40ae00a51fd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/lists/feelings.txt",
+      "blob": "c6066da2f3d0eb0838ff92a329a5a26a1664cb7b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/lists/hedges.txt",
+      "blob": "2a20cefc2886ce03116eef8743d84b62523e911e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/lists/intensifiers.txt",
+      "blob": "6433f1e4334133714ec7569c43d7fefca2dbcaa2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/lists/katakana-terms.txt",
+      "blob": "1db55310330d55604d40caccdaa4765193b550a2",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/lists/nominalization.txt",
+      "blob": "68ea6918ea1e09efa6a4baad7918a492d937dd29",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/lists/renyo-nouns.txt",
+      "blob": "158c9f7eee9f3e768228cf6fbd97e7e9a93c2802",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/lists/thin-evaluation.txt",
+      "blob": "a89b3600c90dcb787ce84d61fee5a8aaf82d0767",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/persona.md",
+      "blob": "24a835c32f3b0c27f67f0bf086232c085bf2dfb0",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/rephrase-test.md",
+      "blob": "664c269c5331cad2f4207954d48fcb3d0580385d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/review-points.md",
+      "blob": "d9c8f33294374fd03c606de61c7549001010dd0a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/slop-catalog.md",
+      "blob": "47034b1efad818a5f26c3cccb088d92f0f718f7e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/references/upstream-SKILL.md",
+      "blob": "5de07cc4a3616ac7431abace4eaf12388305445e",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/run.bat",
+      "blob": "28b01f07299ce56e47a1fb7528fb2f8c3a66982d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/run.sh",
+      "blob": "c5e02b2f70fb3b04eb502fc9df634d542f43fd88",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/scripts/markdown_visibility.py",
+      "blob": "446f5862342561dc45b443c75763b707697f9f31",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/scripts/run_yomiyasu.py",
+      "blob": "4721d66dc099379569e75e1e6c1c6dbad97f3ad5",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/scripts/yomiyasu_check.py",
+      "blob": "2e66714d36e7deaa1ede6a7cd77befda63e916fd",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/scripts/yomiyasu_diff.py",
+      "blob": "b7367a4adf9e70eafa8bff127304d9c6d7b856f0",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/scripts/yomiyasu_hook.py",
+      "blob": "73f50c2540b653a987d12a4b2f8fd0f05b0c0915",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/scripts/yomiyasu_lint.py",
+      "blob": "288b9526d2c176540fd45e1d419e4bb1eb23e107",
+      "mode": "100755",
+      "type": "blob"
+    },
+    {
+      "path": "skills/yomiyasu/tests/test_vendor.py",
+      "blob": "f71c9f55758beb87a1bcec2fea6c8e0eaa4ed1a7",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/.gitignore",
+      "blob": "95d135d8e42e1515cfff22554592332818868b73",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/.opencode/commands/auto-fix.md",
+      "blob": "736d9601320e50e6718dfd69d1eb7ab3750186ca",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/.opencode/commands/auto-new.md",
+      "blob": "1f2a986a61acb0068162737ec0a10c110279060f",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/.opencode/commands/auto.md",
+      "blob": "928bba078af4eb59633e30fcb3bdadf962a8ca86",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/.opencode/skills/automation-builder/SKILL.md",
+      "blob": "59093e1cb700fa27dc722200791300943c2d5f4b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/.opencode/skills/automation-builder/run.bat",
+      "blob": "f612cb3ff1b7dd52df676dd85e9d52583b87872b",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/.opencode/skills/automation-builder/run.sh",
+      "blob": "fcdaaa137a9642ba2ba8dc8043b1275abbba48fd",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/.opencode/skills/automation-builder/scripts/new_automation.py",
+      "blob": "3623324bf31ab32b85b5e43cda3788239c444edc",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/.opencode/skills/automation-builder/tests/test_new_automation.py",
+      "blob": "2cbf4df85523cdb94098b7a86bf8d59f412f0c06",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/.opencode/skills/env-check/SKILL.md",
+      "blob": "d3f1f2c846351e546e6316c15bdcc14f3f00a106",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/.opencode/skills/env-check/run.bat",
+      "blob": "cf52ee0d003b175a4a326ca62d0b8a2792b98f36",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/.opencode/skills/env-check/run.sh",
+      "blob": "db709eb0347d4d9dcd801a9451ab5b2fac472c69",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/.opencode/skills/env-check/scripts/main.py",
+      "blob": "01486687fa57ada56b02371c0a763d28b9d2f602",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/.opencode/skills/env-check/tests/test_main.py",
+      "blob": "6859bf3e9a357d3662b66e8b93bb788df0597c68",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/AGENTS.md",
+      "blob": "aa0751dafa7ab30c2a80bd76966a576aa98fdeeb",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/README.md",
+      "blob": "a5ae68b1250c4ccd8839dc79ca91edb2e3fb1f6c",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/launcher_slash_commands.sample.json",
+      "blob": "2c6280635ad25e3d088138b156a7a9386349db8a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/requirements.in",
+      "blob": "9f522d9d010e4ced96cf58b769745f789f509c83",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/ai_work/自動化一覧.md",
+      "blob": "752de6277d9bb6ce9f3dc4425fde0614db4c86c1",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/memory/profile.md",
+      "blob": "55e4a6f26aed540304774e3c4110f9186c54f838",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/obsidian/AGENTS.md",
+      "blob": "85f73f1e900bf1187310128c53ad84f76768175a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/project/coding/AGENTS.md",
+      "blob": "f995f777568045ea320f87edec3a09112d1c3d7a",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/project/csharp/AGENTS.md",
+      "blob": "bbed2545635b446fa9235f11f8c333408bd6b39d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "templates/project/document/AGENTS.md",
+      "blob": "4b3f97dee0a5e988e0f2b8438074986bb325eb73",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/test_harness.py",
+      "blob": "5da0bb6e744ba31b9b5fd723fc30828accbdc660",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "クイックスタート.md",
+      "blob": "3de9a8e8ad3620b2f44f41eb65cf20a34a92171e",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "signature": "36ba4a244241a021d2d9fc0e3a74ceac9ae74f278eb239b1a558ffc9c6a4999a"
+}
