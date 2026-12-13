@@ -4,19 +4,39 @@
   "packages": [
     {
       "repo_id": "excalidraw_myao9494",
-      "sequence": 11,
-      "manifest_path": "packages/excalidraw_myao9494/000011/manifest.json"
+      "sequence": 12,
+      "manifest_path": "packages/excalidraw_myao9494/000012/manifest.json"
     },
     {
       "repo_id": "obsidian-settings",
-      "sequence": 38,
-      "manifest_path": "packages/obsidian-settings/000038/manifest.json"
+      "sequence": 39,
+      "manifest_path": "packages/obsidian-settings/000039/manifest.json"
+    },
+    {
+      "repo_id": "file_manager",
+      "sequence": 13,
+      "manifest_path": "packages/file_manager/000013/manifest.json"
+    },
+    {
+      "repo_id": "gantt_react_myao",
+      "sequence": 14,
+      "manifest_path": "packages/gantt_react_myao/000014/manifest.json"
+    },
+    {
+      "repo_id": "visual-diff-tool",
+      "sequence": 16,
+      "manifest_path": "packages/visual-diff-tool/000016/manifest.json"
+    },
+    {
+      "repo_id": "mail_adress_creater",
+      "sequence": 6,
+      "manifest_path": "packages/mail_adress_creater/000006/manifest.json"
     },
     {
       "repo_id": "opencode",
-      "sequence": 7,
-      "manifest_path": "packages/opencode/000007/manifest.json"
+      "sequence": 8,
+      "manifest_path": "packages/opencode/000008/manifest.json"
     }
   ],
-  "signature": "2c079e885cfe2cf30483560681a205aafe3cd975c11297196067b48cad227897"
+  "signature": "4b1991b6c6f23b06fbbe0fcbeb33d81b8ae0736e3643ccc22114c8fc9a73c000"
 }
