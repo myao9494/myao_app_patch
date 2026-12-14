@@ -1,0 +1,253 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index f212f44df527880d705aa9e9d6205014b8dc0d4d..aacc977b4e1e287a85e63c96211666213df1c157 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -4,6 +4,48 @@
+ 
+ myao-patch-bridge で運ぶと、Git の履歴は会社に届かない。このファイルが、会社側で「何が変わったか」「手で反映すること」を知る手がかりになる。変更したら、先頭に書き足す。
+ 
++## 1.14.2 (2026-12-15)
++
++**1.14.1 で原因の分からなかった、Windows だけで失敗する残りの 2 件を直した。** 会社の Windows で、906 件のうち 904 件が通った後の確認から。利用者「残りも Mac で直して」。
++
++### 直したもの
++
++- **`file-finder` の `read`(動きの変更):** Windows では、フォルダを開くと `IsADirectoryError` ではなく `PermissionError`(errno 13)になるので、「フォルダです」ではなく「読めません (Permission denied)」と出ていた。開く前にフォルダかを確かめる。Windows の開き方を再現するテストを足した。
++- **`redmine` のテスト:** `Windows 認証と API キーをいっしょに送る` のテストが `verify` を `True` と決めつけていた。Windows では、証明書ストアを足した pem のパスが入る(設計どおり。別のテストで確かめている)。このテストでは、足すものが無いとき(Mac と同じ)に固定した。
++
++### 確かめたこと・確かめていないこと
++
++- Mac で、`python3`、ハーネスの `.venv`、会社と同じ版の pypdf・requests と偽の requests-negotiate-sspi を入れた環境の 3 つで `python run_tests.py` が全部通る。直す前は、Windows の動き(フォルダの `PermissionError`、ストアの束のパス)を再現した状態で、2 件とも失敗することを確かめた。
++- **未確認:** 会社の Windows で全件が通るか。
++
++### 会社で手で行うこと
++
++- 無し(パッチを当てて `python run_tests.py` を流す)。
++
++## 1.14.1 (2026-12-15)
++
++**Windows で `python run_tests.py` が 906 件中 10 件失敗していたうち、8 件の原因を Mac で再現して直した。** 利用者「OpenCode の大元(Windows の .config)も合わせて Mac で直し、Windows で再確認」。どれも、テストが Mac の環境(pypdf・requests-negotiate-sspi が無い、パスが `/` で始まる)を前提にしていたもので、`doc-convert` の 1 か所を除いて、スキルの動きは変えていない。
++
++### 直したもの
++
++- **`doc-convert`(3 件):**
++  - テストが `file://` と `as_posix()` でリンクを作っていたので、Windows では `file://C:/…` になり、`C:` をサーバー名として読んでいた。テストは正しい `file:///C:/…` の形にした(2 件)。
++  - **動きの変更:** `file_url_path` が `file://C:/a`(スラッシュが 2 つ。手で書いたリンクやほかのアプリが作るリンクにある)を `C:/a` として読む。これまでは UNC の `//C:/a` と読み違えていた。
++  - `images` に PDF 以外を渡したときのエラー文のテストが、1.10.0(Office の画像も取り出す)より前の文のままだった(1 件。pypdf がある環境でだけ動くので、Mac の `python3` では飛ばされていた)。
++- **`office-pdf`(4 件):** テストの偽の PDF が `%PDF-1.7` の 1 行だけで、pypdf がある環境(会社の `.venv`)では検査が「EOF marker not found」で NG になっていた。相互参照表まで揃った 1 ページの PDF をテストの中で作るようにした。
++- **`python-coding`(1 件):** 「パッケージが無いとき」のテストの最初の確かめが、パッケージを外す前に行われていた。Windows の `.venv` には requests-negotiate-sspi が入っているので、Windows 認証が付いて失敗していた。外した後に確かめる。
++- 整合性テスト: `run.sh` の出力を読む 2 か所に `encoding="utf-8"` を足した(Mac・Linux だけで動く試験)。
++
++### 確かめたこと・確かめていないこと
++
++- Mac で、`python3`(pypdf なし)、ハーネスの `.venv`(pypdf あり)、会社と同じ版の pypdf・requests と偽の requests-negotiate-sspi を入れた環境の 3 つで `python run_tests.py` が全部通る。直す前は、後の 2 つで上の 8 件が失敗することを確かめた(`file://C:/` は Mac では作れないので、`file_url_path` の単体テストで確かめた)。
++- 文字化けとパス: 全ファイルが UTF-8 で、化けた文字は無い。Mac の絶対パス・`/tmp`・`python3` は、テストのデータ、判定の例、Mac 用の `run.sh`、自宅の手順の中だけで、会社で動くものには無い。
++- **未確認:** 残りの 2 件(`redmine` 1 件、`file-finder` 1 件)は、Mac では再現できず、原因が分かっていない。Windows で `python run_tests.py` の失敗の内容を見て直す。
++
++### 会社で手で行うこと
++
++- 無し(パッチを当てて `python run_tests.py` を流す)。
++
+ ## 1.14.0 (2026-12-13)
+ 
+ **ノートへの指摘を反映する流れのうち、どのフォルダでも使える 2 つを大元のスキルにした。** 利用者「汎用部分を OpenCode に分けてください」。元は Mac の Vault のスキル `note-feedback`(Vault に残る。Mac では OpenCode を使わないので、Vault だけで動くまま)。Dagnetz Review(Obsidian の自作プラグイン)のレビューファイルの読み書きは、プラグイン専用なので Vault に残した。
+diff --git a/skills/doc-convert/scripts/convert_cli.py b/skills/doc-convert/scripts/convert_cli.py
+index 54330cbc0cb2e9777a63c7bc5a9d7c88194dce5d..321cfe006fdef0586a4318020312777d73646e62 100644
+--- a/skills/doc-convert/scripts/convert_cli.py
++++ b/skills/doc-convert/scripts/convert_cli.py
+@@ -369,7 +369,7 @@ def find_vault(start: Path) -> Path | None:
+ 
+ 
+ def file_url_path(url: str) -> str:
+-    """file: の URL → パス。file:///C:/a → C:/a、file:///Users/a → /Users/a、file://server/share → //server/share。"""
++    """file: の URL → パス。file:///C:/a → C:/a、file://C:/a → C:/a、file:///Users/a → /Users/a、file://server/share → //server/share。"""
+     rest = url[len("file:"):]
+     if rest.startswith("////"):
+         return "//" + rest.lstrip("/")
+@@ -377,6 +377,8 @@ def file_url_path(url: str) -> str:
+         path = rest[3:]
+         return path if re.match(r"[A-Za-z]:", path) else "/" + path
+     if rest.startswith("//"):
++        if re.match(r"//[A-Za-z]:[/\\]", rest):  # file://C:/a (スラッシュが 2 つ)。C: はサーバー名ではなくドライブ
++            return rest[2:]
+         return rest
+     return rest
+ 
+diff --git a/skills/doc-convert/tests/test_mail.py b/skills/doc-convert/tests/test_mail.py
+index fd2936021b59163b34ff0c34afaa6ed922841c4e..a756b4f01778527407ede1079f8a611d0453c933 100644
+--- a/skills/doc-convert/tests/test_mail.py
++++ b/skills/doc-convert/tests/test_mail.py
+@@ -301,7 +301,7 @@ class CliTest(Workspace):
+         abs_doc = self.write("外/e.docx", b"PK")
+         note = self.write("01_data/2026/note.md", (
+             "![[a.msg]] と [[b.xlsx|見積]] と [資料](sub/c.pdf) と ![[d.png|200]] と ![[図.excalidraw]]\n"
+-            f"[[古い.xls]] と [[ノート]] と [x](file://{abs_doc.as_posix().replace(' ', '%20')}) と [[無い.msg]] と [w](https://x/y.pdf)\n"))
++            f"[[古い.xls]] と [[ノート]] と [x](file:///{abs_doc.as_posix().lstrip('/').replace(' ', '%20')}) と [[無い.msg]] と [w](https://x/y.pdf)\n"))
+         code, out, err = self.run_cli("links", str(note))
+         self.assertEqual(code, 0, err)
+         self.assertIn("文書 (doc-convert の convert で読む):", out)
+@@ -330,7 +330,9 @@ class CliTest(Workspace):
+             "[相対](../b/v1.2%20メモ.md) と [切れた相対](../b/無い.md) と [見出し](#打合せ) と [Web](https://x/y)\n"
+             "```\n[[コードの中.md]]\n```\n`[[インライン.md]]`\n"
+             "[共有](file:///Volumes/共有/消えた.xlsx)\n"))
+-        code, out, err = self.run_cli("links", str(note))
++        # この PC の app-ecosystem/config.local.json（files のポートを変えていることがある）を読まず、既定の URL で確かめる
++        with unittest.mock.patch.object(cli, "SKILL_DIR", self.root / "skills" / "doc-convert"):
++            code, out, err = self.run_cli("links", str(note))
+         self.assertEqual(code, 0, err)
+         broken = out.split("リンク切れ 4 個", 1)[1]
+         for line in ("  2 行目: [[消えたノート]]", "  3 行目: [[古い図面.dwg]]", "  4 行目: ../b/無い.md", "  9 行目: /Volumes/共有/消えた.xlsx"):
+@@ -387,7 +389,7 @@ class CliTest(Workspace):
+         self.addCleanup(other.cleanup)
+         outside = Path(os.path.realpath(other.name)) / "x.msg"
+         outside.write_bytes(b"x")
+-        note = self.write("note.md", f"[x](file://{outside.as_posix()})\n")
++        note = self.write("note.md", f"[x](file:///{outside.as_posix().lstrip('/')})\n")
+         code, out, _ = self.run_cli("links", str(note))
+         self.assertEqual(code, 0)
+         self.assertIn("(読んでよい場所の外。読めない)", out)
+@@ -396,6 +398,8 @@ class CliTest(Workspace):
+         self.assertEqual(cli.file_url_path("file:///C:/Docs/a.xlsx"), "C:/Docs/a.xlsx")
+         self.assertEqual(cli.file_url_path("file:///Users/a/b.pdf"), "/Users/a/b.pdf")
+         self.assertEqual(cli.file_url_path("file://server/share/a.msg"), "//server/share/a.msg")
++        # Windows で as_posix() に file:// を付けただけの形 (スラッシュが 2 つ)。C: はサーバー名ではなくドライブ
++        self.assertEqual(cli.file_url_path("file://C:/Docs/a.xlsx"), "C:/Docs/a.xlsx")
+         self.assertEqual(cli.file_url_path("file:////server/share/a.msg"), "//server/share/a.msg")
+ 
+ 
+diff --git a/skills/doc-convert/tests/test_pdf_images.py b/skills/doc-convert/tests/test_pdf_images.py
+index c815262505dac6b37998485d7b7d0115da3b5f69..0e20f2e6887755b75770534ff61e38bbb8bfe885 100644
+--- a/skills/doc-convert/tests/test_pdf_images.py
++++ b/skills/doc-convert/tests/test_pdf_images.py
+@@ -233,7 +233,7 @@ class PdfImageTests(unittest.TestCase):
+         (self.tmp / "a.png").write_bytes(b"x")
+         code, _, err = self.run_cli("images", "a.png")
+         self.assertEqual(code, 2)
+-        self.assertIn("images は PDF だけ", err)
++        self.assertIn("images は PDF と Word・PowerPoint・Excel だけ", err)  # 1.10.0 から Office の画像も取り出す
+         outside = Path(tempfile.mkdtemp())
+         self.addCleanup(shutil.rmtree, outside)
+         (outside / "b.pdf").write_bytes(make_pdf([[]]))
+diff --git a/skills/file-finder/scripts/search_core.py b/skills/file-finder/scripts/search_core.py
+index cff06916db030aeb2a56ec1e804fcfab953447b1..66d79e14f39d7a08668697ed2a6efb660a7c922f 100644
+--- a/skills/file-finder/scripts/search_core.py
++++ b/skills/file-finder/scripts/search_core.py
+@@ -515,6 +515,8 @@ def read_text(config: Config, raw_path: str, max_chars: int = 12000, from_line:
+     real = norm_path(os.path.realpath(path))
+     if not under_any(real, [norm_path(os.path.realpath(root)) for root in config.roots]):
+         raise ConfigError(f"'{raw_path}' は、リンクの先が roots の外なので読めません")
++    if os.path.isdir(real):  # Windows では、フォルダを開くと IsADirectoryError ではなく PermissionError になるので、先に見る
++        raise ConfigError(f"'{raw_path}' はフォルダです。ファイルを指定してください")
+     try:
+         with open(real, "rb") as handle:
+             data = handle.read(READ_MAX_BYTES + 1)
+diff --git a/skills/file-finder/tests/test_finder.py b/skills/file-finder/tests/test_finder.py
+index a781dee2467b12067413371b21458778d6a8dffa..7d7ba6da0580e0dc8a7e91dabcb01ae44c7c6a9c 100644
+--- a/skills/file-finder/tests/test_finder.py
++++ b/skills/file-finder/tests/test_finder.py
+@@ -623,6 +623,22 @@ class ReadTests(FinderTestCase):
+             self.assertIn(word, out)
+             self.assertNotIn("TOKEN", out)
+ 
++    def test_フォルダはWindowsの開き方でもフォルダと伝える(self) -> None:
++        # Windows では、フォルダを open(path, "rb") すると IsADirectoryError ではなく PermissionError (errno 13) になる
++        import builtins
++        real_open = builtins.open
++
++        def windows_open(file, *args, **kwargs):
++            if isinstance(file, (str, os.PathLike)) and os.path.isdir(file):
++                raise PermissionError(13, "Permission denied", str(file))
++            return real_open(file, *args, **kwargs)
++
++        with patch.object(builtins, "open", windows_open):
++            code, out, _ = self.run_cli(["read", str(self.root / "案件A")])
++        self.assertEqual(code, 2)
++        self.assertIn("フォルダです", out)
++        self.assertNotIn("Permission denied", out)
++
+     def test_メールとRTFは_doc_convertへ回す(self) -> None:
+         for name in ("連絡.msg", "連絡.eml", "仕様.rtf"):
+             (self.root / name).write_bytes(b"{\\rtf1 x}" if name.endswith(".rtf") else b"Subject: x\n\nbody")
+diff --git a/skills/office-pdf/tests/test_office_pdf.py b/skills/office-pdf/tests/test_office_pdf.py
+index d94779cf2c357902baadbb850e40c005cb2dde0b..abd81fb782ff54361a7fb8bc9a6befa5c512dfcb 100644
+--- a/skills/office-pdf/tests/test_office_pdf.py
++++ b/skills/office-pdf/tests/test_office_pdf.py
+@@ -21,7 +21,27 @@ sys.path.insert(0, str(SKILL_DIR / "scripts"))
+ 
+ import office_pdf as op  # noqa: E402
+ 
+-PDF_BYTES = b"%PDF-1.7\n%fake\n"
++def make_pdf(text: str = "Report page with enough text") -> bytes:
++    """1 ページで文字の取れる、最小の正しい PDF。pypdf が入った環境 (会社の Windows の .venv) でも検査が OK になるように、
++    「%PDF-」だけの偽物ではなく、相互参照表 (xref) まで揃えて作る。"""
++    objects = [b"<< /Type /Catalog /Pages 2 0 R >>",
++               b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
++               b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 200] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>"]
++    content = f"BT /F1 12 Tf 20 100 Td ({text}) Tj ET".encode("ascii")
++    objects.append(f"<< /Length {len(content)} >>\nstream\n".encode("ascii") + content + b"\nendstream")
++    objects.append(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
++    out = bytearray(b"%PDF-1.7\n")
++    offsets = []
++    for number, body in enumerate(objects, start=1):
++        offsets.append(len(out))
++        out += f"{number} 0 obj\n".encode("ascii") + body + b"\nendobj\n"
++    xref = len(out)
++    out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode("ascii")
++    out += b"".join(f"{offset:010d} 00000 n \n".encode("ascii") for offset in offsets)
++    out += f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode("ascii")
++    return bytes(out)
++
++PDF_BYTES = make_pdf()
+ PNG_BYTES = b"\x89PNG\r\n\x1a\n" + b"\x00" * 32
+ 
+ 
+diff --git a/skills/python-coding/tests/test_windows_http.py b/skills/python-coding/tests/test_windows_http.py
+index d2e0ae74472a5aab4bbc1a12cae889947470419a..d5e5ed6705f7d96755c0a9215c23d456ab556902 100644
+--- a/skills/python-coding/tests/test_windows_http.py
++++ b/skills/python-coding/tests/test_windows_http.py
+@@ -100,10 +100,10 @@ class WindowsHttpTests(unittest.TestCase):
+             self.open(ca_file=str(self.tmp / "none.pem"))
+ 
+     def test_パッケージが無ければ付けず_401では入れ方と理由を出す(self) -> None:
+-        http = self.open(auth_factory=None)
+-        self.assertIsNone(self.session.auth)
++        # パッケージが無い状態は、_HttpNegotiateAuth を None にして作る (Windows の .venv には入っているので、外さずに見ると付いてしまう)
+         with mock.patch.object(wh, "_HttpNegotiateAuth", None):
+             http = self.open(auth_factory=None)
++        self.assertIsNone(self.session.auth)
+         self.session.reply = FakeResponse(401, "NTLM")
+         with mock.patch.object(wh, "ON_WINDOWS", True), mock.patch.object(wh, "SSPI_IMPORT_ERROR", "ImportError: DLL load failed"):
+             with self.assertRaises(wh.WindowsAuthError) as ctx:
+diff --git a/skills/redmine/tests/test_redmine.py b/skills/redmine/tests/test_redmine.py
+index e03f070297eb7ca22140606431839d9dc951ed61..ad8afc5cbd247c477116178b976948f4532bef07 100644
+--- a/skills/redmine/tests/test_redmine.py
++++ b/skills/redmine/tests/test_redmine.py
+@@ -737,6 +737,11 @@ class WindowsAuthTests(RedmineTestCase):
+     def test_Windows認証とAPIキーをいっしょに送る_読む書く添付(self) -> None:
+         session = self.use_sspi()
+         self.fake.windows_auth = True
++        # Windows では、証明書ストアを足した pem のパスが verify に入る (設計どおり。下の証明書のテストで見る)。
++        # ここは認証とキーを見るテストなので、足すものが無いとき (Mac と同じ) に固定する
++        patch = mock.patch.object(core, "windows_store_bundle", lambda *a, **k: None)
++        patch.start()
++        self.addCleanup(patch.stop)
+         code, out, _ = self.run_cli("check")
+         self.assertEqual(code, 0, out)
+         self.assertIn("Windows 認証: 送る", out)
+diff --git a/tests/test_harness.py b/tests/test_harness.py
+index 5da0bb6e744ba31b9b5fd723fc30828accbdc660..8218e69c0a40c423fb00d22c379b0af34b177804 100644
+--- a/tests/test_harness.py
++++ b/tests/test_harness.py
+@@ -835,10 +835,10 @@ class MacLauncherTests(unittest.TestCase):
+             os.symlink(ROOT, link)  # ~/.config/opencode をリンクで置く使い方
+             for name in sh_skills():
+                 for launcher in (ROOT / "skills" / name / "run.sh", link / "skills" / name / "run.sh"):
+-                    done = subprocess.run(["sh", str(launcher), "--help"], capture_output=True, text=True, timeout=60)
++                    done = subprocess.run(["sh", str(launcher), "--help"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+                     self.assertEqual(done.returncode, 0, f"{launcher}: {done.stderr}")
+                     self.assertIn("usage", done.stdout.lower(), str(launcher))
+-            bad = subprocess.run(["sh", str(link / "skills" / "project-init" / "run.sh"), "check", str(Path(tmp) / "none")], capture_output=True, text=True, timeout=60)
++            bad = subprocess.run(["sh", str(link / "skills" / "project-init" / "run.sh"), "check", str(Path(tmp) / "none")], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+             self.assertEqual(bad.returncode, 2, "スクリプトの終了コードが引き継がれていません")
+ 
+     def test_gitattributesでshはLF(self) -> None:

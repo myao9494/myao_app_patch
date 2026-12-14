@@ -1,0 +1,162 @@
+diff --git a/backend/tests/test_python_env_contract.py b/backend/tests/test_python_env_contract.py
+index 8aec6d56883eda9c0ec0117a6d976b498fb6ee0a..95c9d95c620cbae93bf67036d5b6ac1743250764 100644
+--- a/backend/tests/test_python_env_contract.py
++++ b/backend/tests/test_python_env_contract.py
+@@ -134,3 +134,14 @@ def test_mac_start_dev_installs_lock_into_python314_venv() -> None:
+     assert "requirements-lock.txt" in script
+     assert "sys.version_info[:2] == (3, 14)" in script
+     assert "-m venv --clear" in script
++
++
++def test_all_windows_batches_are_ascii_only() -> None:
++    """.bat は ASCII だけで書く。cmd は .bat を今のコードページ（cp932）で読むため、
++    UTF-8 の日本語や絵文字があると行を読み違えたり文字化けしたりする"""
++    batches = sorted(PROJECT_ROOT.glob("*.bat"))
++    assert batches
++    for path in batches:
++        raw = path.read_bytes()
++        bad = [no for no, line in enumerate(raw.split(b"\n"), 1) if any(b >= 0x80 for b in line)]
++        assert not bad, f"{path.name} の {bad} 行目に ASCII 以外の文字があります"
+diff --git a/docs/runtime_and_distribution.md b/docs/runtime_and_distribution.md
+index d48c515776067536021d0e55621c76ad2925d489..59a1dbf1f35121ef6ec55a02be9dbf2cb8c02d86 100644
+--- a/docs/runtime_and_distribution.md
++++ b/docs/runtime_and_distribution.md
+@@ -30,7 +30,7 @@ Python 3.14 では `pydantic` 2.11 以前のビルド済みパッケージ（whe
+ - 依存は版を固定した `backend/requirements-lock.txt` を pip で入れる。会社の Windows には uv が無いので、どの端末でも pip だけで同じ版になるようにしている。`requirements.txt` を変えたら、uv のある Mac で書き出し直す（コマンドはファイル冒頭。`tests/test_python_env_contract.py` が固定漏れを確かめる）。
+ - 全パッケージに Python 3.14 用のビルド済み wheel がある（lzstring など 4 つは純 Python のソースで、pip がそのまま入れる）。会社PCでビルドが要るパッケージは無い。
+ - torch は 2.14.1 に固定する。PyPI（Mac・CPU の Windows）と CUDA 12.6 の索引の両方にある版。CUDA 12.4 の索引には Python 3.14 用の torch が無く、黙って CPU 版が入るため使わない。
+-- **Windows**: `setup_windows.bat` が Python 3.14 を `py -3.14` → `python` の順に探し、`backend\.venv` を作って（壊れている・3.14 でないときは作り直す）`requirements-lock.txt` を入れる。GPU 版は `setup_windows_cuda.bat`（= `setup_windows.bat /cuda`）で、`requirements-cuda.txt`（CUDA 12.6 の索引 + `torch==2.14.1+cu126` + `requirements-lock.txt`）を入れる。`start_windows.bat` は `backend\.venv` が無ければ `setup_windows.bat /nopause` を呼んでから起動する。
++- **Windows**: `setup_windows.bat` が Python 3.14 を `py -3.14` → `python` の順に探し、`backend\.venv` を作って（壊れている・3.14 でないときは作り直す）`requirements-lock.txt` を入れる。GPU 版は `setup_windows_cuda.bat`（= `setup_windows.bat /cuda`）で、`requirements-cuda.txt`（CUDA 12.6 の索引 + `torch==2.14.1+cu126` + `requirements-lock.txt`）を入れる。`start_windows.bat` は `backend\.venv` が無ければ `setup_windows.bat /nopause` を呼んでから起動する。Windows の `.bat` は ASCII だけで書く（cmd は `.bat` を今のコードページ（cp932）で読むため、UTF-8 の日本語や絵文字があると行を読み違える・文字化けする。`backend/tests/test_python_env_contract.py` が確かめる）。
+ - **Mac**: `start_dev.sh` が `backend/.venv` を用意する。3.14 でない venv は作り直し、`requirements-lock.txt` が前回入れたときより新しければ入れ直す（`.venv/.requirements-lock.installed` で判定）。
+ - バッチファイルは CRLF 改行で保存する（`.gitattributes`）。
+ 
+@@ -106,7 +106,7 @@ Windows の場合は、ルートのバッチファイルをダブルクリック
+ ```powershell
+ .\start_windows.bat
+ ```
+-※ `start_windows.bat` は `backend\.venv` の Python で起動し（無ければ先に `setup_windows.bat` を実行する）、起動時にコンソール上に現在の稼働デバイス（`⚡ NVIDIA GPU (RTX A500)` または `💻 CPU`）を表示します。
++※ `start_windows.bat` は `backend\.venv` の Python で起動し（無ければ先に `setup_windows.bat` を実行する）、起動時にコンソール上に現在の稼働デバイス（`NVIDIA GPU (RTX A500)` または `CPU`）を表示します。
+ 
+ PowerShell から直接起動する場合:
+ ```powershell
+diff --git a/setup_windows.bat b/setup_windows.bat
+index 36a6f549e261a237382ae628b4472db1f1a0eb8b..c676e7f01ff6c345761b44f612c9dd097a53af66 100644
+--- a/setup_windows.bat
++++ b/setup_windows.bat
+@@ -1,21 +1,23 @@
+ @echo off
+ setlocal
+ rem ==============================================================================
+-rem Local Fulltext Search - Windows 用セットアップ（backend\.venv を作る）
++rem Local Fulltext Search - setup for Windows (creates backend\.venv)
+ rem
+-rem 会社PC等の一般環境向け（uv なし・pip だけで用意する）:
+-rem 1. Python 3.14 を探す（py -3.14 → python の順）。3.14 が無ければ止める
+-rem 2. backend\.venv を作る。既にあって Python 3.14 で動くならそのまま使い、
+-rem    壊れている・版が違う（3.12 で作った古い venv など）ときは作り直す（消すのは .venv の中身だけ）
+-rem 3. pip を更新し、版を固定した backend\requirements-lock.txt を入れる
+-rem    /cuda を付けると requirements-cuda.txt（CUDA 12.6 の torch + 同じ版固定）を入れる
+-rem 4. 主要なパッケージが import できるか確かめる
++rem For company PCs and other plain PCs (no uv, pip only):
++rem 1. Find Python 3.14 (py -3.14, then python). Stop if 3.14 is not found
++rem 2. Create backend\.venv. Reuse it if it already runs with Python 3.14;
++rem    recreate it when broken or a different version (for example an old 3.12 venv).
++rem    Only the contents of .venv are removed
++rem 3. Upgrade pip and install the pinned backend\requirements-lock.txt
++rem    With /cuda, install requirements-cuda.txt (CUDA 12.6 torch + the same pins)
++rem 4. Check that the main packages can be imported
+ rem
+-rem 使い方: setup_windows.bat をダブルクリック。何度実行してもよい。
+-rem   GPU (CUDA) を使う PC は setup_windows_cuda.bat（= setup_windows.bat /cuda）を使う
+-rem   start_windows.bat から呼ぶときは /nopause を付ける（最後に止まらない）
+-rem   社内プロキシが必要な場合は、先に pip の設定（pip.ini や HTTPS_PROXY）を済ませておく
+-rem 完了後、start_windows.bat で起動できる
++rem Usage: double-click setup_windows.bat. Safe to run many times.
++rem   PCs with a GPU (CUDA) use setup_windows_cuda.bat (= setup_windows.bat /cuda)
++rem   start_windows.bat calls it with /nopause (no pause at the end)
++rem   If a company proxy is needed, configure pip first (pip.ini or HTTPS_PROXY)
++rem After that, start the app with start_windows.bat
++rem This file is ASCII only: cmd reads .bat files in the console code page.
+ rem ==============================================================================
+ 
+ set "APP_ROOT=%~dp0"
+@@ -30,7 +32,7 @@ for %%A in (%*) do (
+ 
+ cd /d "%BACKEND_DIR%" || goto :fail
+ 
+-rem --- Python 3.14 を探す ---
++rem --- Find Python 3.14 ---
+ set "PY_CMD="
+ py -3.14 -c "import sys" >nul 2>&1 && set "PY_CMD=py -3.14"
+ if not defined PY_CMD (
+@@ -42,7 +44,7 @@ if not defined PY_CMD (
+ )
+ for /f "delims=" %%v in ('%PY_CMD% -V 2^>^&1') do echo [Setup] Using %%v [%PY_CMD%]
+ 
+-rem --- backend\.venv を用意する ---
++rem --- Prepare backend\.venv ---
+ set "VENV_OK="
+ if exist "%VENV_PY%" (
+     "%VENV_PY%" -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 14) else 1)" >nul 2>&1 && set "VENV_OK=1"
+@@ -54,7 +56,7 @@ if defined VENV_OK (
+     %PY_CMD% -m venv --clear .venv || goto :fail
+ )
+ 
+-rem --- 依存パッケージを入れる ---
++rem --- Install dependencies ---
+ echo [Setup] Upgrading pip ...
+ "%VENV_PY%" -m pip install --upgrade pip
+ echo [Setup] Installing backend\%REQ_FILE% ...
+diff --git a/setup_windows_cuda.bat b/setup_windows_cuda.bat
+index f6950a6e02feab7dd8a383392b151fb2d82695a9..229d9fe4a07e212fea3c1f44eb45d353a59cde44 100644
+--- a/setup_windows_cuda.bat
++++ b/setup_windows_cuda.bat
+@@ -1,11 +1,12 @@
+ @echo off
+ setlocal
+ rem ==============================================================================
+-rem Windows NVIDIA GPU (RTX A500 等) 専用セットアップスクリプト
++rem Setup for Windows PCs with an NVIDIA GPU (RTX A500 and others)
+ rem
+-rem setup_windows.bat /cuda を実行して backend\.venv を用意し（Python 3.14・uv 不要）、
+-rem requirements-cuda.txt（CUDA 12.6 の torch 2.14.1+cu126 + requirements-lock.txt と同じ版）を入れる。
+-rem そのあと GPU (CUDA) の認識状態を確認・表示する。
++rem Runs setup_windows.bat /cuda to prepare backend\.venv (Python 3.14, no uv) and
++rem installs requirements-cuda.txt (CUDA 12.6 torch 2.14.1+cu126 + the same pins as
++rem requirements-lock.txt). Then it checks and shows whether the GPU (CUDA) is detected.
++rem This file is ASCII only: cmd reads .bat files in the console code page.
+ rem ==============================================================================
+ 
+ call "%~dp0setup_windows.bat" /cuda /nopause
+diff --git a/start_windows.bat b/start_windows.bat
+index ea314b45acc1176ffa6c58c7c44bd12f7ae14b78..b748e3f530155d6ef7a65f0854148ccc1bb317c4 100644
+--- a/start_windows.bat
++++ b/start_windows.bat
+@@ -3,6 +3,7 @@ setlocal
+ 
+ rem Windows launcher for Local Fulltext Search.
+ rem Stops the process listening on the configured port, then starts backend/run.py.
++rem This file is ASCII only: cmd reads .bat files in the console code page.
+ 
+ set "APP_ROOT=%~dp0"
+ set "BACKEND_DIR=%APP_ROOT%backend"
+@@ -25,7 +26,7 @@ if not exist "%BACKEND_DIR%\run.py" (
+   exit /b 1
+ )
+ 
+-rem Python は backend\.venv だけを使う（システムの python は使わない）。無ければ setup_windows.bat で作る
++rem Use only backend\.venv (never the system python). Create it with setup_windows.bat if missing
+ set "PYTHON_EXE=%BACKEND_DIR%\.venv\Scripts\python.exe"
+ if not exist "%PYTHON_EXE%" (
+   echo [Local Fulltext Search] backend\.venv was not found. Running setup_windows.bat ...
+@@ -39,8 +40,8 @@ if not exist "%PYTHON_EXE%" (
+ 
+ cd /d "%BACKEND_DIR%"
+ 
+-rem 稼働デバイスの簡易検知表示
+-"%PYTHON_EXE%" -c "import torch; print('[Local Fulltext Search] Execution Device: ' + ('⚡ NVIDIA GPU (' + torch.cuda.get_device_name(0) + ')' if torch.cuda.is_available() else '💻 CPU'))" 2>nul
++rem Show which device (GPU or CPU) will be used
++"%PYTHON_EXE%" -c "import torch; print('[Local Fulltext Search] Execution Device: ' + ('NVIDIA GPU (' + torch.cuda.get_device_name(0) + ')' if torch.cuda.is_available() else 'CPU'))" 2>nul
+ 
+ echo [Local Fulltext Search] Starting http://127.0.0.1:%SEARCH_APP_PORT%/
+ echo [Local Fulltext Search] External Open hub expected at http://127.0.0.1:8001/

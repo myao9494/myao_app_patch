@@ -4,39 +4,44 @@
   "packages": [
     {
       "repo_id": "excalidraw_myao9494",
-      "sequence": 12,
-      "manifest_path": "packages/excalidraw_myao9494/000012/manifest.json"
+      "sequence": 13,
+      "manifest_path": "packages/excalidraw_myao9494/000013/manifest.json"
     },
     {
       "repo_id": "obsidian-settings",
-      "sequence": 39,
-      "manifest_path": "packages/obsidian-settings/000039/manifest.json"
+      "sequence": 40,
+      "manifest_path": "packages/obsidian-settings/000040/manifest.json"
     },
     {
       "repo_id": "file_manager",
-      "sequence": 13,
-      "manifest_path": "packages/file_manager/000013/manifest.json"
+      "sequence": 14,
+      "manifest_path": "packages/file_manager/000014/manifest.json"
     },
     {
       "repo_id": "gantt_react_myao",
-      "sequence": 14,
-      "manifest_path": "packages/gantt_react_myao/000014/manifest.json"
+      "sequence": 15,
+      "manifest_path": "packages/gantt_react_myao/000015/manifest.json"
+    },
+    {
+      "repo_id": "local-fulltext-search",
+      "sequence": 27,
+      "manifest_path": "packages/local-fulltext-search/000027/manifest.json"
     },
     {
       "repo_id": "visual-diff-tool",
-      "sequence": 16,
-      "manifest_path": "packages/visual-diff-tool/000016/manifest.json"
+      "sequence": 17,
+      "manifest_path": "packages/visual-diff-tool/000017/manifest.json"
     },
     {
-      "repo_id": "mail_adress_creater",
-      "sequence": 6,
-      "manifest_path": "packages/mail_adress_creater/000006/manifest.json"
+      "repo_id": "spoon_feeder2",
+      "sequence": 9,
+      "manifest_path": "packages/spoon_feeder2/000009/manifest.json"
     },
     {
       "repo_id": "opencode",
-      "sequence": 8,
-      "manifest_path": "packages/opencode/000008/manifest.json"
+      "sequence": 9,
+      "manifest_path": "packages/opencode/000009/manifest.json"
     }
   ],
-  "signature": "4b1991b6c6f23b06fbbe0fcbeb33d81b8ae0736e3643ccc22114c8fc9a73c000"
+  "signature": "76c5f30942be18f2f7dba8481213cb5912d3176907d301d92292eac7367f9c7a"
 }

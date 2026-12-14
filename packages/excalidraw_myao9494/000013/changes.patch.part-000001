@@ -1,0 +1,659 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 846cdc2736fea19cf00e32a40fa80007127aeead..fcf1f3d086b07125a7997222325628629ab4d03c 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -20,14 +20,14 @@
+ - フロントエンド: React 19 + `@excalidraw/excalidraw` 0.18 + Vite 5。`components/App.tsx` が画面を組み立て、
+   読み込み・保存・外部更新は `hooks/useFileSync.ts`、API 呼び出しは `utils/backendApi.ts`
+ - バックエンド: FastAPI（`backend/main.py` はルーティングのみ。`storage.py`・`obsidian_markdown.py`・
+-  `obsidian_files.py`・`system_open.py`・`scene_sync.py`（同時編集）・`models.py`）。Python 3.14（3.14.9）。サーバーは常に `backend/.venv` の Python で動かし、
++  `obsidian_files.py`・`system_open.py`・`scene_sync.py`（同時編集）・`portable_path.py`（ほかのマシンのパスの読み替え）・`models.py`）。Python 3.14（3.14.9）。サーバーは常に `backend/.venv` の Python で動かし、
+   依存は `backend/requirements-lock.txt`（版固定）を pip で入れる（会社の Windows には uv が無い。Windows は `setup_windows.bat`、Mac は `backend/ensure_venv.sh`）
+ - 本番: FastAPI（port 3001）が `dist/` と API を同一オリジンで配信。開発: Vite 3001 + FastAPI 8008（proxy）
+ - API は常に相対パス（`API_BASE_URL = ''`）
+ 
+ ## 起動
+ 
+-- **本番**: `./start_servers.sh`（Windows: `start_servers.bat`）。npm と node_modules があればビルドし、
++- **本番**: `./start_servers.sh`（Windows: `start_servers.bat`。`.bat` は ASCII だけで書く。cmd が日本語を読み違えるため。テストで確かめる）。npm と node_modules があればビルドし、
+   なければ git 管理の `dist/` を使う。Windows は `.dist_build/` にビルドして成功時だけ robocopy で `dist/` へ反映し、
+   失敗時は既存の `dist/` で起動（エラー時は pause で止まる）。port 3001 の既存待受を終了してから FastAPI を起動し、HTTP 応答後に起動完了を表示
+ - **開発**: `./start_dev.sh`（Vite 3001 + FastAPI 8008。起動時に既存プロセスを終了してポートを解放）
+@@ -36,6 +36,8 @@
+ 
+ - 対応: `.excalidraw`、`.excalidraw.md`、Front Matter に `excalidraw-plugin: parsed` を持つ `.md`
+ - 空ファイル（空白のみ含む）は要素なしの空の図面を返す
++- `filepath` は `backend/portable_path.py` で読み替える（`~` の展開と、ほかのマシンのホーム `/Users/<名前>/…`・`C:\Users\<名前>\…` を
++  このマシンのホームの同じ場所へ。読み込み・情報・保存・移動・SVG 保存で共通。詳細: docs/api.md）。`resolvedPath` は読み替えた後のパス
+ - エラー: ファイルなし 404 / JSON 不正 400（行・列・前後の行・検証詳細付き） / その他 500
+ - `modified`（更新日時）と `revision`（保存のたびに変わる値。未保存なら空文字）を必ず返す。外部更新検知の基準になる
+ - Obsidian 互換（詳細: docs/obsidian.md）
+diff --git a/backend/main.py b/backend/main.py
+index 43f2ea8c9312859d6d0d5a2a8cba5081fcd09a85..72d694b679903b411b86156ce3f1a442266e943a 100644
+--- a/backend/main.py
++++ b/backend/main.py
+@@ -40,7 +40,7 @@ from fastapi.staticfiles import StaticFiles
+ from starlette.responses import Response
+ 
+ try:
+-    from . import ecosystem, scene_sync, system_open
++    from . import ecosystem, portable_path, scene_sync, system_open
+     from .plugin_loader import load_plugin_routers
+     from .models import (
+         ArchiveFileRequest, ArchiveFileResponse, DirectoryEntry, EmailSaveResponse,
+@@ -65,6 +65,7 @@ try:
+     )
+ except ImportError:  # backend/ をカレントにして `uvicorn main:app` で起動した場合
+     import ecosystem
++    import portable_path
+     import scene_sync
+     import system_open
+     from plugin_loader import load_plugin_routers
+@@ -236,8 +237,9 @@ def load_file(filepath: str):
+     - 404: ファイルなし / 400: JSON不正（詳細付き） / 500: その他
+     """
+     try:
+-        # クエリパラメーターは FastAPI がデコード済みなので二重デコードしない
+-        file_path = Path(filepath)
++        # クエリパラメーターは FastAPI がデコード済みなので二重デコードしない。
++        # ほかのマシンのパス（Mac の /Users/… など）と ~/… は、このマシンのパスに読み替える（portable_path.py）
++        file_path = portable_path.resolve_portable_path(filepath)
+         markdown_content: Optional[str] = None
+         if file_path.suffix.lower() == ".md" and file_path.exists():
+             try:
+@@ -289,7 +291,7 @@ def ecosystem_manifest(request: Request):
+ def get_file_info(filepath: str):
+     """ファイルの存在と更新日時を返す。外部更新の検知で頻繁に呼ばれるため軽量にしている。"""
+     try:
+-        file_path = Path(filepath)
++        file_path = portable_path.resolve_portable_path(filepath)
+         if not file_path.exists():
+             return {"modified": 0, "exists": False}
+         return {
+@@ -318,7 +320,7 @@ def save_file(request: SaveFileRequest):
+     - Vault 内の .excalidraw も JSON のまま保存する（Markdown を書き込むと読めなくなるため）
+     """
+     try:
+-        file_path = Path(request.filepath)
++        file_path = portable_path.resolve_portable_path(request.filepath)
+         file_path.parent.mkdir(parents=True, exist_ok=True)
+         # 同時編集: ほかの PC が保存中なら待ち、ロックの内側で「読む → マージ → バックアップ → 書く」を行う
+         with scene_sync.drawing_lock(file_path):
+@@ -414,7 +416,7 @@ def _save_merged(file_path: Path, request: SaveFileRequest) -> dict:
+ def archive_file(request: ArchiveFileRequest):
+     """ファイルを同じフォルダの backup/<名前>_<日時><拡張子> へ移動する。"""
+     try:
+-        file_path = Path(request.filepath)
++        file_path = portable_path.resolve_portable_path(request.filepath)
+         if not file_path.exists():
+             return ArchiveFileResponse(success=False, error="File not found")
+ 
+@@ -439,7 +441,7 @@ def archive_file(request: ArchiveFileRequest):
+ def save_svg(request: SaveSvgRequest):
+     """SVG を保存する。"""
+     try:
+-        atomic_write_text(Path(request.filepath), request.svg_content)
++        atomic_write_text(portable_path.resolve_portable_path(request.filepath), request.svg_content)
+         return {"success": True, "message": f"SVG file saved to {request.filepath}"}
+     except Exception as e:
+         logger.exception("Error saving SVG file")
+diff --git a/backend/plugins/wip_board/tests/test_wip_apikey.py b/backend/plugins/wip_board/tests/test_wip_apikey.py
+index d9b8fd4025a592a41e2752ab4958e9bdc4088da3..97d2e32eddcdcd024e5c88be11cc6696337eeeeb 100644
+--- a/backend/plugins/wip_board/tests/test_wip_apikey.py
++++ b/backend/plugins/wip_board/tests/test_wip_apikey.py
+@@ -35,6 +35,7 @@ def test_mac_replaces_existing_line_and_keeps_others(tmp_path: Path):
+     assert lines == ['alias ll="ls -l"', f'export REDMINE_API_KEY="{KEY}"', "export REDMINE_URL=http://x"]
+ 
+ 
++@pytest.mark.skipif(os.name == "nt", reason="Windows には POSIX の権限ビットが無い")
+ def test_mac_new_file_is_private(tmp_path: Path):
+     apikey.save_api_key(KEY, platform="darwin", home=tmp_path, shell="/bin/zsh")
+     assert (tmp_path / ".zshrc").stat().st_mode & 0o077 == 0  # キーが入るので自分だけ読める
+@@ -74,7 +75,7 @@ def test_unsupported_os():
+ def test_storage_description():
+     assert apikey.storage_of("win32")["platform"] == "windows"
+     mac = apikey.storage_of("darwin", home=Path("/Users/me"), shell="/bin/zsh")
+-    assert mac == {"platform": "mac", "target": "/Users/me/.zshrc"}
++    assert mac == {"platform": "mac", "target": str(Path("/Users/me") / ".zshrc")}  # 区切りはテストを流す OS のもの
+     assert apikey.storage_of("linux")["platform"] == "other"
+ 
+ 
+@@ -84,6 +85,7 @@ def test_storage_description():
+ def mac_home(tmp_path: Path, monkeypatch):
+     monkeypatch.setattr(apikey, "current_platform", lambda: "darwin")
+     monkeypatch.setenv("HOME", str(tmp_path))
++    monkeypatch.setenv("USERPROFILE", str(tmp_path))  # Windows の Path.home() は USERPROFILE を見る
+     monkeypatch.setenv("SHELL", "/bin/zsh")
+     monkeypatch.delenv("WIP_APIKEY_RC_FILE", raising=False)
+     monkeypatch.setenv("REDMINE_API_KEY", "previous")  # テストの後に元に戻す
+diff --git a/backend/plugins/wip_board/tests/test_wip_windows_auth.py b/backend/plugins/wip_board/tests/test_wip_windows_auth.py
+index 2ba1d86259ddbc9cba095ca2ea3b4dd58f058f67..3ce4a80b9cca76e5996b03fbb67d0bf21837941b 100644
+--- a/backend/plugins/wip_board/tests/test_wip_windows_auth.py
++++ b/backend/plugins/wip_board/tests/test_wip_windows_auth.py
+@@ -83,7 +83,9 @@ def test_without_sspi_uses_urllib_with_verify_from_env(no_sspi, monkeypatch):
+ 
+ # --- Windows 認証あり ---
+ 
+-def test_negotiate_transport_sends_auth_and_api_key(with_sspi):
++def test_negotiate_transport_sends_auth_and_api_key(with_sspi, monkeypatch):
++    # Windows では証明書ストアを足した pem のパスが verify に入る（設計どおり）。ここは認証とキーを見るので、足すものが無いとき（Mac と同じ）に固定する
++    monkeypatch.setattr(redmine_client.windows_ca, "system_bundle", lambda name: None)
+     session = FakeSession()
+     client = RedmineClient("http://redmine.test", "secret", transport=redmine_client.negotiate_transport(True, session))
+     assert client.get("/users/current.json") == {"user": {"id": 5, "login": "yamada"}}
+diff --git a/backend/portable_path.py b/backend/portable_path.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf3ca448d77ca6d1fd17aff408da55c9a8321d07
+--- /dev/null
++++ b/backend/portable_path.py
+@@ -0,0 +1,56 @@
++"""
++別のマシンで書かれたパスを、このマシンで開けるパスに読み替える。
++
++Obsidian のノートには、図を作ったマシンの絶対パスのリンク
++（`http://localhost:3001/?filepath=/Users/<名前>/000_work/…` や `C:\\Users\\<名前>\\…`）が残る。
++Mac と Windows で同じ Vault を使うと、そのままでは相手のマシンで開けない。
++
++読み替えの決まり（resolve_portable_path）:
++1. 前後の空白と引用符を除き、`~` と環境変数を展開する（`~/…` はマシンに依存しないリンクの書き方）。
++2. そのパスが存在すれば、そのまま使う。
++3. ほかのマシンのホームの下（`/Users/<名前>/…`、`/home/<名前>/…`、`<ドライブ>:\\Users\\<名前>\\…`）を指していて、
++   このマシンのホームの下の同じ場所にファイル（新しく作るときはフォルダ）があれば、そちらを使う。
++4. どれにも当たらなければ、元のパスのまま（呼び出し側が 404 などを返す）。
++"""
++from __future__ import annotations
++
++import os
++import re
++from pathlib import Path
++
++# ほかのマシンのホーム: /Users/<名前>/、/home/<名前>/、C:\Users\<名前>\（区切りは / と \ のどちらも）
++_FOREIGN_HOME = re.compile(r"^(?:[A-Za-z]:)?[\\/](?:Users|home)[\\/][^\\/]+[\\/](?P<rest>.+)$", re.IGNORECASE)
++
++
++def current_home() -> Path:
++    """このマシンのホーム（テストで差し替える）。"""
++    return Path.home()
++
++
++def _expand(raw: str, home: Path) -> str:
++    text = raw.strip()
++    if len(text) >= 2 and text[0] == text[-1] == '"':
++        text = text[1:-1]
++    if text == "~" or text.startswith(("~/", "~\\")):
++        text = str(home) + text[1:]
++    return os.path.expandvars(text)
++
++
++def resolve_portable_path(raw: str | None, home: Path | None = None) -> Path:
++    """raw をこのマシンで開けるパスにする（上の決まり）。"""
++    home = home or current_home()
++    expanded = _expand(raw or "", home)
++    original = Path(expanded)
++    if not expanded or original.exists():
++        return original
++    match = _FOREIGN_HOME.match(expanded)
++    if not match:
++        return original
++    parts = [part for part in re.split(r"[\\/]+", match.group("rest")) if part]
++    candidate = home.joinpath(*parts)
++    if candidate.exists():
++        return candidate
++    # 新しく作るファイル: 元のフォルダがこのマシンに無く、読み替え先のフォルダがあれば、そちらに作る
++    if not original.parent.exists() and candidate.parent.is_dir():
++        return candidate
++    return original
+diff --git a/docs/api.md b/docs/api.md
+index 4f1960f40e3b9082962fc46d1cc9e1a32dc0e2ea..de2150facb2f02071d75b4098267c0d1691cdf1e 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -8,6 +8,20 @@ URL エンコードして渡す（サーバー側で二重にデコードしな
+ 
+ ## 図面ファイル
+ 
++### パスの読み替え（ほかのマシンのパス・`~`）
++
++`load-file`・`file-info`・`save-file`・`archive-file`・`save-svg` の `filepath` は、`backend/portable_path.py` の
++`resolve_portable_path` で、このマシンで開けるパスに読み替えてから使う。Mac と Windows で同じ Vault を使い、
++ノートに図を作ったマシンの絶対パスのリンクが残っていても開けるようにするため。
++
++1. 前後の空白・引用符を除き、`~` と環境変数を展開する（`~/000_work/…` はマシンに依存しないリンクの書き方）
++2. そのパスが存在すれば、そのまま使う
++3. ほかのマシンのホームの下（`/Users/<名前>/…`、`/home/<名前>/…`、`<ドライブ>:\Users\<名前>\…`）を指していて、
++   このマシンのホームの下の同じ場所にファイル（新しく作るときはフォルダ）があれば、そちらを使う
++4. どれにも当たらなければ元のまま（読み込みは 404）
++
++`load-file` の `resolvedPath` は読み替えた後のパスを返すので、フロントエンドは以後このマシンのパスで保存する。
++
+ ### `GET /api/load-file?filepath=...`
+ 
+ 図面を読み込む。
+diff --git a/setup_windows.bat b/setup_windows.bat
+index a9f171f0f2f27469030bfb616b8be7b865284bdd..a2f6f1f9f14252319f1b9099d93cc887b4ad96b2 100644
+--- a/setup_windows.bat
++++ b/setup_windows.bat
+@@ -3,19 +3,23 @@ chcp 65001 > nul
+ setlocal EnableExtensions
+ 
+ REM ==============================================================================
+-REM Excalidraw - Windows 用セットアップ（backend\.venv を作る）
++REM Excalidraw - Windows setup (creates backend\.venv)
++REM Keep this file ASCII-only: cmd.exe reads .bat files in the current code page
++REM (cp932 or 65001) and misreads multi-byte text (comments run as commands).
+ REM
+-REM 会社PC向け（uv なし・pip だけで用意する）:
+-REM 1. Python 3.14 を探す（py -3.14 → python の順）。3.14 が無ければ止める
+-REM 2. backend\.venv を作る。既にあって Python 3.14 で動くならそのまま使い、
+-REM    壊れている・版が違う（Mac で作った venv など）ときは作り直す（消すのは .venv の中身だけ）
+-REM 3. pip を更新し、backend\requirements-lock.txt（版固定）を入れる
+-REM 4. fastapi / uvicorn / lzstring / multipart が import できるか確かめる
+-REM 5. WIP ボードの Windows 認証（requests-negotiate-sspi / pywin32）が読み込めるか確かめる
++REM For company PCs (no uv, pip only):
++REM 1. Find Python 3.14 (py -3.14, then python). Stop if 3.14 is missing.
++REM 2. Create backend\.venv. Reuse it when it runs on Python 3.14; recreate it
++REM    when it is broken or another version (e.g. a venv made on a Mac).
++REM    Only the contents of .venv are removed.
++REM 3. Upgrade pip and install backend\requirements-lock.txt (pinned versions).
++REM 4. Check that fastapi / uvicorn / lzstring / multipart can be imported.
++REM 5. Check Windows authentication for the WIP board
++REM    (requests-negotiate-sspi / pywin32).
+ REM
+-REM 使い方: setup_windows.bat をダブルクリック。何度実行してもよい。
+-REM   start_servers.bat から呼ぶときは /nopause を付ける（最後に止まらない）
+-REM   社内プロキシが必要な場合は、先に pip の設定（pip.ini や HTTPS_PROXY）を済ませておく
++REM Usage: double-click setup_windows.bat. Safe to run many times.
++REM   start_servers.bat calls it with /nopause (does not stop at the end).
++REM   Behind a company proxy, configure pip first (pip.ini or HTTPS_PROXY).
+ REM ==============================================================================
+ 
+ set "BACKEND_DIR=%~dp0backend"
+@@ -25,45 +29,45 @@ if /i "%~1"=="/nopause" set "NOPAUSE=1"
+ 
+ cd /d "%BACKEND_DIR%" || goto :fail
+ 
+-REM --- Python 3.14 を探す ---
++REM --- Find Python 3.14 ---
+ set "PY_CMD="
+ py -3.14 -c "import sys" > nul 2>&1 && set "PY_CMD=py -3.14"
+ if not defined PY_CMD (
+   python -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 14) else 1)" > nul 2>&1 && set "PY_CMD=python"
+ )
+ if not defined PY_CMD (
+-  echo エラー: Python 3.14 が見つかりません。Python 3.14 を入れて PATH に追加してください。
++  echo Error: Python 3.14 was not found. Install Python 3.14 and add it to PATH.
+   goto :fail
+ )
+-for /f "delims=" %%V in ('%PY_CMD% -V 2^>^&1') do echo 使用する Python: %%V [%PY_CMD%]
++for /f "delims=" %%V in ('%PY_CMD% -V 2^>^&1') do echo Python: %%V [%PY_CMD%]
+ 
+-REM --- backend\.venv を用意する ---
++REM --- Prepare backend\.venv ---
+ set "VENV_OK="
+ if exist "%VENV_PY%" (
+   "%VENV_PY%" -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 14) else 1)" > nul 2>&1 && set "VENV_OK=1"
+ )
+ if defined VENV_OK (
+-  echo 既存の backend\.venv を使います。
++  echo Using the existing backend\.venv.
+ ) else (
+-  echo backend\.venv を作成しています...
++  echo Creating backend\.venv ...
+   %PY_CMD% -m venv --clear .venv || goto :fail
+ )
+ 
+-REM --- 依存パッケージを入れる ---
+-echo pip を更新しています...
++REM --- Install packages ---
++echo Upgrading pip ...
+ "%VENV_PY%" -m pip install --upgrade pip
+-echo backend\requirements-lock.txt を入れています...
++echo Installing backend\requirements-lock.txt ...
+ "%VENV_PY%" -m pip install -r requirements-lock.txt || goto :fail
+ 
+ "%VENV_PY%" -c "import fastapi, uvicorn, lzstring, multipart, sys; print('Python', sys.version.split()[0], '/ fastapi', fastapi.__version__)" || goto :fail
+-REM 読み込めないと WIP ボードの Redmine 通信が Windows 認証なしになり 401 になるため、ここで止める
++REM Without this, the WIP board talks to Redmine without Windows authentication and gets 401, so stop here
+ "%VENV_PY%" -c "from requests_negotiate_sspi import HttpNegotiateAuth; HttpNegotiateAuth(); print('requests-negotiate-sspi OK')" || goto :fail
+ 
+-echo セットアップが完了しました。start_servers.bat で起動できます。
++echo Setup finished. Start the server with start_servers.bat.
+ if not defined NOPAUSE pause
+ exit /b 0
+ 
+ :fail
+-echo エラー: セットアップに失敗しました。上のメッセージを確認してください。
++echo Error: setup failed. Check the messages above.
+ if not defined NOPAUSE pause
+ exit /b 1
+diff --git a/start_servers.bat b/start_servers.bat
+index b846520f2069d53f17c9a96631e047fa9e4f97e1..2d6588dc8dee9f9849b955bf8f71a2e55edeea62 100644
+--- a/start_servers.bat
++++ b/start_servers.bat
+@@ -2,39 +2,41 @@
+ chcp 65001 > nul
+ setlocal EnableExtensions
+ 
+-REM サーバー一括起動スクリプト（Windows用）
+-REM バックエンドサーバー1つでAPI＋フロントエンド（PWA）を配信
++REM Excalidraw - start the server (Windows)
++REM One backend server serves both the API and the frontend (PWA).
++REM Keep this file ASCII-only: cmd.exe reads .bat files in the current code page
++REM (cp932 or 65001) and misreads multi-byte text (comments run as commands).
+ 
+-echo === Excalidraw サーバーの起動を開始します ===
++echo === Starting the Excalidraw server ===
+ 
+-REM プロジェクトディレクトリに移動
++REM Move to the project folder
+ cd /d %~dp0
+ set "ROOT_DIR=%CD%"
+ 
+-REM 変更の反映忘れを防ぐため、ビルド可能な環境では常にフロントエンドをビルドする。
+-REM npm または node_modules がない環境（ビルドできない社内PCなど）では、
+-REM git管理されているビルド済み dist\ をそのまま配信する。
++REM Always build the frontend when possible, so changes are never forgotten.
++REM Without npm or node_modules (company PCs that cannot build),
++REM serve the prebuilt dist\ that is tracked by git.
+ set "CAN_BUILD="
+ where npm > nul 2>&1
+ if not errorlevel 1 if exist "%ROOT_DIR%\node_modules\" set "CAN_BUILD=1"
+ 
+ if not defined CAN_BUILD goto use_existing_dist
+ 
+-REM Vite は出力先を空にしてから書き込むため、dist\ へ直接ビルドすると、ロック中のファイル
+-REM （同期ソフト・ウイルス対策など）で途中失敗したとき dist\ のファイルが欠けて 404 になる。
+-REM 一時フォルダへビルドし、成功したときだけ dist\ へ反映する。
+-echo フロントエンドのビルドを実行しています...
++REM Vite empties the output folder first. Building straight into dist\ can leave it
++REM half empty (404) when a locked file (sync tools, antivirus) breaks the build.
++REM Build into a temporary folder and copy to dist\ only on success.
++echo Building the frontend ...
+ call npm run build -- --outDir .dist_build --emptyOutDir
+ if errorlevel 1 (
+-  echo 警告: ビルドに失敗しました。既存の dist\ を使用します。
++  echo Warning: the build failed. Using the existing dist\ instead.
+   goto use_existing_dist
+ )
+ 
+-REM robocopy は終了コード 8 以上が失敗。ロック中のファイルは待ってから再試行する
++REM robocopy fails at exit code 8 or higher. Locked files are retried after a wait.
+ robocopy "%ROOT_DIR%\.dist_build" "%ROOT_DIR%\dist" /MIR /R:10 /W:1 /NFL /NDL /NJH /NJS /NP > nul
+ if errorlevel 8 (
+-  echo エラー: ビルド結果を dist\ へ反映できませんでした。dist\ のファイルを開いているアプリを閉じてから再実行してください。
+-  echo git 管理の dist\ に戻すには: git checkout -- dist
++  echo Error: could not copy the build to dist\. Close apps that have files in dist\ open, then run this again.
++  echo To go back to the dist\ tracked by git: git checkout -- dist
+   pause
+   exit /b 1
+ )
+@@ -43,74 +45,74 @@ goto dist_ready
+ 
+ :use_existing_dist
+ if not exist "%ROOT_DIR%\dist\index.html" (
+-  echo エラー: ビルド済みの dist\index.html が見つかりません。
++  echo Error: the prebuilt dist\index.html was not found.
+   pause
+   exit /b 1
+ )
+-if not defined CAN_BUILD echo npm または node_modules が見つからないため、ビルド済みの dist\ を使用します。
++if not defined CAN_BUILD echo npm or node_modules was not found. Using the existing dist\ prebuilt files.
+ 
+ :dist_ready
+ 
+-REM ビルド成功後にport 3001の既存待受プロセスを終了する
++REM After a successful build, stop the process that listens on port 3001
+ for /f "tokens=5" %%P in ('netstat -aon ^| findstr ":3001 " ^| findstr "LISTENING"') do (
+-  echo Port 3001 の既存プロセスを停止します ^(PID: %%P^)...
++  echo Stopping the process on port 3001 ^(PID: %%P^) ...
+   taskkill /PID %%P /T /F > nul 2>&1
+ )
+ 
+-REM taskkill直後の解放待ち（最大5秒）
+-REM 1秒待つのは ping で行う。timeout は標準入力が無い起動（Myao Control から）だと、待たずにエラーで終わる
++REM Wait until the port is free (up to 5 seconds)
++REM Wait 1 second with ping. timeout ends at once without standard input (started from Myao Control).
+ for /L %%I in (1,1,5) do (
+   set "PORT_STILL_USED="
+   for /f "tokens=5" %%P in ('netstat -aon ^| findstr ":3001 " ^| findstr "LISTENING"') do set "PORT_STILL_USED=%%P"
+   if not defined PORT_STILL_USED goto port_free
+   ping -n 2 127.0.0.1 > nul
+ )
+-echo エラー: Port 3001 を解放できませんでした。
++echo Error: port 3001 could not be freed.
+ pause
+ exit /b 1
+ 
+ :port_free
+ 
+-REM 起動は backend\.venv の Python だけを使う。無ければ setup_windows.bat で作る
++REM Start only with the Python in backend\.venv. Create it with setup_windows.bat when missing.
+ set "PYTHON_EXE=%ROOT_DIR%\backend\.venv\Scripts\python.exe"
+ if not exist "%PYTHON_EXE%" (
+-  echo backend\.venv が無いため setup_windows.bat を実行します...
++  echo backend\.venv was not found. Running setup_windows.bat ...
+   call "%ROOT_DIR%\setup_windows.bat" /nopause
+ )
+-REM 以前に作った venv には Windows 認証のパッケージが無いことがあるので、そのときもセットアップを流す
++REM An older venv may lack the Windows authentication package. Run the setup again then.
+ if exist "%PYTHON_EXE%" (
+   "%PYTHON_EXE%" -c "import requests_negotiate_sspi" > nul 2>&1
+   if errorlevel 1 (
+-    echo Windows 認証用のパッケージが無いため setup_windows.bat を実行します...
++    echo The Windows authentication package is missing. Running setup_windows.bat ...
+     call "%ROOT_DIR%\setup_windows.bat" /nopause
+   )
+ )
+ 
+-REM Pythonと必須モジュールを起動前に確認する
++REM Check Python and the required modules before starting
+ "%PYTHON_EXE%" -c "import fastapi, uvicorn, lzstring, multipart" > nul 2>&1
+ if errorlevel 1 (
+-  echo エラー: backend\.venv の Python または必須モジュールを確認できませんでした。
+-  echo setup_windows.bat を実行してから、もう一度起動してください。
+-  echo 使用候補: "%PYTHON_EXE%"
++  echo Error: could not check the Python in backend\.venv or its required modules.
++  echo Run setup_windows.bat, then start again.
++  echo Python used: "%PYTHON_EXE%"
+   pause
+   exit /b 1
+ )
+ 
+-echo サーバーを起動中... (port 3001)
+-echo アプリケーション: http://localhost:3001
+-echo バックエンド API: http://localhost:3001/api/
+-echo ※ PWA対応: バックエンドからフロントエンドを配信
+-echo 停止するには、この窓を閉じるか Ctrl+C を押してください
++echo Starting the server ... (port 3001)
++echo App: http://localhost:3001
++echo Backend API: http://localhost:3001/api/
++echo PWA: the backend serves the frontend
++echo To stop, close this window or press Ctrl+C
+ echo.
+ 
+-REM サーバーはこの窓の中で動かす（別の窓は開かない）。
+-REM 応答の確認は、この窓の裏で Windows 標準の PowerShell が行い、HTTP 応答したら起動完了を表示する（最大30秒）
++REM The server runs in this window (no extra window).
++REM A Windows PowerShell behind this window checks the HTTP response and reports when ready (up to 30 seconds).
+ start "" /b powershell.exe -NoProfile -NonInteractive -Command "for ($i = 0; $i -lt 30; $i++) { try { $response = Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:3001/' -TimeoutSec 2; if ($response.StatusCode -eq 200) { Write-Host ''; Write-Host '=== Server is ready: http://localhost:3001 ==='; exit 0 } } catch { }; Start-Sleep -Seconds 1 }; Write-Host 'Error: the server did not respond within 30 seconds.'; exit 1"
+ 
+-REM 引用符により、プロジェクトパスに空白があっても起動できる
++REM Quoted so that a project path with spaces also works
+ cd /d "%ROOT_DIR%\backend"
+ "%PYTHON_EXE%" -m uvicorn main:app --host 0.0.0.0 --port 3001
+ 
+ echo.
+-echo サーバーが止まりました。
++echo The server stopped.
+ pause
+diff --git a/tests/test_file_compatibility.py b/tests/test_file_compatibility.py
+index 03d23b938bd4417d29df715ff513cee1de7ef04c..1eea3bcbc93acd01a5846a95b2fa3cfbc20d1955 100644
+--- a/tests/test_file_compatibility.py
++++ b/tests/test_file_compatibility.py
+@@ -1,6 +1,7 @@
+ """変更前に作成されたExcalidrawファイルとの読み書き互換性テスト。"""
+ 
+ import json
++import os
+ from datetime import datetime
+ 
+ from lzstring import LZString
+@@ -329,6 +330,7 @@ def test_atomic_write_failure_keeps_original_file(tmp_path, monkeypatch):
+     assert not list(tmp_path.glob(".atomic.excalidraw.*.tmp"))
+ 
+ 
++@pytest.mark.skipif(os.name == "nt", reason="Windows には POSIX の権限ビットが無い（chmod は読み取り専用の印だけ）")
+ def test_atomic_write_preserves_existing_mode_and_sets_new_file_mode(tmp_path):
+     """原子的置換で既存権限を変えず、新規ファイルを0600のまま残さない。"""
+     existing_path = tmp_path / "existing.excalidraw"
+diff --git a/tests/test_portable_path.py b/tests/test_portable_path.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..0ff7a47f1a58d785e202b920ce0b902b8ccd1701
+--- /dev/null
++++ b/tests/test_portable_path.py
+@@ -0,0 +1,112 @@
++"""
++別のマシンで書かれたパスを、このマシンで開けるようにする読み替え（backend/portable_path.py）のテスト。
++
++- Obsidian のノートには、図を作ったマシンの絶対パスのリンク（`/Users/<名前>/…`、`C:\\Users\\<名前>\\…`）が残る。
++  そのファイルがこのマシンに無いとき、ホームの下の同じ場所（例: `~/000_work/…`）にあれば、そちらを使う。
++- `~/…` と環境変数も展開する（マシンに依存しないリンクの書き方）。
++- 存在するパス・ホームの外のパスは変えない。
++"""
++from pathlib import Path
++
++import pytest
++from fastapi.testclient import TestClient
++
++from backend import portable_path
++
++
++@pytest.fixture
++def home(tmp_path: Path) -> Path:
++    """このマシンのホームの代わり。000_work/vault に図を 1 つ置く。"""
++    home = tmp_path / "home" / "me"
++    (home / "000_work" / "vault" / "01_data").mkdir(parents=True)
++    (home / "000_work" / "vault" / "01_data" / "図_話題.excalidraw.md").write_text("", encoding="utf-8")
++    return home
++
++
++TARGET = ("000_work", "vault", "01_data", "図_話題.excalidraw.md")
++
++
++@pytest.mark.parametrize(
++    "raw",
++    [
++        "/Users/mine/000_work/vault/01_data/図_話題.excalidraw.md",  # Mac
++        "/home/mine/000_work/vault/01_data/図_話題.excalidraw.md",  # Linux
++        r"C:\Users\other\000_work\vault\01_data\図_話題.excalidraw.md",  # Windows
++        "D:/Users/other/000_work/vault/01_data/図_話題.excalidraw.md",  # 別のドライブ・スラッシュ
++        "~/000_work/vault/01_data/図_話題.excalidraw.md",  # マシンに依存しない書き方
++    ],
++)
++def test_ほかのマシンのホームのパスを_このマシンのホームに読み替える(home: Path, raw: str):
++    assert portable_path.resolve_portable_path(raw, home=home) == home.joinpath(*TARGET)
++
++
++def test_存在するパスは変えない(home: Path):
++    existing = home.joinpath(*TARGET)
++    assert portable_path.resolve_portable_path(str(existing), home=home) == existing
++
++
++def test_読み替え先にファイルもフォルダも無ければ元のパスのまま(home: Path):
++    raw = "/Users/mine/000_work/無いフォルダ/無い.excalidraw.md"
++    assert portable_path.resolve_portable_path(raw, home=home) == Path(raw)
++
++
++def test_ホームの外のパスは読み替えない(home: Path):
++    raw = "/opt/000_work/vault/01_data/図_話題.excalidraw.md"
++    assert portable_path.resolve_portable_path(raw, home=home) == Path(raw)
++
++
++def test_新しいファイルは_フォルダがこのマシンにあれば読み替える(home: Path):
++    # 保存（新規作成）では、ファイルはまだ無い。フォルダが読み替え先にだけあれば、そちらに作る
++    raw = "/Users/mine/000_work/vault/01_data/新しい図.excalidraw"
++    assert portable_path.resolve_portable_path(raw, home=home) == home / "000_work" / "vault" / "01_data" / "新しい図.excalidraw"
++
++
++def test_空や引用符つきのパスも扱える(home: Path):
++    assert portable_path.resolve_portable_path("", home=home) == Path("")
++    quoted = '"~/000_work/vault/01_data/図_話題.excalidraw.md"'
++    assert portable_path.resolve_portable_path(quoted, home=home) == home.joinpath(*TARGET)
++
++
++@pytest.fixture
++def client(home: Path, monkeypatch) -> TestClient:
++    monkeypatch.setattr(portable_path, "current_home", lambda: home)
++    from backend.main import app
++
++    return TestClient(app)
++
++
++def _write_drawing(path: Path) -> None:
++    path.write_text('{"type": "excalidraw", "version": 2, "elements": [], "appState": {}, "files": {}}', encoding="utf-8")
++
++
++def test_APIは_ほかのマシンのパスで読み込み_このマシンのパスを返す(home: Path, client: TestClient):
++    real = home / "000_work" / "vault" / "01_data" / "図.excalidraw"
++    _write_drawing(real)
++    mac = "/Users/mine/000_work/vault/01_data/図.excalidraw"
++
++    loaded = client.get("/api/load-file", params={"filepath": mac})
++    assert loaded.status_code == 200, loaded.text
++    # フロントエンドは resolvedPath が違えば、そちらに切り替える（以後の保存もこのマシンのパスになる）
++    assert loaded.json()["resolvedPath"] == str(real)
++
++    info = client.get("/api/file-info", params={"filepath": mac}).json()
++    assert info["exists"] is True
++
++
++def test_APIは_チルダのパスでも読み込める(home: Path, client: TestClient):
++    real = home / "000_work" / "vault" / "01_data" / "図.excalidraw"
++    _write_drawing(real)
++    loaded = client.get("/api/load-file", params={"filepath": "~/000_work/vault/01_data/図.excalidraw"})
++    assert loaded.status_code == 200, loaded.text
++    assert loaded.json()["resolvedPath"] == str(real)
++
++
++def test_APIの保存も_このマシンのパスに書く(home: Path, client: TestClient):
++    mac = "/Users/mine/000_work/vault/01_data/保存.excalidraw"
++    response = client.post(
++        "/api/save-file",
++        json={"filepath": mac, "data": {"type": "excalidraw", "version": 2, "elements": [], "appState": {}, "files": {}}},
++    )
++    assert response.status_code == 200, response.text
++    assert (home / "000_work" / "vault" / "01_data" / "保存.excalidraw").is_file()
++    assert not Path(mac).exists()
+diff --git a/tests/test_windows_compatibility.py b/tests/test_windows_compatibility.py
+index c43b3ed6fa8904212844d3c27dfb4c186ae6c00e..ebbd32fd478adc56cf969f9b4068dd4550563b9f 100644
+--- a/tests/test_windows_compatibility.py
++++ b/tests/test_windows_compatibility.py
+@@ -144,7 +144,7 @@ def test_windows_startup_batch_builds_without_breaking_dist():
+     assert script.index("robocopy") < script.index("taskkill /PID")
+ 
+     # ビルドに失敗しても、既存の dist\ があればそのまま起動する。
+-    assert "既存の dist\\ を使用します" in script
++    assert "Using the existing dist\\" in script
+ 
+     # ダブルクリック起動でもエラーが読めるよう、失敗時はウィンドウを閉じずに止める。
+     lines = [line.strip() for line in script.splitlines()]
+@@ -156,3 +156,20 @@ def test_windows_startup_batch_builds_without_breaking_dist():
+ def test_build_temp_dir_is_ignored_by_git():
+     gitignore = (Path(__file__).parents[1] / ".gitignore").read_text(encoding="utf-8")
+     assert ".dist_build/" in gitignore.splitlines()
++
++
++def test_windows_batch_files_are_ascii_only():
++    """.bat は ASCII だけで書く。
++
++    cmd.exe は .bat を 1 行ずつ、そのときのコードページ（日本語の Windows は cp932、chcp 65001 の後は UTF-8）で読む。
++    UTF-8 の日本語があると、cp932 では文字化けし、65001 でも行の区切りがずれて
++    コメントの断片がコマンドとして実行される（'dist\\' is not recognized ... など）。
++    """
++    root = Path(__file__).parents[1]
++    batch_files = sorted(root.glob("*.bat"))
++    assert batch_files
++    for path in batch_files:
++        data = path.read_bytes()
++        bad = [no for no, line in enumerate(data.split(b"\n"), 1) if any(byte > 127 for byte in line)]
++        assert not bad, f"{path.name}: ASCII 以外の文字がある行 {bad}"
++        assert b"\r\n" in data and data.count(b"\n") == data.count(b"\r\n"), f"{path.name}: 改行は CRLF にする"

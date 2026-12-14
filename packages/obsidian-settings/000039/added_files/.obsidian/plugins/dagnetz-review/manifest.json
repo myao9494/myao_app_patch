@@ -1,9 +1,0 @@
-{
-  "id": "dagnetz-review",
-  "name": "Dagnetz Review",
-  "version": "1.0.0",
-  "minAppVersion": "1.5.0",
-  "description": "Select text or a figure, attach a review comment, list them beside the note, and save them as a review file for AI.",
-  "author": "myao9494",
-  "isDesktopOnly": true
-}
