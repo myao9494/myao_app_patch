@@ -1,0 +1,61 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index c4ee30f0dceedcfbef3d8018afb33809ee66d2d0..4434a7ff2e82c0c486c20ee57cf38fd7c44befee 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -4,6 +4,20 @@
+ 
+ myao-patch-bridge で運ぶと、Git の履歴は会社に届かない。このファイルが、会社側で「何が変わったか」「手で反映すること」を知る手がかりになる。変更したら、先頭に書き足す。
+ 
++## 1.15.2 (2026-12-17)
++
++**スキルの `scripts/` で、必要なら pip でライブラリを入れてよいことにした(入れる前にユーザーに確認する)。`redmine` に、フォーラムも見る一文を足した。**
++
++### 変えたもの
++
++- **`skill-creator`:** 「`scripts/` は標準ライブラリ中心で書き、別の言語や追加の導入は避ける」を、「`scripts/` は必要に応じて、ライブラリを pip で導入する。導入時にはユーザーに確認する。別の言語の導入は避ける」にした。「AI がスクリプトを直し続ける」前提の行は、前からあるのでそのまま。
++- **`docs/operations.md`:** 「補助スクリプトは、Python の標準ライブラリだけで書く」を、上と合わせて「Python で書く。ライブラリは必要に応じて pip で入れる(入れる前にユーザーに確認する)」にした。
++- **`redmine`:** 「できなかったことは、そのまま報告する」の行に、「必要に応じてフォーラム `https://qmusd0124/redmine/projects/redmine/boards` も確認する」を足した。
++
++### 会社で手で行うこと
++
++- なし(ハーネスのフォルダを更新するだけ)。
++
+ ## 1.15.1 (2026-12-15)
+ 
+ **1.15.0 の `outlook-mail` の添付ファイル名の取り込みを、Windows で確かめて速くした。** 会社の差分(OCR で読んだもの)を Windows で見直した。文字の読み違い(似た字・記号・パス・字下げ)は見つからなかった。
+diff --git a/docs/operations.md b/docs/operations.md
+index d605dddb3929873de6b7090453515d5ca726b293..6376d88e2d176e6a712b45fe16ea2807381bb5bc 100644
+--- a/docs/operations.md
++++ b/docs/operations.md
+@@ -47,7 +47,7 @@
+ 
+ 部品を足すときの方針:
+ 
+-- **補助スクリプトは、Python の標準ライブラリだけで書く。** スキル専用のものは、そのスキルのフォルダの `scripts/` に置き、`run.bat` を入口にして、スキルの手順から呼び出す(例: `skills/outlook-mail/`、`skills/file-finder/`、`skills/doc-convert/`、`skills/handoff-clean/`)。依存パッケージが要るものは、リポジトリ直下の `requirements.in` と、ハッシュ付きの `requirements.lock`(myao-patch-bridge と同じ方式)で管理し、**ハーネスのフォルダ直下の `.venv`** に入れる(下の「pip の扱い」)。テストは偽の相手(偽の Outlook、偽のサーバー)で書き、自宅で通してから運ぶ。
++- **補助スクリプトは、Python で書く。ライブラリは必要に応じて pip で入れる(入れる前にユーザーに確認する)。** スキル専用のものは、そのスキルのフォルダの `scripts/` に置き、`run.bat` を入口にして、スキルの手順から呼び出す(例: `skills/outlook-mail/`、`skills/file-finder/`、`skills/doc-convert/`、`skills/handoff-clean/`)。依存パッケージが要るものは、リポジトリ直下の `requirements.in` と、ハッシュ付きの `requirements.lock`(myao-patch-bridge と同じ方式)で管理し、**ハーネスのフォルダ直下の `.venv`** に入れる(下の「pip の扱い」)。テストは偽の相手(偽の Outlook、偽のサーバー)で書き、自宅で通してから運ぶ。
+ - **MCP は使わない。** 会社でうまく動かなかったので、Playwright MCP をやめた(0.30.0)。スキルとスクリプトの方が軽い(使わないときは名前と説明だけで済み、常駐する処理もない)。ブラウザの操作は、スキル `browser-session`(`run.bat`)。接続や状態を保ったまま何度も呼ぶ必要が出たときだけ、MCP を検討し直す(第三者のサーバーは、中身を確認し、版を固定する。あなたの権限で動くプロセスになる)。
+ - **OpenCode のカスタムツール(`tools/`)とプラグイン(`plugins/`)は、会社では使わない前提にする。** これらは OpenCode 用のパッケージを取得する必要がある可能性があるが、公式ドキュメントで確認していない。必要になったら、会社で小さく試してから決める。
+ - **ビルドが要るもの(フロントエンドなど)は、自宅でビルドして、成果物を Git で運ぶ。** myao-patch-bridge など、会社へ運ぶ既存のアプリで、すでにこの方式(`dist/` を Git 管理)を取っている。
+diff --git a/skills/redmine/SKILL.md b/skills/redmine/SKILL.md
+index 906dba5a3604a448882a5806de1e88f2cf123e98..788b306bb3a02f1628010909563c12dd28a77ed2 100644
+--- a/skills/redmine/SKILL.md
++++ b/skills/redmine/SKILL.md
+@@ -120,4 +120,4 @@ run.bat log-time --issue 1234 --hours 1.5 --activity 設計 --comment "図面確
+ | HTTP 422 | 入力が受け付けられない(必須のカスタムフィールドなど)。メッセージのとおり直し、また `--apply` 無しで見せる |
+ | 「…が複数あります」「見つかりません」 | 出た候補から選ぶか、ID で書く |
+ 
+-できなかったことは、そのまま報告する。API で失敗したことを、画面の操作や別の方法で回避しない(画面で行うのは、上の「API で扱えない項目」だけ)。
++できなかったことは、そのまま報告する。API で失敗したことを、画面の操作や別の方法で回避しない(画面で行うのは、上の「API で扱えない項目」だけ)。必要に応じてフォーラム `https://qmusd0124/redmine/projects/redmine/boards` も確認する。
+diff --git a/skills/skill-creator/SKILL.md b/skills/skill-creator/SKILL.md
+index d3226b6031ff7db457e35c2d50fc35ee9269f450..9a83b0b6e53b84fcac58ec15358fb96629c7c54e 100644
+--- a/skills/skill-creator/SKILL.md
++++ b/skills/skill-creator/SKILL.md
+@@ -18,7 +18,7 @@ description: 【スキル作成・改修】スキル(SKILL.md)を作る・直す
+ - 頼まれたスキルだけを作る・直す。既存のスキルの名前(フォルダ名と `name`)は変えない。
+ - キー・パスワード・個人情報・接続先の値を書かない(設定は `config.local.json` に分け、見本は `config.sample.json`)。
+ - 説明と違う動き(隠れた送信・削除など)を作らない。`pip` 以外の導入が要るものは作らない(共通ルール)。
+-- スキルは Python を基本に作る。**`scripts/` は標準ライブラリ中心で書き、別の言語や追加の導入は避ける。**
++- スキルは Python を基本に作る。`scripts/` は必要に応じて、ライブラリをpipで導入すること。ただし、導入時にはユーザーに確認を実施すること。別の言語の導入は避ける。
+ - **運用は「AI がスクリプトを直し続ける」前提にする。** 失敗のログ・テストの失敗・画面の DOM を見て、AI が `scripts/` と `tests/` を直しながら進める。
+ 
+ ## 作る(テスト駆動)
