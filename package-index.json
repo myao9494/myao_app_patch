@@ -4,29 +4,29 @@
   "packages": [
     {
       "repo_id": "excalidraw_myao9494",
-      "sequence": 16,
-      "manifest_path": "packages/excalidraw_myao9494/000016/manifest.json"
+      "sequence": 17,
+      "manifest_path": "packages/excalidraw_myao9494/000017/manifest.json"
+    },
+    {
+      "repo_id": "obsidian-settings",
+      "sequence": 43,
+      "manifest_path": "packages/obsidian-settings/000043/manifest.json"
     },
     {
       "repo_id": "file_manager",
-      "sequence": 15,
-      "manifest_path": "packages/file_manager/000015/manifest.json"
-    },
-    {
-      "repo_id": "gantt_react_myao",
-      "sequence": 18,
-      "manifest_path": "packages/gantt_react_myao/000018/manifest.json"
+      "sequence": 16,
+      "manifest_path": "packages/file_manager/000016/manifest.json"
     },
     {
       "repo_id": "local-fulltext-search",
-      "sequence": 29,
-      "manifest_path": "packages/local-fulltext-search/000029/manifest.json"
+      "sequence": 30,
+      "manifest_path": "packages/local-fulltext-search/000030/manifest.json"
     },
     {
       "repo_id": "opencode",
-      "sequence": 13,
-      "manifest_path": "packages/opencode/000013/manifest.json"
+      "sequence": 14,
+      "manifest_path": "packages/opencode/000014/manifest.json"
     }
   ],
-  "signature": "7ab2f0eabc481068f912e2af1c643c7b5e8c5db208cbf56b531522e2bdfcd93e"
+  "signature": "6af769d5c39c89bf53a7a944da32b79d9a99889138933e5b0e54e4c352230ae9"
 }
