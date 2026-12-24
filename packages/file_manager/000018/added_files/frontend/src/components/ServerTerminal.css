@@ -1,0 +1,124 @@
+/**
+ * サーバーターミナルのスタイル
+ * 右ペイン下部に常駐する埋め込み端末の見た目と余白を定義する
+ */
+.server-terminal {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0)),
+    #0f1218;
+  color: #f4f7fb;
+}
+
+.server-terminal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 8px 10px 6px;
+}
+
+.server-terminal-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.server-terminal-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #b0bac8;
+}
+
+.server-terminal-status.is-connected {
+  color: #69d2a0;
+}
+
+.server-terminal-status.is-error {
+  color: #ff8e8e;
+}
+
+.server-terminal-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f7fb;
+}
+
+.server-terminal-header .server-terminal-button:first-of-type {
+  margin-left: auto;
+}
+
+.server-terminal-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.server-terminal-button:hover:not(:disabled) {
+  border-color: rgba(120, 177, 255, 0.6);
+  background: rgba(120, 177, 255, 0.16);
+}
+
+.server-terminal-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.server-terminal-toolbar-label {
+  font-size: 11px;
+  color: #9ba7b8;
+}
+
+.server-terminal-toolbar-spacer {
+  flex: 1;
+}
+
+.server-terminal-shell {
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(120, 177, 255, 0.16);
+  color: #a3caff;
+}
+
+.server-terminal-subtitle {
+  padding: 6px 10px 0;
+  font-size: 11px;
+  color: #9ba7b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.server-terminal-body {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 余白は .xterm に付ける（FitAddon は親の余白を引かずに行数を決めるので、親に付けると最後の行がはみ出す） */
+.server-terminal-body .xterm {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 8px 10px 10px;
+}
+
+/* xterm.css の黒が余白に出るので、TERMINAL_THEME の背景色に合わせる */
+.server-terminal-body .xterm .xterm-viewport {
+  border-radius: 8px;
+  background-color: #111318;
+}

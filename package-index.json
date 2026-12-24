@@ -3,20 +3,30 @@
   "package_type": "myao-patch-bridge",
   "packages": [
     {
-      "repo_id": "excalidraw_myao9494",
-      "sequence": 19,
-      "manifest_path": "packages/excalidraw_myao9494/000019/manifest.json"
+      "repo_id": "obsidian-settings",
+      "sequence": 46,
+      "manifest_path": "packages/obsidian-settings/000046/manifest.json"
     },
     {
-      "repo_id": "obsidian-settings",
-      "sequence": 45,
-      "manifest_path": "packages/obsidian-settings/000045/manifest.json"
+      "repo_id": "file_manager",
+      "sequence": 18,
+      "manifest_path": "packages/file_manager/000018/manifest.json"
+    },
+    {
+      "repo_id": "gantt_react_myao",
+      "sequence": 20,
+      "manifest_path": "packages/gantt_react_myao/000020/manifest.json"
+    },
+    {
+      "repo_id": "local-fulltext-search",
+      "sequence": 32,
+      "manifest_path": "packages/local-fulltext-search/000032/manifest.json"
     },
     {
       "repo_id": "opencode",
-      "sequence": 16,
-      "manifest_path": "packages/opencode/000016/manifest.json"
+      "sequence": 17,
+      "manifest_path": "packages/opencode/000017/manifest.json"
     }
   ],
-  "signature": "23aa3507292e7f92c95717f1bff898211a5fd75e0d809fec069ff35a395fdd44"
+  "signature": "2259bf2da0a4e4b749097455b1fb358a405f1f19b7bfe212b983c101e5ebe58f"
 }

@@ -1,0 +1,573 @@
+diff --git a/launcher/docs/spec.md b/launcher/docs/spec.md
+index 1a4d4ccfa5bb063eb31aa03234f4e7113abf8b43..1de0a49ff74536f528f32789b4f2048c1f3cd300 100644
+--- a/launcher/docs/spec.md
++++ b/launcher/docs/spec.md
+@@ -18,7 +18,7 @@
+     - 常時保持メモ（Scratchpad）は入力が止まってから 0.6 秒後とランチャー非表示前に、メモ専用 API `PUT /api/index/settings/launcher-memo` へ保存し、ランチャーやPCを再起動しても人間が消すまで消えない。保存中の追記は次の保存で必ず送り、失敗時は未保存のまま「保存失敗」を表示する。
+     - OpenCode CLI ペインは `opencode 実行フォルダ`（`opencode_working_dir`。空欄なら設定 `SEARCH_APP_OPENCODE_DEFAULT_WORKING_DIR` の既定値。Web 設定ドロワーのほか、ペイン左上の ☰ メニューの「実行フォルダを選ぶ…」「実行フォルダを既定に戻す」でも変更でき、`PUT /api/index/settings` へこのキーだけを送って保存する。OpenCode の実行中は変更できず、保存に失敗したら今のフォルダのまま）で `opencode run --format json --thinking ... -- <指示>` を実行し、Claudian 風のチャット（吹き出し・思考/ツールの折りたたみ・コピー・使用量）で表示する。指示欄は Enter で送信・Shift+Enter で改行・↑↓で過去の指示。1 回目の出力の `sessionID` で会話を続け、履歴から過去の会話を再開できる。「/ コマンド」で登録したスラッシュコマンド（`/pass gmail` など）は送信時にプロンプトへ展開し、`/` で候補・Tab 補完できる（Obsidian と同じ操作）。モデル・Plan・自動承認を選べる。作業フォルダが無いときは起動しない。実行は UI の外で、同時実行 1 つ（実行中の送信は待ち行列）・15 分タイムアウト・送信ボタンは実行中「停止」。詳細は `docs/opencode_chat_pane_spec.md` と `docs/gantt_launcher_ui.md`。
+     - `.py`、`.bat`、`.exe`、`.lnk` の検索結果を開くときは、8001 のOpenハブを経由せず直接起動する（`.bat`・`.exe`・`.lnk` はOSの既定の関連付け）。起動時の current directory は対象ファイルの親フォルダとする。
+-    - `.py` は Python で実行する。使う Python は、スクリプトと同じ階層（親フォルダの直下。さらに上は見ない）の `.venv` → Web 設定ドロワーの「Python 実行環境（.venv）」（共有設定 `python_venv_path`、`backend/data/python_venv_path.txt`。絶対パスで venv フォルダか python 実行ファイルを指定）→ システムの Python（PATH 上の `python`。macOS は `python3`）の順に選ぶ。設定は**実行する直前に**サーバーから読み直す（開いた直後や、設定を変えた直後でも、今の設定で動かす。同じ階層に `.venv` があれば読まない）。読めなければ前に読めた値を使い、一度も読めていなければ「空欄」とみなさず、システムの Python で動かさずに理由を出す。設定した venv が見つからない・絶対パスでないとき、Python やターミナルを起動できないときは実行せず、理由をポップアップ（とステータス）で出す（別の Python で代わりに動かさない）。Windows は新しいコンソール、macOS はターミナルの新しいウインドウで、起動用ラッパー `launcher_app/python_run_wrapper.py`（WPF 版は同じファイルを埋め込み、`%TEMP%\LocalSearchLauncher` へ取り出す）を挟んで実行する。ラッパーはスクリプトを `python script.py` と同じ条件（`__main__`・`sys.argv`・`sys.path[0]`）で動かし、例外で止まったときと 0 以外の終了コードで終わったときに、トレースバックの末尾（最大 1500 文字）をポップアップで出す（コンソールの表示は通常どおり。正常終了と Ctrl+C では出さない）。ポップアップからはエラー内容の全文（スクリプトのパスと省略しないトレースバックに、AI チャットへ貼って相談できるよう実行環境＝Python のバージョンと実行ファイル・OS・引数を足したもの。実行環境はポップアップには出さない）をクリップボードへコピーできる（macOS は「コピー」ボタン、Windows は MessageBox のボタン名を変えられないため「はい」でコピー・「いいえ」で閉じる。どちらも既定ボタンは閉じる側）。判定は Python 版 `launcher_app/python_env.py`、WPF 版 `PythonEnv.cs` で同じ約束にそろえる。
++    - `.py` は Python で実行する。使う Python は、スクリプトと同じ階層（親フォルダの直下。さらに上は見ない）の `.venv` → Web 設定ドロワーの「Python 実行環境（.venv）」（共有設定 `python_venv_path`、`backend/data/python_venv_path.txt`。絶対パスで venv フォルダか python 実行ファイルを指定）→ システムの Python（PATH 上の `python`。macOS は `python3`）の順に選ぶ。設定は**実行する直前に**サーバーから読み直す（開いた直後や、設定を変えた直後でも、今の設定で動かす。同じ階層に `.venv` があれば読まない）。読めなければ前に読めた値を使い、一度も読めていなければ「空欄」とみなさず、システムの Python で動かさずに理由を出す。同じ階層に `.venv` フォルダがあるのに中の Python（Windows は `.venv\Scripts\python.exe`）が見つからないときも、設定の venv やシステムの Python で代わりに動かさず、探した場所を添えて理由を出す。設定した venv が見つからない・絶対パスでないとき、Python やターミナルを起動できないときは実行せず、理由をポップアップ（とステータス）で出す（別の Python で代わりに動かさない）。Windows は新しいコンソール、macOS はターミナルの新しいウインドウで、起動用ラッパー `launcher_app/python_run_wrapper.py`（WPF 版は同じファイルを埋め込み、`%TEMP%\LocalSearchLauncher` へ取り出す）を挟んで実行する。Windows ではコンソールの題名を「スクリプト名 - 動かしている Python のパス」にし、どの venv で動いているか分かるようにする。ラッパーはスクリプトを `python script.py` と同じ条件（`__main__`・`sys.argv`・`sys.path[0]`）で動かし、例外で止まったときと 0 以外の終了コードで終わったときに、トレースバックの末尾（最大 1500 文字）をポップアップで出す（コンソールの表示は通常どおり。正常終了と Ctrl+C では出さない）。ポップアップからはエラー内容の全文（スクリプトのパスと省略しないトレースバックに、AI チャットへ貼って相談できるよう実行環境＝Python のバージョンと実行ファイル・OS・引数を足したもの。実行環境はポップアップには出さない）をクリップボードへコピーできる（macOS は「コピー」ボタン、Windows は MessageBox のボタン名を変えられないため「はい」でコピー・「いいえ」で閉じる。どちらも既定ボタンは閉じる側）。判定は Python 版 `launcher_app/python_env.py`、WPF 版 `PythonEnv.cs` で同じ約束にそろえる。
+     - メモ画面では 1 行目を `text`、2 行目以降を `memo` として `LAUNCHER_GANTT_API_BASE_URL/tasks` へ POST する。
+     - `start_date` は当日 00:00:00、`end_date` は翌日 00:00:00、`progress` は `0.1`、`kind_task` は `1` とする。
+     - 名前欄とメモ欄の`Enter`は入力を継続し、送信しない。送信は、送信ボタンのクリック、送信ボタンへフォーカスした状態の`Enter`、入力欄での`Ctrl+Enter`（macOS では`Cmd+Enter`も可）で行う。
+diff --git a/launcher/src/launcher_app/python_env.py b/launcher/src/launcher_app/python_env.py
+index bc10e62a6d8f5caab115546e8f60a73f7a351207..9a93ff0f009ff7139035cba65f401f6b7b98e9bb 100644
+--- a/launcher/src/launcher_app/python_env.py
++++ b/launcher/src/launcher_app/python_env.py
+@@ -8,6 +8,8 @@
+   venv フォルダの代わりに python 実行ファイルそのものを指定してもよい。
+ - どちらも無い（設定が空欄）ときは、システムの Python で実行する。コマンド名（Windows は python、
+   macOS / Linux は python3）だけを渡し、実行ファイルは PATH から探させる（macOS はターミナルのシェルの PATH）。
++- 同じ階層に `.venv` フォルダがあるのに中の Python が見つからないときは、設定の venv やシステムの Python で代わりに動かさず、
++  探した場所を添えて PythonEnvError にする（黙って別の Python で動くと「.venv が使われない」としか見えないため）。
+ - 設定した venv が見つからない・絶対パスでないときは、別の Python で代わりに動かさず PythonEnvError にする。
+ - 設定は実行する直前に読む。読めなければ前に読めた値を使い、一度も読めていなければ（空欄かどうか分からないので）
+   システムの Python で代わりに動かさず PythonEnvError にする。同じ階層に `.venv` があれば設定は要らない。
+@@ -68,9 +70,19 @@ def venv_interpreter(venv_path: str) -> str | None:
+ 
+ 
+ def sibling_interpreter(script_path: str) -> str | None:
+-    """スクリプトと同じ階層の `.venv` の Python。無ければ None。"""
++    """スクリプトと同じ階層の `.venv` の Python。`.venv` が無ければ None。あるのに中に Python が無ければ PythonEnvError。"""
+     script_dir = os.path.dirname(script_path)
+-    return venv_interpreter(os.path.join(script_dir, SIBLING_VENV_NAME)) if script_dir else None
++    if not script_dir:
++        return None
++    sibling = os.path.join(script_dir, SIBLING_VENV_NAME)
++    interpreter = venv_interpreter(sibling)
++    if interpreter is None and os.path.isdir(sibling):
++        expected = os.path.join("Scripts", "python.exe") if platform.system() == "Windows" else os.path.join("bin", "python")
++        raise PythonEnvError(
++            "スクリプトと同じフォルダの .venv に Python が見つかりません。"
++            f".venv を作り直してください: {os.path.join(sibling, expected)}"
++        )
++    return interpreter
+ 
+ 
+ def configured_venv_for(script_path: str, read_settings: Callable[[], object], last_known: str | None) -> str | None:
+diff --git a/launcher/src/launcher_app/python_run_wrapper.py b/launcher/src/launcher_app/python_run_wrapper.py
+index a93829b00da610a002e35398d7a4028b8f898810..5569260bd7571c6e27008ae91b5dd993330afe46 100644
+--- a/launcher/src/launcher_app/python_run_wrapper.py
++++ b/launcher/src/launcher_app/python_run_wrapper.py
+@@ -6,6 +6,8 @@
+ 仕様:
+ - 対象スクリプトを `python script.py` と同じ条件で実行する（__name__ は "__main__"、sys.argv[0] は対象スクリプト、
+   sys.path[0] は対象スクリプトのフォルダ。ラッパーのフォルダは import 先に残さない）。
++- Windows では、コンソールの題名を「スクリプト名 - 動かしている Python のパス」にする（どの venv で動いているかを、
++  出力を変えずに分かるようにする）。題名を変えられなくても実行は続ける。
+ - 例外で止まったら、コンソールへ通常どおりトレースバックを出し（ラッパーと runpy の行は除く）、
+   末尾（例外の行を含む最大 POPUP_MAX_CHARS 文字）をポップアップで知らせる。終了コードは 1。
+ - sys.exit で 0 以外の終了コードになったときもポップアップで知らせ、終了コードはそのまま返す。
+@@ -115,6 +117,14 @@ def show_popup(title, message, copy_text):
+         subprocess.run(["osascript", "-e", build_mac_dialog_script(title, message, copy_text)], check=False, stdout=subprocess.DEVNULL)
+ 
+ 
++def set_windows_console_title(title):
++    """Windows のコンソールの題名を変える。対応していない OS では何もしない。"""
++    if sys.platform == "win32":
++        import ctypes
++
++        ctypes.windll.kernel32.SetConsoleTitleW(title)
++
++
+ def _trim_tail(text):
+     """ポップアップ用に末尾（例外の行）を残して前を省く。"""
+     text = text.rstrip()
+@@ -165,7 +175,7 @@ def _prepare_environment(script):
+         sys.path.insert(0, script_dir)
+ 
+ 
+-def run(argv, show_popup=show_popup):
++def run(argv, show_popup=show_popup, set_console_title=set_windows_console_title):
+     """argv（[ラッパー, 対象スクリプト, 引数...]）の対象スクリプトを実行し、終了コードを返す。"""
+     if len(argv) < 2:
+         sys.stderr.write("使い方: python python_run_wrapper.py <スクリプト> [引数...]\n")
+@@ -173,6 +183,10 @@ def run(argv, show_popup=show_popup):
+     script = os.path.abspath(argv[1])
+     sys.argv = [script] + list(argv[2:])
+     _prepare_environment(script)
++    try:
++        set_console_title("{} - {}".format(os.path.basename(script), sys.executable))
++    except Exception:
++        pass
+     try:
+         runpy.run_path(script, run_name="__main__")
+     except SystemExit as exit_request:
+diff --git a/launcher/tests/test_python_env.py b/launcher/tests/test_python_env.py
+index 700c180cece9ac382f5c85b6ab995ee5038ca6b4..ba0fc0c77d338308d546ec6892c9a20c819562cd 100644
+--- a/launcher/tests/test_python_env.py
++++ b/launcher/tests/test_python_env.py
+@@ -79,6 +79,23 @@ def test_configured_venv_is_used_when_no_sibling_venv(tmp_path: Path) -> None:
+     assert resolve_python_interpreter(str(script), f"  {configured_dir}  ") == str(configured)
+ 
+ 
++def test_sibling_venv_without_python_is_an_error(tmp_path: Path) -> None:
++    """.venv はあるのに中に Python が無いとき、設定の venv やシステムの Python で黙って動かさず、探した場所を添えて知らせる。"""
++    script = make_script(tmp_path / "project")
++    broken = tmp_path / "project" / ".venv"
++    broken.mkdir()
++    configured_dir = tmp_path / "shared" / ".venv"
++    make_venv(configured_dir)
++
++    for configured in ("", str(configured_dir)):
++        with pytest.raises(PythonEnvError, match="Python が見つかりません") as error:
++            resolve_python_interpreter(str(script), configured)
++        assert str(broken) in str(error.value)
++    # 設定を読めないときも、「設定を読めない」ではなく .venv の問題として知らせる
++    with pytest.raises(PythonEnvError, match="Python が見つかりません"):
++        configured_venv_for(str(script), _unreachable, None)
++
++
+ def test_venv_in_parent_folder_is_not_treated_as_sibling(tmp_path: Path) -> None:
+     """同じ階層だけを見る。親フォルダの .venv は使わない。"""
+     script = make_script(tmp_path / "project" / "sub")
+diff --git a/launcher/tests/test_python_run_wrapper.py b/launcher/tests/test_python_run_wrapper.py
+index d19c34dcccdd1414cc3a11a3ad55b6bc388e9b49..7c31c7b8b8d6eec8ad85d1fbf8401330444c8f8c 100644
+--- a/launcher/tests/test_python_run_wrapper.py
++++ b/launcher/tests/test_python_run_wrapper.py
+@@ -58,6 +58,26 @@ def test_successful_script_runs_as_main_without_popup(tmp_path: Path, popups, ca
+     assert popups == []
+ 
+ 
++def test_console_title_shows_script_and_python(tmp_path: Path, popups) -> None:
++    """どの Python（venv）で動いているかを、出力を変えずに Windows のコンソールの題名で分かるようにする。"""
++    script = write_script(tmp_path / "project", "")
++    titles: list[str] = []
++
++    assert run(["wrapper", str(script)], show_popup=lambda *args: popups.append(args), set_console_title=titles.append) == 0
++    assert titles == [f"job.py - {sys.executable}"]
++
++
++def test_console_title_failure_does_not_stop_the_script(tmp_path: Path, popups, capsys) -> None:
++    script = write_script(tmp_path / "project", "print('ran')\n")
++
++    def broken_title(_title: str) -> None:
++        raise OSError("コンソールがありません")
++
++    assert run(["wrapper", str(script)], show_popup=lambda *args: popups.append(args), set_console_title=broken_title) == 0
++    assert capsys.readouterr().out == "ran\n"
++    assert popups == []
++
++
+ def test_script_can_import_modules_next_to_it(tmp_path: Path, popups, capsys) -> None:
+     write_script(tmp_path / "project", "VALUE = 42\n", name="helper.py")
+     script = write_script(tmp_path / "project", "import helper\nprint(helper.VALUE)\n")
+diff --git a/launcher/windows/LocalSearchLauncher.Tests/Program.cs b/launcher/windows/LocalSearchLauncher.Tests/Program.cs
+index 411d2e83a6ff5bae915a91181a5d06a829597bd8..6226effcdca2031e84b04bbd06217ca4529acf9d 100644
+--- a/launcher/windows/LocalSearchLauncher.Tests/Program.cs
++++ b/launcher/windows/LocalSearchLauncher.Tests/Program.cs
+@@ -498,6 +498,18 @@ try
+     var nestedScript = MakeScript(Path.Combine(pyRoot.FullName, "project", "sub"));
+     Assert(PythonEnv.Resolve(nestedScript, "") == "python", "親フォルダの .venv は同じ階層として扱わない");
+ 
++    // .venv はあるのに中に Python が無いときは、設定の venv やシステムの Python で黙って動かさない
++    var brokenScript = MakeScript(Path.Combine(pyRoot.FullName, "broken"));
++    var brokenVenv = Path.Combine(pyRoot.FullName, "broken", ".venv");
++    Directory.CreateDirectory(brokenVenv);
++    foreach (var configured in new[] { "", sharedVenv })
++    {
++        try { PythonEnv.Resolve(brokenScript, configured); Assert(false, "Python の無い .venv は例外"); }
++        catch (PythonEnvException error) { Assert(error.Message.Contains("Python が見つかりません") && error.Message.Contains(brokenVenv), "Python の無い .venv は、探した場所を添えて知らせる"); }
++    }
++    try { await PythonEnv.ConfiguredVenvForAsync(brokenScript, () => Task.FromException<string?>(new HttpRequestException("接続できません")), null); Assert(false, "Python の無い .venv は例外"); }
++    catch (PythonEnvException error) { Assert(error.Message.Contains("Python が見つかりません"), "設定を読めないときも .venv の問題として知らせる"); }
++
+     var missing = Path.Combine(pyRoot.FullName, "missing", ".venv");
+     try { PythonEnv.Resolve(nestedScript, missing); Assert(false, "設定した venv が無いときは例外"); }
+     catch (PythonEnvException error) { Assert(error.Message.Contains("見つかりません"), "設定した venv が無いときはシステムの Python で代わりに動かさない"); }
+diff --git a/launcher/windows/LocalSearchLauncher/PythonEnv.cs b/launcher/windows/LocalSearchLauncher/PythonEnv.cs
+index bf4b21454ff530876ab55d183b9034dc3083f6d1..387f3d3d8d5f5abafe29f5535c8ba5fece03b74b 100644
+--- a/launcher/windows/LocalSearchLauncher/PythonEnv.cs
++++ b/launcher/windows/LocalSearchLauncher/PythonEnv.cs
+@@ -7,6 +7,8 @@
+  * - 無ければ、Web 設定ドロワーの「Python 実行環境（.venv）」（共有設定 python_venv_path。絶対パス）の venv で実行する。
+  *   venv フォルダの代わりに python 実行ファイルそのものを指定してもよい。
+  * - どちらも無い（設定が空欄）ときは、システムの Python（コマンド名 python。実行ファイルは PATH から探す）で実行する。
++ * - 同じ階層に .venv フォルダがあるのに中の Python が見つからないときは、設定の venv やシステムの Python で代わりに動かさず、
++ *   探した場所を添えて PythonEnvException にする（黙って別の Python で動くと「.venv が使われない」としか見えないため）。
+  * - 設定した venv が見つからない・絶対パスでないときは、別の Python で代わりに動かさず PythonEnvException にする。
+  * - 設定は実行する直前に読む。読めなければ前に読めた値を使い、一度も読めていなければ（空欄かどうか分からないので）
+  *   システムの Python で代わりに動かさず PythonEnvException にする。同じ階層に .venv があれば設定は要らない。
+@@ -66,11 +68,16 @@ internal static class PythonEnv
+     internal const string SettingUnknownMessage =
+         "Python 実行環境（.venv）の設定を読めないため、実行しませんでした。検索サーバー（8079）が動いているか確かめて、もう一度開いてください。";
+ 
+-    /// <summary>スクリプトと同じ階層の .venv の Python。無ければ null。</summary>
++    /// <summary>スクリプトと同じ階層の .venv の Python。.venv が無ければ null。あるのに中に Python が無ければ PythonEnvException。</summary>
+     internal static string? SiblingInterpreter(string scriptPath)
+     {
+         var scriptDir = Path.GetDirectoryName(scriptPath);
+-        return string.IsNullOrEmpty(scriptDir) ? null : VenvInterpreter(Path.Combine(scriptDir, SiblingVenvName));
++        if (string.IsNullOrEmpty(scriptDir)) return null;
++        var sibling = Path.Combine(scriptDir, SiblingVenvName);
++        var interpreter = VenvInterpreter(sibling);
++        if (interpreter is null && Directory.Exists(sibling))
++            throw new PythonEnvException($"スクリプトと同じフォルダの .venv に Python が見つかりません。.venv を作り直してください: {Path.Combine(sibling, InterpreterCandidates[0])}");
++        return interpreter;
+     }
+ 
+     /// <summary>
+diff --git a/launcher/windows/README.md b/launcher/windows/README.md
+index 1077a67c95e1501f320340d7ff64a43f4996cbcc..d64608c6f2b9f6f2f3521119152c060013072839 100644
+--- a/launcher/windows/README.md
++++ b/launcher/windows/README.md
+@@ -10,7 +10,7 @@ Windows標準APIと.NET標準機能だけで動く、Windows x64向けランチ
+ - ウィンドウ上部の「Local Search」領域をドラッグして表示位置を移動可能
+ - 多重起動防止
+ 
+-WPF版はmacOSネイティブ版の操作仕様に合わせ、検索欄右側の拡張子フィルタ、gantt検索、タスク名・メモ・送信・キャンセル、共有parent取得、パスコピー、保存場所、フォルダ、ganttリンク、GUIボタン、上下キー循環選択を提供します。表示直後に検索欄へフォーカスし、検索結果の先頭が選択されていれば矢印操作なしの `Return` / `Enter` で開きます。縦画面モニターでも収まる幅（1040×940）に4ペイン（左上: 検索、右上: OpenCode CLI、左下: 常時保持メモ、右下: ganttメモ）を統合し、`Tab` / `Shift + Tab` は「検索欄 → 拡張子欄 → OpenCode入力 → OpenCode送信 → 常時保持メモ → タスク名 → メモ → gantt送信 → 検索欄」を循環します。OpenCode入力欄およびgantt入力欄では `Ctrl + Enter` で即時送信できます。opencode の会話と常時保持メモはアプリ側が持つため、Esc でウィンドウを閉じても実行中の opencode とメモの保存は止まらず、再表示すると途中経過から表示します（仕様は `docs/gantt_launcher_ui.md`）。`.py`、`.bat`、`.exe`、`.lnk` は8001のOpenハブを経由せず、親フォルダをcurrent directoryとして直接起動します。`.py` はスクリプトと同じ階層の `.venv` → Web 設定ドロワーの「Python 実行環境（.venv）」（絶対パス）→ システムの `python` の順に選んだ Python で、新しいコンソールに実行します。設定した venv が見つからないなど実行できないときは理由をポップアップで出し、実行したスクリプトが例外や 0 以外の終了コードで終わったときは、埋め込んだ起動用ラッパー（`launcher/src/launcher_app/python_run_wrapper.py`）がトレースバックの末尾をポップアップで出します。ポップアップの［はい］でエラー内容の全文と実行環境（Python・OS・引数）をクリップボードへコピーできます（仕様は `launcher/docs/spec.md`）。検索結果領域は横スクロールを使わず、長いパス・抜粋・操作ボタンを折り返します。Windowsの検索性能仕様に従い、通常時（「更新」チェックOFF）は既存DB専用API（`/api/search/indexed`）を使用してベクトルのインデックス作成を待たず既存DBだけで即座に高速検索し、「更新」チェックON時は最新のインデックス作成・更新を待ってから検索します。gantt選択時は `skip_refresh=true` の `/api/search` を使用し、いずれもローカルファイルとWebページの両方を既存DBから横断検索します。
++WPF版はmacOSネイティブ版の操作仕様に合わせ、検索欄右側の拡張子フィルタ、gantt検索、タスク名・メモ・送信・キャンセル、共有parent取得、パスコピー、保存場所、フォルダ、ganttリンク、GUIボタン、上下キー循環選択を提供します。表示直後に検索欄へフォーカスし、検索結果の先頭が選択されていれば矢印操作なしの `Return` / `Enter` で開きます。縦画面モニターでも収まる幅（1040×940）に4ペイン（左上: 検索、右上: OpenCode CLI、左下: 常時保持メモ、右下: ganttメモ）を統合し、`Tab` / `Shift + Tab` は「検索欄 → 拡張子欄 → OpenCode入力 → OpenCode送信 → 常時保持メモ → タスク名 → メモ → gantt送信 → 検索欄」を循環します。OpenCode入力欄およびgantt入力欄では `Ctrl + Enter` で即時送信できます。opencode の会話と常時保持メモはアプリ側が持つため、Esc でウィンドウを閉じても実行中の opencode とメモの保存は止まらず、再表示すると途中経過から表示します（仕様は `docs/gantt_launcher_ui.md`）。`.py`、`.bat`、`.exe`、`.lnk` は8001のOpenハブを経由せず、親フォルダをcurrent directoryとして直接起動します。`.py` はスクリプトと同じ階層の `.venv` → Web 設定ドロワーの「Python 実行環境（.venv）」（絶対パス）→ システムの `python` の順に選んだ Python で、新しいコンソールに実行します。使った Python のパスはコンソールの題名に出ます。`.venv` があるのに `Scripts\python.exe` が無いときは、別の Python で代わりに動かさず理由を出します。設定した venv が見つからないなど実行できないときは理由をポップアップで出し、実行したスクリプトが例外や 0 以外の終了コードで終わったときは、埋め込んだ起動用ラッパー（`launcher/src/launcher_app/python_run_wrapper.py`）がトレースバックの末尾をポップアップで出します。ポップアップの［はい］でエラー内容の全文と実行環境（Python・OS・引数）をクリップボードへコピーできます（仕様は `launcher/docs/spec.md`）。検索結果領域は横スクロールを使わず、長いパス・抜粋・操作ボタンを折り返します。Windowsの検索性能仕様に従い、通常時（「更新」チェックOFF）は既存DB専用API（`/api/search/indexed`）を使用してベクトルのインデックス作成を待たず既存DBだけで即座に高速検索し、「更新」チェックON時は最新のインデックス作成・更新を待ってから検索します。gantt選択時は `skip_refresh=true` の `/api/search` を使用し、いずれもローカルファイルとWebページの両方を既存DBから横断検索します。
+ 
+ 検索欄の下のチェックに、**追加の検索対象（Everything・Outlook・OneNote）**を並べます（検索アプリの設定 `backend/data/search_sources.json` にある対象だけ。既定は全部チェックで、必要に応じて外す。チェックは Web 画面と共通で覚える）。使えない対象（DB が無い・Everything に届かない）は灰色で、マウスを載せると理由が出ます。検索のたびに通常の検索と同時に問い合わせ、通常の結果（「ローカル・Web」）のあとに対象ごとの段で並べます（↑↓・Enter でそのままたどれる。件数は対象ごとに `LAUNCHER_SOURCE_LIMIT`、既定 5）。Everything の結果はファイルと同じ操作（開く・パスをコピー・保存場所・フォルダ）、Outlook・OneNote は Enter か「本文を開く」で本文の画面を出し（ランチャーは隠れる。Esc で閉じる。OneNote は「OneNote で開く」）、状態欄に対象ごとの件数か失敗の理由を添えます（仕様は `docs/search_sources_spec.md`）。
+ 
+diff --git a/launcher/windows/publish/folder/LocalSearchLauncher.dll b/launcher/windows/publish/folder/LocalSearchLauncher.dll
+index 74e8d1e157f5f4280d395ff3676230142224d0b1..897f4dc173be28e3c9241c5a3fe80f619c18ddd6 100644
+GIT binary patch
+delta 15722
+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
+F_#b%7&Mg1{
+
+delta 15117
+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
+D0$H(a
+
+diff --git a/launcher/windows/publish/single-file/LocalSearchLauncher.exe b/launcher/windows/publish/single-file/LocalSearchLauncher.exe
+index b3610b170f551110e88917467c02506675ee0799..eea01029d3099fb2e856106b54531fafd7006b7d 100644
+--- a/launcher/windows/publish/single-file/LocalSearchLauncher.exe
++++ b/launcher/windows/publish/single-file/LocalSearchLauncher.exe
+@@ -1,3 +1,3 @@
+ version https://git-lfs.github.com/spec/v1
+-oid sha256:dc9fe5f5ff1d9e4ea8ab0751efb9c53880e1942c90c373d14d1cd6970923e3c3
++oid sha256:3ddfeced1381f93e95aeb614694775ac0416ba04c7038e3dda61c9aa3515a7b7
+ size 161843804

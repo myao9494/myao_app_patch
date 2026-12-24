@@ -1,0 +1,124 @@
+/**
+ * 設定画面、モーダル、コミュニティテーマ・プラグイン画面における
+ * ボタンおよび選択中アイテムの「黄色座布団（アクセントカラー）＋黒文字」統一スタイル
+ **/
+
+/* 1. アクセントカラー背景上の標準文字色およびトグルつまみ色変数を設定 */
+body, .theme-dark, .theme-light {
+  --text-on-accent: #111111 !important;
+  --text-on-accent-inverted: #ffffff !important;
+  --toggle-thumb-color: #ffffff !important;
+  --toggle-thumb-color-enabled: #ffffff !important;
+  --slider-thumb-bg: #ffffff !important;
+  /* Hover Editor の前面のタイトルバー（黄色地）の文字・アイコン。プラグインが白に固定している */
+  --he-text-on-accent-active: #111111 !important;
+}
+
+/* 2. 設定画面・モーダル・テーマ/プラグイン詳細画面の全ボタン・画像一覧アクティブタブ */
+.setting-item-control > button,
+.modal button,
+.modal-button-container button,
+.community-modal-details-info button,
+.community-theme-details button,
+.community-plugin-details button,
+.community-modal-sidebar button,
+button.mod-cta,
+button.mod-warning,
+.mod-cta,
+.excalidraw-tab-button.is-active {
+  background-color: var(--interactive-accent) !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+/* 画像一覧の非アクティブタブボタンは背景を透過・淡色文字に維持 */
+.excalidraw-tab-button:not(.is-active) {
+  background-color: transparent !important;
+  color: var(--text-muted) !important;
+  -webkit-text-fill-color: var(--text-muted) !important;
+  border-color: transparent !important;
+}
+
+/* ボタンのホバー・フォーカス状態 */
+.setting-item-control > button:hover,
+.modal button:hover,
+.modal-button-container button:hover,
+.community-modal-details-info button:hover,
+.community-theme-details button:hover,
+.community-plugin-details button:hover,
+.community-modal-sidebar button:hover,
+button.mod-cta:hover,
+button.mod-warning:hover,
+.setting-item-control > button:focus-visible,
+.modal button:focus-visible,
+button.mod-cta:focus-visible {
+  background-color: var(--interactive-accent-hover, var(--interactive-accent)) !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+  opacity: 0.88 !important;
+}
+
+/* ボタン無効状態（disabled） */
+.setting-item-control > button:disabled,
+.modal button:disabled,
+button:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
+/* 3. コミュニティテーマ・プラグイン一覧の選択中カード（左ペインの黄色座布団）内の文字色 */
+.community-item.is-selected,
+.community-item.is-selected .community-item-name,
+.community-item.is-selected .community-item-author,
+.community-item.is-selected .community-item-downloads,
+.community-item.is-selected .community-item-version {
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+}
+
+.community-item.is-selected a {
+  color: #111111 !important;
+  text-decoration: underline !important;
+}
+
+/* 4. バッジ（「インストール済み」やバージョン等） */
+.flair.mod-pop,
+.flair {
+  background-color: var(--interactive-accent) !important;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+  font-weight: 600 !important;
+}
+
+/* 5. Dataviewテーブル内のアクションボタン */
+.theme-dark .dataview.table-view-table button[style*="background-color"],
+.theme-light .dataview.table-view-table button[style*="background-color"] {
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+}
+
+/* 6. トグルスイッチ（スライドバー）およびスライダーのつまみ（白つまみ＋黒枠線） */
+.checkbox-container:after,
+.checkbox-container.is-enabled:after {
+  background-color: #ffffff !important;
+  border: 1.5px solid #111111 !important;
+  box-sizing: border-box !important;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  background-color: #ffffff !important;
+  border: 1.5px solid #111111 !important;
+  box-sizing: border-box !important;
+}
+
+input[type="range"]::-moz-range-thumb {
+  background-color: #ffffff !important;
+  border: 1.5px solid #111111 !important;
+  box-sizing: border-box !important;
+}
+
+
+
